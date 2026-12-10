@@ -2,7 +2,7 @@
 
 Faltbarer X-Bock für ein Hackbrett, gebaut aus zwei geschlossenen Rechteckrahmen aus Buchen-Leimholz. Alle Teile kommen aus **Regalstollen 2500 × 43 × 19 mm** (Bauhaus, keilgezinkt), es wird nichts anderes Material gebraucht.
 
-Vorbild war das Foto eines Petutschnigg-Ständers: zwei Rahmen, die sich in der Mitte überkreuzen, dort verschraubt sind und sich flach ineinanderlegen lassen.
+Vorbild war ein Ständer von Petutschnigg: zwei Rahmen, die sich in der Mitte überkreuzen, dort verschraubt sind und sich flach ineinanderlegen lassen.
 
 ![Isometrie](docs/iso.png)
 
@@ -95,7 +95,6 @@ Alle Maße stehen im Rezept `build.bup.jsonl`; wer etwas ändern will, ändert d
 | `build.bup.jsonl` | Rezept, das das Projekt von Null aufbaut |
 | `docs/iso.png`, `docs/seite.png`, `docs/front.png` | Ansichten aus dem Modell |
 | `docs/buche-textur.jpg` | Holzton-Vorlage, aus der die Farbe im Modell stammt |
-| `docs/referenz-petutschnigg.jpg` | Vorbildfoto |
 
 Öffnen und prüfen:
 
