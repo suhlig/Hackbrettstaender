@@ -61,7 +61,7 @@ Das reicht aus **drei Stollen à 2,5 m**:
 - Stollen 2: 900 + 714 + 624 = 2238 mm
 - Stollen 3: 714 + 810 = 1524 mm
 
-Drei Stollen à 5,60 € sind **16,80 €** Holz und rund 4,1 kg. Preise, Gewichte und der Bestand in den Märkten im Umkreis stehen in `docs/regalstollen-bauhaus.md`; die Tabellen dort werden von `tools/refresh_regalstollen.py` aus den Produktseiten erzeugt.
+Drei Stollen à 5,60 € sind **16,80 €** Holz und rund 4,1 kg. Preise, Gewichte und der Bestand in den Märkten im Umkreis stehen in `docs/regalstollen-bauhaus.md`; die Tabellen dort werden von `tools/refresh_bauhaus.py` aus den Produktseiten erzeugt.
 
 ## Beschläge
 
@@ -74,7 +74,7 @@ Zwei Bolzen halten den Ständer zusammen, je einer pro Kreuzung. Sie werden einm
 | Unterlegscheibe außen | 25 × 8,4 mm | 4 |
 | Stoppmutter | M8, DIN 985 | 4 |
 
-Die Gewindestange liegt bei Bauhaus als Meterware (1 m, Art. 24579829); daraus werden acht Bolzen, also vier Ständer. Scheiben und Muttern gibt es nur im Gebinde (Art. 10776932, 10826693, 30585133). Bestand und Preise der Stollen stehen in `docs/regalstollen-bauhaus.md`.
+Die Gewindestange liegt bei Bauhaus als Meterware (1 m, Art. 24579829); daraus werden acht Bolzen, also vier Ständer. Scheiben und Muttern gibt es nur im Gebinde (Art. 10776932, 10826693, 30585133). Je Ständer sind das rund 2,50 € Beschläge. Preise, Gewichte, die vollständigen Produktlinks der passenden Varianten und der Bestand je Markt stehen in `docs/beschlaege-bauhaus.md`.
 
 Der Bolzen läuft durch die 19 mm breite Kante des Stiels, nicht durch die 43-mm-Fläche. Deshalb sitzt die Kunststoffscheibe mit 17 mm genau im Spalt, während die Unterlegscheibe mit 25 mm seitlich über die Kante steht – das ist unkritisch, Bauhaus führt in der 8,4-mm-Reihe aber keine kleinere. Wer es bündig will, nimmt DIN-125-Scheiben (16 mm) vom Schraubenhändler.
 
@@ -119,7 +119,10 @@ Alle Maße stehen im Rezept `build.bup.jsonl`; wer etwas ändern will, ändert d
 | `docs/regalstollen-bauhaus.md` | Preis-, Gewichts- und Bestandsliste, Tabellen generiert |
 | `docs/regalstollen-bauhaus.csv` | Dieselben Daten maschinenlesbar, eine Zeile je Variante |
 | `docs/regalstollen-verfuegbarkeit.csv` | Bestand je Variante und Markt |
-| `tools/refresh_regalstollen.py` | Holt alles neu (`--refresh` lädt jede Seite und jeden Bestand) |
+| `docs/beschlaege-bauhaus.md` | Die Beschläge der Kreuzung mit Produktlinks, Preisen und Bestand, generiert |
+| `docs/beschlaege-bauhaus.csv` | Dieselben Daten maschinenlesbar, eine Zeile je Teil |
+| `docs/beschlaege-verfuegbarkeit.csv` | Bestand der Beschläge je Markt |
+| `tools/refresh_bauhaus.py` | Holt Holz und Beschläge neu (`--refresh` lädt jede Seite und jeden Bestand) |
 
 Öffnen und prüfen:
 

@@ -1,6 +1,6 @@
 # Regalstollen bei Bauhaus
 
-Preis-, Gewichts- und Bestandsliste der keilgezinkten Regalstollen, alle 2,5 m lang. Die Tabellen holt `tools/refresh_regalstollen.py` direkt von bauhaus.info – nach einer Preisänderung oder wenn der Bestand interessiert, genügt ein Lauf mit `--refresh`. Aus diesem Sortiment kommen die drei Stollen, aus denen der Ständer gebaut wird.
+Preis-, Gewichts- und Bestandsliste der keilgezinkten Regalstollen, alle 2,5 m lang. Die Tabellen holt `tools/refresh_bauhaus.py` direkt von bauhaus.info – nach einer Preisänderung oder wenn der Bestand interessiert, genügt ein Lauf mit `--refresh`. Aus diesem Sortiment kommen die drei Stollen, aus denen der Ständer gebaut wird.
 
 <!-- generated:start -->
 Stand: 2026-12-10
@@ -23,7 +23,7 @@ Stand: 2026-12-10
 
 ## Was das für den Ständer heißt
 
-Der Ständer braucht drei Stollen à 2,5 m im Querschnitt 19 × 43 mm, also **16,80 €** Holz und rund **4,1 kg** – das ist der kleinste Posten am Bau. Dominos, die zwei M8-Schrauben mit Flügelmuttern, Gurt und Oberfläche kommen dazu und stehen nicht in dieser Liste.
+Der Ständer braucht drei Stollen à 2,5 m im Querschnitt 19 × 43 mm, also **16,80 €** Holz und rund **4,1 kg** – das ist der kleinste Posten am Bau. Die Beschläge der Kreuzung stehen mit Preisen und Produktlinks in `docs/beschlaege-bauhaus.md`; Dominos, Gurt und Oberfläche kommen dazu und stehen in keiner der beiden Listen.
 
 ## Muster
 
