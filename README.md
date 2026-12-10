@@ -27,6 +27,7 @@ Weil die beiden oberen Traversen nicht auf gleicher Höhe liegen (B liegt 78 mm 
 | Rahmen A außen | 900 × 800 mm |
 | Rahmen B außen | 810 × 710 mm |
 | Alle Bauteile | 43 × 19 mm |
+| Eckverbindung | 8 × Domino 6 × 40 mm, je 20 mm in beiden Teilen |
 | Neigung je Rahmen | 30° (Öffnungswinkel 60°) |
 | Kreuzungshöhe / Schrauben | 335 mm über dem Boden, 2 × M8 |
 | Abstand der beiden Auflagen | 374 mm |
@@ -43,24 +44,30 @@ Damit der Ton in BenchUp auch zu sehen ist, muss die Flächendarstellung (**face
 
 ## Zuschnitt
 
-Acht Teile, fertig auf Länge. Die Überblattungen werden aus dem vorhandenen Querschnitt geschnitten, es kommt keine Zugabe dazu.
+Acht Teile, fertig auf Länge. Die Traversen laufen über die volle Rahmenbreite, die Stiele stoßen stumpf dagegen; die Dominos kommen als Verbindungsmittel dazu, am Holz braucht es keine Zugabe.
 
 | Teil | Länge | Stück |
 |---|---|---|
 | Rahmen A, Traverse oben/unten | 900 mm | 2 |
-| Rahmen A, Stiel links/rechts | 800 mm | 2 |
+| Rahmen A, Stiel links/rechts | 714 mm | 2 |
 | Rahmen B, Traverse oben/unten | 810 mm | 2 |
-| Rahmen B, Stiel links/rechts | 710 mm | 2 |
+| Rahmen B, Stiel links/rechts | 624 mm | 2 |
+
+Die Stiele sind um die beiden Traversenstärken von 43 mm kürzer als die Rahmenhöhe, weil sie jetzt zwischen den Traversen sitzen statt mit ihnen überblattet zu sein: 800 − 86 = 714 und 710 − 86 = 624 mm.
 
 Das reicht aus **drei Stollen à 2,5 m**:
 
-- Stollen 1: 900 + 810 + 710 = 2420 mm
-- Stollen 2: 900 + 800 + 710 = 2410 mm
-- Stollen 3: 800 + 810 = 1610 mm
+- Stollen 1: 900 + 810 + 624 = 2334 mm
+- Stollen 2: 900 + 714 + 624 = 2238 mm
+- Stollen 3: 714 + 810 = 1524 mm
 
 ## Bau
 
-1. **Rahmen A und B je als Rechteck verleimen.** Die vier Ecken sind Überblattungen (Half-Lap) von 43 × 43 mm, jeder Schenkel behält die halbe Dicke, also 9,5 mm. Alle Außenflächen werden dabei bündig. Reihenfolge: erst anreißen, dann mit der Handkreissäge oder auf der Tischfräse ausnehmen, trocken zusammenstecken und prüfen.
+Jede der acht Ecken ist ein stumpfer Stoß mit einem **Domino 6 × 40 mm**. Für 43 × 19 mm Buchenleimholz ist das die passende Verbindung: 6 mm sind ein Drittel der 19 mm Dicke, und der Stoß behält den vollen Querschnitt. Eine Überblattung würde die Ecke genau dort auf 9,5 mm halbieren, wo das größte Moment sitzt. Getragen wird der Stoß ohnehin auf Druck – der Stiel steht unter der Traverse –, der Domino hält die Ecke in Form und nimmt die Kräfte aus Aufstellen, Anlehnen und Rangieren.
+
+Der Domino steht in der Rahmenebene, also in Längsrichtung des Stiels, und geht je 20 mm in beide Teile: in die Stirnfläche des Stiels und von der Traverse deren 43 mm Höhe hinauf, sodass darunter 23 mm stehen bleiben. Quer liegt er mittig: 6 mm in der 19-mm-Dicke (6,5 mm Fleisch je Seite) und mittig in der 43-mm-Breite (11,5 mm Rand je Seite). In der Traverse sitzt der Schlitz damit 11,5 mm vom Traversenende, weil die Außenkante des Stiels bündig mit diesem Ende liegt. An der Kreuzung bleibt es bei den zwei M8-Schrauben: Dort würde ein Domino das Falten verhindern.
+
+1. **Rahmen A und B je als Rechteck verleimen.** Anreißen, fräsen, trocken zusammenstecken und prüfen: Die Mittellinie des Stiels liegt 21,5 mm von seiner Außenkante, und diese Kante ist die Bezugskante für das Traversenende. Je Ecke einen der beiden Schlitze auf „breit“ fräsen, damit die Ecke ohne Zwang zusammenrutscht. Beim Verleimen die Diagonalen kontrollieren – Rahmen A 1204 mm, Rahmen B 1077 mm –, denn ein Stoß mit Domino richtet sich nicht von selbst aus, und ein einmal verzogener Rahmen bleibt verzogen. Kleber: D3-Leim, ein Buche-Domino hält in Buche sehr gut.
 2. **Füße anschrägen.** Weil die Rahmen später mit 30° Neigung stehen, liegt die Unterseite der unteren Traverse sonst nur auf einer Kante auf. Die Unterseite an beiden Enden um 30° anschrägen (maximal 9,5 mm), sodass sie waagerecht auf dem Boden steht.
 3. **Kreuzung bohren.** Beide Rahmen wie in der Zeichnung aufstellen: Auflagen 374 mm auseinander, Kreuzung 335 mm hoch, Rahmen B mittig in A. An den beiden Kreuzungspunkten je ein Ø 8,5-mm-Loch quer durch beide Stiele bohren. Die Stiele liegen dort 2 mm nebeneinander; die Schraube zieht sie zusammen.
 4. **Verschrauben.** M8-Schraube, ca. 110 mm lang, mit Unterlegscheiben und Flügelmutter. Zwei Schrauben halten den Öffnungswinkel fest.
@@ -84,7 +91,7 @@ Alle Maße stehen im Rezept `build.bup.jsonl`; wer etwas ändern will, ändert d
 
 | Datei | Inhalt |
 |---|---|
-| `hackbrettstaender.bup` | BenchUp-Projekt mit beiden Rahmen, Zapfen, Maßen und Notizen |
+| `hackbrettstaender.bup` | BenchUp-Projekt mit beiden Rahmen, Maßen und Notizen |
 | `build.bup.jsonl` | Rezept, das das Projekt von Null aufbaut |
 | `docs/iso.png`, `docs/seite.png`, `docs/front.png` | Ansichten aus dem Modell |
 | `docs/buche-textur.jpg` | Holzton-Vorlage, aus der die Farbe im Modell stammt |
@@ -114,7 +121,7 @@ benchup call hackbrettstaender.bup --batch build.bup.jsonl --brief
 ## Annahmen und offene Punkte
 
 - Für die Maße wurde ein Hackbrett von etwa 1000 × 400 mm und eine Spielhöhe von rund 700 mm angenommen. Passt das Instrument nicht, sind Rahmenhöhen und Breiten im Rezept schnell angepasst.
-- Schrauben, Gurt und Filzgleiter sind nicht modelliert, weil BenchUp keine Verbindungselemente kennt. Sie stehen als Notiz im Modell.
+- Schrauben, Dominos, Gurt und Filzgleiter sind nicht modelliert: BenchUp schneidet Verbindungen nur aus zwei sich überlappenden Brettern und kennt keine losen Verbindungsmittel. Die Ecken sind deshalb als stumpfer Stoß gezeichnet, Lage und Größe der Dominos stehen als Notiz im Modell.
 - Bildtexturen kann BenchUp nicht auf Materialien legen; die Bretter tragen deshalb den aus der Textur entnommenen Farbton statt der Maserung.
 - Die getreppten Auflagekerben des Vorbilds sind bewusst nicht übernommen: Das Hackbrett liegt hier flächig auf den beiden oberen Traversen. Wenn du die Kerben willst (zur Fixierung des Bretts oder für zwei Neigungswinkel), können sie als Stufen in die Stiele geschnitten werden.
 - Die Fußanschrägung ist im Modell nicht enthalten; die Rahmen stehen dort auf ihrer Unterkante. Auf der Werkbank gehört der 30°-Schnitt an die Unterseite der unteren Traversen.

@@ -1,34 +1,27 @@
 {"tool": "create_stock_material", "arguments": {"name": "Buche Leimholz Regalstollen 2500 x 43 x 19", "thickness_mm": 19, "width_mm": 43, "length_mm": 2500}}
-{"tool": "create_board", "arguments": {"name": "A Stiel links", "origin_mm": [-450, -9.5, 0], "size_mm": [43, 19, 800], "grain_axis": "z"}}
-{"tool": "create_board", "arguments": {"name": "A Stiel rechts", "origin_mm": [407, -9.5, 0], "size_mm": [43, 19, 800], "grain_axis": "z"}}
+{"tool": "create_board", "arguments": {"name": "A Stiel links", "origin_mm": [-450, -9.5, 43], "size_mm": [43, 19, 714], "grain_axis": "z"}}
+{"tool": "create_board", "arguments": {"name": "A Stiel rechts", "origin_mm": [407, -9.5, 43], "size_mm": [43, 19, 714], "grain_axis": "z"}}
 {"tool": "create_board", "arguments": {"name": "A Riegel oben", "origin_mm": [-450, -9.5, 757], "size_mm": [900, 19, 43], "grain_axis": "x"}}
 {"tool": "create_board", "arguments": {"name": "A Riegel unten", "origin_mm": [-450, -9.5, 0], "size_mm": [900, 19, 43], "grain_axis": "x"}}
-{"tool": "add_joint", "arguments": {"a": "$4.created[0]", "b": "$2.created[0]", "kind": "half_lap"}}
-{"tool": "add_joint", "arguments": {"a": "$4.created[0]", "b": "$3.created[0]", "kind": "half_lap"}}
-{"tool": "add_joint", "arguments": {"a": "$5.created[0]", "b": "$2.created[0]", "kind": "half_lap"}}
-{"tool": "add_joint", "arguments": {"a": "$5.created[0]", "b": "$3.created[0]", "kind": "half_lap"}}
 {"tool": "group", "arguments": {"ids": ["$2.created", "$3.created", "$4.created", "$5.created"], "name": "Rahmen A hoch", "component": false}}
-{"tool": "create_board", "arguments": {"name": "B Stiel links", "origin_mm": [-405, -9.5, 0], "size_mm": [43, 19, 710], "grain_axis": "z"}}
-{"tool": "create_board", "arguments": {"name": "B Stiel rechts", "origin_mm": [362, -9.5, 0], "size_mm": [43, 19, 710], "grain_axis": "z"}}
+{"tool": "create_board", "arguments": {"name": "B Stiel links", "origin_mm": [-405, -9.5, 43], "size_mm": [43, 19, 624], "grain_axis": "z"}}
+{"tool": "create_board", "arguments": {"name": "B Stiel rechts", "origin_mm": [362, -9.5, 43], "size_mm": [43, 19, 624], "grain_axis": "z"}}
 {"tool": "create_board", "arguments": {"name": "B Riegel oben", "origin_mm": [-405, -9.5, 667], "size_mm": [810, 19, 43], "grain_axis": "x"}}
 {"tool": "create_board", "arguments": {"name": "B Riegel unten", "origin_mm": [-405, -9.5, 0], "size_mm": [810, 19, 43], "grain_axis": "x"}}
-{"tool": "add_joint", "arguments": {"a": "$13.created[0]", "b": "$11.created[0]", "kind": "half_lap"}}
-{"tool": "add_joint", "arguments": {"a": "$13.created[0]", "b": "$12.created[0]", "kind": "half_lap"}}
-{"tool": "add_joint", "arguments": {"a": "$14.created[0]", "b": "$11.created[0]", "kind": "half_lap"}}
-{"tool": "add_joint", "arguments": {"a": "$14.created[0]", "b": "$12.created[0]", "kind": "half_lap"}}
-{"tool": "group", "arguments": {"ids": ["$11.created", "$12.created", "$13.created", "$14.created"], "name": "Rahmen B flach", "component": false}}
-{"tool": "set_material", "arguments": {"ids": ["$10.created[0]", "$19.created[0]"], "material_id": "$1.material_id"}}
-{"tool": "rotate", "arguments": {"ids": ["$10.created[0]"], "pivot_mm": [0, 0, 0], "axis": "x", "degrees": -30}}
-{"tool": "move", "arguments": {"ids": ["$10.created[0]"], "delta_mm": [0, -190.5, 4.75]}}
-{"tool": "rotate", "arguments": {"ids": ["$19.created[0]"], "pivot_mm": [0, 0, 0], "axis": "x", "degrees": 30}}
-{"tool": "move", "arguments": {"ids": ["$19.created[0]"], "delta_mm": [0, 190.5, 4.75]}}
+{"tool": "group", "arguments": {"ids": ["$7.created", "$8.created", "$9.created", "$10.created"], "name": "Rahmen B flach", "component": false}}
+{"tool": "set_material", "arguments": {"ids": ["$6.created[0]", "$11.created[0]"], "material_id": "$1.material_id"}}
+{"tool": "rotate", "arguments": {"ids": ["$6.created[0]"], "pivot_mm": [0, 0, 0], "axis": "x", "degrees": -30}}
+{"tool": "move", "arguments": {"ids": ["$6.created[0]"], "delta_mm": [0, -190.5, 4.75]}}
+{"tool": "rotate", "arguments": {"ids": ["$11.created[0]"], "pivot_mm": [0, 0, 0], "axis": "x", "degrees": 30}}
+{"tool": "move", "arguments": {"ids": ["$11.created[0]"], "delta_mm": [0, 190.5, 4.75]}}
 {"tool": "add_dimension", "arguments": {"start_mm": [-450, 0, 0], "end_mm": [450, 0, 0], "offset_mm": [0, 0, -180], "axis": "x"}}
 {"tool": "add_dimension", "arguments": {"start_mm": [-450, -198.7, 0], "end_mm": [-450, -198.7, 702.3], "offset_mm": [-210, 0, 0], "axis": "z"}}
 {"tool": "add_dimension", "arguments": {"start_mm": [450, -198.7, 0], "end_mm": [450, 217.7, 0], "offset_mm": [170, 0, 0], "axis": "y"}}
 {"tool": "add_text", "arguments": {"point_mm": [0, 0, 702.3], "offset_mm": [0, 0, 230], "text": "HACKBRETTSTAENDER"}}
 {"tool": "add_text", "arguments": {"point_mm": [0, 0, 702.3], "offset_mm": [0, 0, 165], "text": "RAHMEN A 900 X 800, RAHMEN B 810 X 710, INEINANDER KLAPPBAR"}}
 {"tool": "add_text", "arguments": {"point_mm": [0, 0, 690], "offset_mm": [0, 0, 95], "text": "AUFLAGEN 374 MM AUSEINANDER, BRETT LIEGT 12 GRAD SCHRAEG"}}
-{"tool": "add_text", "arguments": {"point_mm": [0, -198.7, 0], "offset_mm": [0, -260, -95], "text": "ALLES 43 X 19 MM: 2 X 900, 2 X 800, 2 X 810, 2 X 710"}}
+{"tool": "add_text", "arguments": {"point_mm": [0, -198.7, 0], "offset_mm": [0, -260, -95], "text": "ALLES 43 X 19 MM: 2 X 900, 2 X 714, 2 X 810, 2 X 624"}}
+{"tool": "add_text", "arguments": {"point_mm": [0, -198.7, 0], "offset_mm": [0, -260, -195], "text": "8 X DOMINO 6 X 40, MITTIG IN 19 MM, 20 MM JE SEITE"}}
 {"tool": "add_text", "arguments": {"point_mm": [0, 0, 334.8], "offset_mm": [0, -350, -150], "text": "KREUZUNG BEI 335 MM, 2 X M8 VERSCHRAUBT, GURT BEGRENZT DIE OEFFNUNG"}}
-{"tool": "paint", "arguments": {"ids": ["$10.created[0]", "$19.created[0]"], "rgb": [208, 168, 150]}}
+{"tool": "paint", "arguments": {"ids": ["$6.created[0]", "$11.created[0]"], "rgb": [208, 168, 150]}}
 {"tool": "check_model", "arguments": {}}
