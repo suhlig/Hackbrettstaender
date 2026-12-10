@@ -33,8 +33,9 @@ Weil die beiden oberen Traversen nicht auf gleicher Höhe liegen (B liegt 78 mm 
 | Abstand der beiden Auflagen | 374 mm |
 | Neigung der Auflagefläche | ca. 12° (vorn tiefer) |
 | Auflagefläche je Traverse | 19 mm breit, 900 bzw. 810 mm lang |
-| Standfläche | rund 400 mm tief, vorn und hinten je eine Auflage |
-| Kanten | R3 gerundet, an der Auflagefläche R2, an der Kreuzung scharf |
+| Standfläche | rund 400 mm tief, vier Füße |
+| Kanten | R3 gerundet, an der Kreuzung und den Fugen scharf |
+| Öffnung begrenzen | Kette mit Haken, in Gliedern verstellbar |
 
 ## Holzton
 
@@ -90,7 +91,7 @@ Jede der acht Ecken ist ein stumpfer Stoß mit einem **Domino 6 × 40 mm**. Für
 
 Der Domino steht in der Rahmenebene, also in Längsrichtung des Stiels, und geht je 20 mm in beide Teile: in die Stirnfläche des Stiels und von der Traverse deren 43 mm Höhe hinauf, sodass darunter 23 mm stehen bleiben. Quer liegt er mittig: 6 mm in der 19-mm-Dicke (6,5 mm Fleisch je Seite) und mittig in der 43-mm-Breite, die Mittellinie also 21,5 mm von jeder Kante. In der Traverse liegt die Schlitzmitte damit ebenfalls 21,5 mm vom Traversenende, die Schlitzkante 11,5 mm, weil die Außenkante des Stiels bündig mit diesem Ende liegt. An der Kreuzung bleibt es bei den zwei M8-Bolzen: Dort würde ein Domino das Falten verhindern.
 
-Die vollständige Anleitung – Reihenfolge, Maschineneinstellungen, Anreißmaße, Prüfpunkte und Fehlersuche – steht in **`docs/bauanleitung.md`**.
+Die vollständige Anleitung – Reihenfolge, Maschineneinstellungen, Anreißmaße, Prüfpunkte und Fehlersuche – steht als **`docs/bauanleitung.pdf`** zum Ausdrucken bereit, die Typst-Quelle liegt daneben in `docs/bauanleitung.typ`.
 
 ## Klappen
 
@@ -119,7 +120,8 @@ Alle Maße stehen im Rezept `build.bup.jsonl`; wer etwas ändern will, ändert d
 | `docs/beschlaege-bauhaus.md` | Die Beschläge der Kreuzung mit Produktlinks, Preisen und Bestand, generiert |
 | `docs/beschlaege-bauhaus.csv` | Dieselben Daten maschinenlesbar, eine Zeile je Teil |
 | `docs/beschlaege-verfuegbarkeit.csv` | Bestand der Beschläge je Markt |
-| `docs/bauanleitung.md` | Bauanleitung für die Werkstatt, Schritt für Schritt |
+| `docs/bauanleitung.pdf` | Bauanleitung für die Werkstatt, für A4 ausgedruckt |
+| `docs/bauanleitung.typ` | Quelle der Anleitung, mit `typst compile docs/bauanleitung.typ` neu gebaut |
 | `tools/refresh_bauhaus.py` | Holt Holz und Beschläge neu (`--refresh` lädt jede Seite und jeden Bestand) |
 
 Öffnen und prüfen:
@@ -147,7 +149,7 @@ benchup call hackbrettstaender.bup --batch build.bup.jsonl --brief
 
 - Für die Maße wurde ein Hackbrett von etwa 1000 × 400 mm und eine Spielhöhe von rund 700 mm angenommen. Passt das Instrument nicht, sind Rahmenhöhen und Breiten im Rezept schnell angepasst.
 - Die Ecken sind als stumpfer Stoß gezeichnet, Lage und Größe der Dominos stehen als Notiz im Modell: BenchUp schneidet Verbindungen nur aus zwei sich überlappenden Brettern und kennt keine losen Verbindungsmittel.
-- Die Kantenrundung ist im Modell enthalten: R3 auf den Längskanten, R2 an der Auflagefläche. An der Kreuzung und an den Stoßfugen ist sie scharf gezeichnet, weil das Modell nur ganze Kanten kennt – in der Werkstatt läuft die Rundung dort 60 mm vor der Kreuzung und 12 mm vor jeder Fuge aus.
+- Die Kantenrundung ist im Modell enthalten (R3 auf allen Längskanten). An der Kreuzung und an den Stoßfugen ist sie scharf gezeichnet, weil das Modell nur ganze Kanten kennt – in der Werkstatt läuft die Rundung dort 60 mm vor der Kreuzung und 12 mm vor jeder Fuge aus.
 - Bildtexturen kann BenchUp nicht auf Materialien legen; die Bretter tragen deshalb den aus der Textur entnommenen Farbton statt der Maserung.
 - Die getreppten Auflagekerben des Vorbilds sind bewusst nicht übernommen: Das Hackbrett liegt hier flächig auf den beiden oberen Traversen. Wenn du die Kerben willst (zur Fixierung des Bretts oder für zwei Neigungswinkel), können sie als Stufen in die Stiele geschnitten werden.
-- Die Fußanschrägung ist im Modell nicht enthalten; die Rahmen stehen dort auf ihrer Unterkante. Auf der Werkbank wird die Kante zwischen Unterseite und Außenfläche der beiden unteren Traversen auf 30° abgeschrägt, sodass eine 19 mm breite Fläche aufliegt – der Ständer steht dadurch etwa 8 mm tiefer als gezeichnet.
+- Die Fußanschrägung und die Ausklinkung sind im Modell nicht enthalten; die Rahmen stehen dort auf ihrer Unterkante. Auf der Werkbank wird die Kante zwischen Unterseite und Außenfläche der beiden unteren Traversen auf 30° abgeschrägt, sodass eine 19 mm breite Fläche aufliegt, und in deren Mitte 4–5 mm tief ausgeklinkt, sodass je Traverse zwei Füße bleiben – der Ständer steht dadurch etwa 8 mm tiefer als gezeichnet.

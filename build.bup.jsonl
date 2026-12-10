@@ -10,12 +10,12 @@
 {"tool": "add_profile", "arguments": {"id": "$2.created[0]", "profile": "roundover", "width_mm": 3, "between": [["-x", "+y"], ["-x", "-y"]]}}
 {"tool": "add_profile", "arguments": {"id": "$3.created[0]", "profile": "roundover", "width_mm": 3, "between": [["+x", "+y"], ["+x", "-y"]]}}
 {"tool": "add_profile", "arguments": {"id": "$4.created[0]", "profile": "roundover", "width_mm": 3, "between": [["+y", "-z"], ["-y", "-z"]]}}
-{"tool": "add_profile", "arguments": {"id": "$4.created[0]", "profile": "roundover", "width_mm": 2, "between": [["+y", "+z"], ["-y", "+z"]]}}
+{"tool": "add_profile", "arguments": {"id": "$4.created[0]", "profile": "roundover", "width_mm": 3, "between": [["+y", "+z"], ["-y", "+z"]]}}
 {"tool": "add_profile", "arguments": {"id": "$5.created[0]", "profile": "roundover", "width_mm": 3, "between": [["+y", "+z"], ["-y", "+z"]]}}
 {"tool": "add_profile", "arguments": {"id": "$6.created[0]", "profile": "roundover", "width_mm": 3, "between": [["+x", "+y"], ["+x", "-y"]]}}
 {"tool": "add_profile", "arguments": {"id": "$7.created[0]", "profile": "roundover", "width_mm": 3, "between": [["-x", "+y"], ["-x", "-y"]]}}
 {"tool": "add_profile", "arguments": {"id": "$8.created[0]", "profile": "roundover", "width_mm": 3, "between": [["+y", "-z"], ["-y", "-z"]]}}
-{"tool": "add_profile", "arguments": {"id": "$8.created[0]", "profile": "roundover", "width_mm": 2, "between": [["+y", "+z"], ["-y", "+z"]]}}
+{"tool": "add_profile", "arguments": {"id": "$8.created[0]", "profile": "roundover", "width_mm": 3, "between": [["+y", "+z"], ["-y", "+z"]]}}
 {"tool": "add_profile", "arguments": {"id": "$9.created[0]", "profile": "roundover", "width_mm": 3, "between": [["+y", "+z"], ["-y", "+z"]]}}
 {"tool": "group", "arguments": {"ids": ["$2.created", "$3.created", "$4.created", "$5.created"], "name": "Rahmen A hoch", "component": false}}
 {"tool": "group", "arguments": {"ids": ["$6.created", "$7.created", "$8.created", "$9.created"], "name": "Rahmen B flach", "component": false}}
@@ -30,9 +30,9 @@
 {"tool": "add_text", "arguments": {"point_mm": [0, 0, 702.3], "offset_mm": [0, 0, 230], "text": "HACKBRETTSTAENDER"}}
 {"tool": "add_text", "arguments": {"point_mm": [0, 0, 702.3], "offset_mm": [0, 0, 165], "text": "RAHMEN A 900 X 800, RAHMEN B 810 X 710, INEINANDER KLAPPBAR"}}
 {"tool": "add_text", "arguments": {"point_mm": [0, 0, 690], "offset_mm": [0, 0, 95], "text": "AUFLAGEN 374 MM AUSEINANDER, BRETT LIEGT 12 GRAD SCHRAEG"}}
-{"tool": "add_text", "arguments": {"point_mm": [0, 0, 702.3], "offset_mm": [0, 0, 20], "text": "KANTEN R2,5 BIS R3 GERUNDET, AN DER KREUZUNG UND DEN FUEGEN SCHARF"}}
+{"tool": "add_text", "arguments": {"point_mm": [0, 0, 702.3], "offset_mm": [0, 0, 20], "text": "KANTEN R3 GERUNDET, AN DER KREUZUNG UND DEN FUEGEN SCHARF"}}
 {"tool": "add_text", "arguments": {"point_mm": [0, -198.7, 0], "offset_mm": [0, -260, -95], "text": "ALLES 43 X 19 MM: 2 X 900, 2 X 714, 2 X 810, 2 X 624"}}
 {"tool": "add_text", "arguments": {"point_mm": [0, -198.7, 0], "offset_mm": [0, -260, -195], "text": "8 X DOMINO 6 X 40, MITTIG IN 19 MM, 20 MM JE SEITE"}}
-{"tool": "add_text", "arguments": {"point_mm": [0, 0, 334.8], "offset_mm": [0, -350, -150], "text": "KREUZUNG BEI 335 MM, 2 X M8 VERSCHRAUBT, GURT BEGRENZT DIE OEFFNUNG"}}
+{"tool": "add_text", "arguments": {"point_mm": [0, 0, 334.8], "offset_mm": [0, -350, -150], "text": "KREUZUNG BEI 335 MM, 2 X M8 VERSCHRAUBT, KETTE BEGRENZT DIE OEFFNUNG"}}
 {"tool": "paint", "arguments": {"ids": ["$20.created[0]", "$21.created[0]"], "rgb": [208, 168, 150]}}
 {"tool": "check_model", "arguments": {}}

@@ -23,7 +23,7 @@ Stand: 2026-12-10
 
 ## Was das für den Ständer heißt
 
-Der Ständer braucht drei Stollen à 2,5 m im Querschnitt 19 × 43 mm, also **16,80 €** Holz und rund **4,1 kg** – das ist der kleinste Posten am Bau. Die Beschläge der Kreuzung stehen mit Preisen und Produktlinks in `docs/beschlaege-bauhaus.md`; Dominos, Gurt und Oberfläche kommen dazu und stehen in keiner der beiden Listen.
+Der Ständer braucht drei Stollen à 2,5 m im Querschnitt 19 × 43 mm, also **16,80 €** Holz und rund **4,1 kg** – das ist der kleinste Posten am Bau. Die Beschläge der Kreuzung stehen mit Preisen und Produktlinks in `docs/beschlaege-bauhaus.md`; Dominos, Kette und Oberfläche kommen dazu und stehen in keiner der beiden Listen.
 
 ## Muster
 
