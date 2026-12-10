@@ -13,7 +13,7 @@ Der Ständer besteht aus genau zwei Rahmen, die gegeneinander geneigt und an ihr
 - **Rahmen A** (hoch, hinten) ist 900 × 800 mm groß und trägt die hintere Auflage.
 - **Rahmen B** (flach, vorn) ist 810 × 710 mm groß und trägt die vordere, tiefere Auflage.
 
-Rahmen B ist bewusst so bemessen, dass er in die lichte Öffnung von Rahmen A passt (A innen 814 × 714 mm, B außen 810 × 710 mm). Zum Transport werden die Rahmen um die beiden Bolzen ineinandergedreht und liegen dann als flaches Paket von etwa 40 mm Dicke übereinander.
+Rahmen B ist bewusst kleiner als A (810 × 710 gegen 900 × 800 mm); an der Kreuzung liegen die Stiele 2 mm auseinander, sodass sich die Rahmen berührungsfrei ineinanderdrehen lassen. Zum Transport werden sie um die beiden Bolzen zusammengeklappt und liegen dann als Paket von etwa 40 mm Dicke übereinander.
 
 Weil die beiden oberen Traversen nicht auf gleicher Höhe liegen (B liegt 78 mm tiefer), liegt das Hackbrett mit etwa 12° nach vorn geneigt auf – so, wie man es spielt.
 
@@ -23,16 +23,17 @@ Weil die beiden oberen Traversen nicht auf gleicher Höhe liegen (B liegt 78 mm 
 
 | Größe | Wert |
 |---|---|
-| Stellmaß (B × T × H) | 900 × 416 × 702 mm |
+| Stellmaß (B × T × H) | 900 × 416 × 693 mm |
 | Rahmen A außen | 900 × 800 mm |
 | Rahmen B außen | 810 × 710 mm |
 | Alle Bauteile | 43 × 19 mm |
 | Eckverbindung | 8 × Domino 6 × 40 mm, je 20 mm in beiden Teilen |
 | Neigung je Rahmen | 30° (Öffnungswinkel 60°) |
-| Kreuzungshöhe / Schrauben | 335 mm über dem Boden, 2 × Gewindestange M8 mit Stoppmutter |
+| Kreuzungshöhe / Schrauben | 325 mm über dem Boden, 2 × Gewindestange M8 mit Stoppmutter |
 | Abstand der beiden Auflagen | 374 mm |
 | Neigung der Auflagefläche | ca. 12° (vorn tiefer) |
 | Auflagefläche je Traverse | 19 mm breit, 900 bzw. 810 mm lang |
+| Füße | die unteren Stielenden, auf 30° angeschrägt, Auflage je 43 × 22 mm |
 | Standfläche | rund 400 mm tief, vier Füße |
 | Kanten | R3 gerundet, an der Kreuzung und den Fugen scharf |
 | Öffnung begrenzen | Kette mit Haken, in Gliedern verstellbar |
@@ -47,22 +48,24 @@ Damit der Ton in BenchUp auch zu sehen ist, muss die Flächendarstellung (**face
 
 ## Zuschnitt
 
-Acht Teile, fertig auf Länge. Die Traversen laufen über die volle Rahmenbreite, die Stiele stoßen stumpf dagegen; die Dominos kommen als Verbindungsmittel dazu, am Holz braucht es keine Zugabe.
+Acht Teile, fertig auf Länge. Die obere Traverse läuft über die volle Rahmenbreite, die Stiele stehen von ihr bis zum Boden; die untere Strebe sitzt zwischen den Stielen und lässt unten 80 mm für die Füße frei. Die Dominos kommen als Verbindungsmittel dazu, am Holz braucht es keine Zugabe – außer an den Stielenden, dort nimmt die Fußgehrung 11 mm weg.
 
 | Teil | Länge | Stück |
 |---|---|---|
-| Rahmen A, Traverse oben/unten | 900 mm | 2 |
-| Rahmen A, Stiel links/rechts | 714 mm | 2 |
-| Rahmen B, Traverse oben/unten | 810 mm | 2 |
-| Rahmen B, Stiel links/rechts | 624 mm | 2 |
+| Rahmen A, Traverse oben | 900 mm | 1 |
+| Rahmen A, Riegel unten (zwischen den Stielen) | 814 mm | 1 |
+| Rahmen A, Stiel links/rechts | 757 mm | 2 |
+| Rahmen B, Traverse oben | 810 mm | 1 |
+| Rahmen B, Riegel unten (zwischen den Stielen) | 724 mm | 1 |
+| Rahmen B, Stiel links/rechts | 667 mm | 2 |
 
-Die Stiele sind um die beiden Traversenstärken von 43 mm kürzer als die Rahmenhöhe, weil sie jetzt zwischen den Traversen sitzen statt mit ihnen überblattet zu sein: 800 − 86 = 714 und 710 − 86 = 624 mm.
+Die Stiele reichen vom Boden bis zur oberen Traverse und sind deshalb um deren Stärke kürzer als die Rahmenhöhe: 800 − 43 = 757 und 710 − 43 = 667 mm. Die untere Strebe sitzt zwischen ihnen: 900 − 86 = 814 und 810 − 86 = 724 mm. Zum Zuschnitt kommen an den Stielen 11 mm zu, die die 30°-Gehrung an den Fußenden wieder wegnimmt.
 
 Das reicht aus **drei Stollen à 2,5 m**:
 
-- Stollen 1: 900 + 810 + 624 = 2334 mm
-- Stollen 2: 900 + 714 + 624 = 2238 mm
-- Stollen 3: 714 + 810 = 1524 mm
+- Stollen 1: 900 + 814 + 757 = 2471 mm
+- Stollen 2: 810 + 724 + 757 = 2291 mm
+- Stollen 3: 667 + 667 = 1334 mm
 
 Drei Stollen à 5,60 € sind **16,80 €** Holz und rund 4,1 kg. Preise, Gewichte und der Bestand in den Märkten im Umkreis stehen in `docs/regalstollen-bauhaus.md`; die Tabellen dort werden von `tools/refresh_bauhaus.py` aus den Produktseiten erzeugt.
 
@@ -89,7 +92,7 @@ Eine Schlossschraube wäre die naheliegende Alternative, weil ihr Kopf das Verdr
 
 Jede der acht Ecken ist ein stumpfer Stoß mit einem **Domino 6 × 40 mm**. Für 43 × 19 mm Buchenleimholz ist das die passende Verbindung: 6 mm sind ein Drittel der 19 mm Dicke, und der Stoß behält den vollen Querschnitt. Eine Überblattung würde die Ecke genau dort auf 9,5 mm halbieren, wo das größte Moment sitzt. Getragen wird der Stoß ohnehin auf Druck – der Stiel steht unter der Traverse –, der Domino hält die Ecke in Form und nimmt die Kräfte aus Aufstellen, Anlehnen und Rangieren.
 
-Der Domino steht in der Rahmenebene, also in Längsrichtung des Stiels, und geht je 20 mm in beide Teile: in die Stirnfläche des Stiels und von der Traverse deren 43 mm Höhe hinauf, sodass darunter 23 mm stehen bleiben. Quer liegt er mittig: 6 mm in der 19-mm-Dicke (6,5 mm Fleisch je Seite) und mittig in der 43-mm-Breite, die Mittellinie also 21,5 mm von jeder Kante. In der Traverse liegt die Schlitzmitte damit ebenfalls 21,5 mm vom Traversenende, die Schlitzkante 11,5 mm, weil die Außenkante des Stiels bündig mit diesem Ende liegt. An der Kreuzung bleibt es bei den zwei M8-Bolzen: Dort würde ein Domino das Falten verhindern.
+Der Domino steht in der Rahmenebene und geht je 20 mm in beide Teile. Quer liegt er mittig in der 19-mm-Dicke, also 6,5 mm Fleisch je Seite. In der 43-mm-Richtung liegt er ebenfalls mittig, mit der Mittellinie 21,5 mm von jeder Kante: an den oberen Ecken heißt das 21,5 mm vom Traversenende (Schlitzkante 11,5 mm), an den unteren 21,5 mm über der Unterkante der Strebe, also 101,5 mm über dem Fuß. An der Kreuzung bleibt es bei den zwei M8-Bolzen: Dort würde ein Domino das Falten verhindern.
 
 Die vollständige Anleitung – Reihenfolge, Maschineneinstellungen, Anreißmaße, Prüfpunkte und Fehlersuche – steht als **`docs/bauanleitung.pdf`** zum Ausdrucken bereit, die Typst-Quelle liegt daneben in `docs/bauanleitung.typ`.
 
@@ -152,4 +155,4 @@ benchup call hackbrettstaender.bup --batch build.bup.jsonl --brief
 - Die Kantenrundung ist im Modell enthalten (R3 auf allen Längskanten). An der Kreuzung und an den Stoßfugen ist sie scharf gezeichnet, weil das Modell nur ganze Kanten kennt – in der Werkstatt läuft die Rundung dort 60 mm vor der Kreuzung und 12 mm vor jeder Fuge aus.
 - Bildtexturen kann BenchUp nicht auf Materialien legen; die Bretter tragen deshalb den aus der Textur entnommenen Farbton statt der Maserung.
 - Die getreppten Auflagekerben des Vorbilds sind bewusst nicht übernommen: Das Hackbrett liegt hier flächig auf den beiden oberen Traversen. Wenn du die Kerben willst (zur Fixierung des Bretts oder für zwei Neigungswinkel), können sie als Stufen in die Stiele geschnitten werden.
-- Die Fußanschrägung und die Ausklinkung sind im Modell nicht enthalten; die Rahmen stehen dort auf ihrer Unterkante. Auf der Werkbank wird die Kante zwischen Unterseite und Außenfläche der beiden unteren Traversen auf 30° abgeschrägt, sodass eine 19 mm breite Fläche aufliegt, und in deren Mitte 4–5 mm tief ausgeklinkt, sodass je Traverse zwei Füße bleiben – der Ständer steht dadurch etwa 8 mm tiefer als gezeichnet.
+- Die Fußgehrung ist im Modell nicht enthalten: Die Stiele enden dort rechtwinklig, ihre Ecken reichen 9,5 mm unter die Auflagefläche. Auf der Werkbank werden die unteren Stielenden auf 30° angeschrägt, sodass eine 43 × 22 mm große waagerechte Fläche aufliegt; die Höhe von 693 mm und die Kreuzung bei 325 mm im Modell sind die des fertigen Ständers.
