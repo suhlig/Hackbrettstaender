@@ -61,6 +61,8 @@ Das reicht aus **drei Stollen à 2,5 m**:
 - Stollen 2: 900 + 714 + 624 = 2238 mm
 - Stollen 3: 714 + 810 = 1524 mm
 
+Drei Stollen à 5,60 € sind **16,80 €** Holz. Die ganze Preisliste des Sortiments, auch in anderen Querschnitten und in Eiche, steht in `docs/regalstollen-bauhaus.md` (Stand 2026-12-10).
+
 ## Bau
 
 Jede der acht Ecken ist ein stumpfer Stoß mit einem **Domino 6 × 40 mm**. Für 43 × 19 mm Buchenleimholz ist das die passende Verbindung: 6 mm sind ein Drittel der 19 mm Dicke, und der Stoß behält den vollen Querschnitt. Eine Überblattung würde die Ecke genau dort auf 9,5 mm halbieren, wo das größte Moment sitzt. Getragen wird der Stoß ohnehin auf Druck – der Stiel steht unter der Traverse –, der Domino hält die Ecke in Form und nimmt die Kräfte aus Aufstellen, Anlehnen und Rangieren.
@@ -95,6 +97,7 @@ Alle Maße stehen im Rezept `build.bup.jsonl`; wer etwas ändern will, ändert d
 | `build.bup.jsonl` | Rezept, das das Projekt von Null aufbaut |
 | `docs/iso.png`, `docs/seite.png`, `docs/front.png` | Ansichten aus dem Modell |
 | `docs/buche-textur.jpg` | Holzton-Vorlage, aus der die Farbe im Modell stammt |
+| `docs/regalstollen-bauhaus.md` | Preisliste der Bauhaus-Regalstollen (Stand 2026-12-10) |
 
 Öffnen und prüfen:
 
