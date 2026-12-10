@@ -61,7 +61,7 @@ Das reicht aus **drei Stollen à 2,5 m**:
 - Stollen 2: 900 + 714 + 624 = 2238 mm
 - Stollen 3: 714 + 810 = 1524 mm
 
-Drei Stollen à 5,60 € sind **16,80 €** Holz. Die ganze Preisliste des Sortiments, auch in anderen Querschnitten und in Eiche, steht in `docs/regalstollen-bauhaus.md` (Stand 2026-12-10).
+Drei Stollen à 5,60 € sind **16,80 €** Holz und rund 4,1 kg. Preise, Gewichte und der Bestand in den Märkten im Umkreis stehen in `docs/regalstollen-bauhaus.md`; die Tabellen dort werden von `tools/refresh_regalstollen.py` aus den Produktseiten erzeugt.
 
 ## Bau
 
@@ -97,7 +97,10 @@ Alle Maße stehen im Rezept `build.bup.jsonl`; wer etwas ändern will, ändert d
 | `build.bup.jsonl` | Rezept, das das Projekt von Null aufbaut |
 | `docs/iso.png`, `docs/seite.png`, `docs/front.png` | Ansichten aus dem Modell |
 | `docs/buche-textur.jpg` | Holzton-Vorlage, aus der die Farbe im Modell stammt |
-| `docs/regalstollen-bauhaus.md` | Preisliste der Bauhaus-Regalstollen (Stand 2026-12-10) |
+| `docs/regalstollen-bauhaus.md` | Preis-, Gewichts- und Bestandsliste, Tabellen generiert |
+| `docs/regalstollen-bauhaus.csv` | Dieselben Daten maschinenlesbar, eine Zeile je Variante |
+| `docs/regalstollen-verfuegbarkeit.csv` | Bestand je Variante und Markt |
+| `tools/refresh_regalstollen.py` | Holt alles neu (`--refresh` lädt jede Seite und jeden Bestand) |
 
 Öffnen und prüfen:
 
