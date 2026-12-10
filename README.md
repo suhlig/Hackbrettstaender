@@ -13,7 +13,7 @@ Der Ständer besteht aus genau zwei Rahmen, die gegeneinander geneigt und an ihr
 - **Rahmen A** (hoch, hinten) ist 900 × 800 mm groß und trägt die hintere Auflage.
 - **Rahmen B** (flach, vorn) ist 810 × 710 mm groß und trägt die vordere, tiefere Auflage.
 
-Rahmen B ist bewusst so bemessen, dass er in die lichte Öffnung von Rahmen A passt (A innen 814 × 714 mm, B außen 810 × 710 mm). Zum Transport werden die beiden Schrauben gelöst, die Rahmen aufeinandergelegt und das Ganze ist ein flaches Paket von etwa 40 mm Dicke.
+Rahmen B ist bewusst so bemessen, dass er in die lichte Öffnung von Rahmen A passt (A innen 814 × 714 mm, B außen 810 × 710 mm). Zum Transport werden die Rahmen um die beiden Bolzen ineinandergedreht und liegen dann als flaches Paket von etwa 40 mm Dicke übereinander.
 
 Weil die beiden oberen Traversen nicht auf gleicher Höhe liegen (B liegt 78 mm tiefer), liegt das Hackbrett mit etwa 12° nach vorn geneigt auf – so, wie man es spielt.
 
@@ -33,6 +33,8 @@ Weil die beiden oberen Traversen nicht auf gleicher Höhe liegen (B liegt 78 mm 
 | Abstand der beiden Auflagen | 374 mm |
 | Neigung der Auflagefläche | ca. 12° (vorn tiefer) |
 | Auflagefläche je Traverse | 19 mm breit, 900 bzw. 810 mm lang |
+| Standfläche | rund 400 mm tief, vorn und hinten je eine Auflage |
+| Kanten | R3 gerundet, an der Auflagefläche R2, an der Kreuzung scharf |
 
 ## Holzton
 
@@ -86,14 +88,9 @@ Eine Schlossschraube wäre die naheliegende Alternative, weil ihr Kopf das Verdr
 
 Jede der acht Ecken ist ein stumpfer Stoß mit einem **Domino 6 × 40 mm**. Für 43 × 19 mm Buchenleimholz ist das die passende Verbindung: 6 mm sind ein Drittel der 19 mm Dicke, und der Stoß behält den vollen Querschnitt. Eine Überblattung würde die Ecke genau dort auf 9,5 mm halbieren, wo das größte Moment sitzt. Getragen wird der Stoß ohnehin auf Druck – der Stiel steht unter der Traverse –, der Domino hält die Ecke in Form und nimmt die Kräfte aus Aufstellen, Anlehnen und Rangieren.
 
-Der Domino steht in der Rahmenebene, also in Längsrichtung des Stiels, und geht je 20 mm in beide Teile: in die Stirnfläche des Stiels und von der Traverse deren 43 mm Höhe hinauf, sodass darunter 23 mm stehen bleiben. Quer liegt er mittig: 6 mm in der 19-mm-Dicke (6,5 mm Fleisch je Seite) und mittig in der 43-mm-Breite (11,5 mm Rand je Seite). In der Traverse sitzt der Schlitz damit 11,5 mm vom Traversenende, weil die Außenkante des Stiels bündig mit diesem Ende liegt. An der Kreuzung bleibt es bei den zwei M8-Bolzen: Dort würde ein Domino das Falten verhindern.
+Der Domino steht in der Rahmenebene, also in Längsrichtung des Stiels, und geht je 20 mm in beide Teile: in die Stirnfläche des Stiels und von der Traverse deren 43 mm Höhe hinauf, sodass darunter 23 mm stehen bleiben. Quer liegt er mittig: 6 mm in der 19-mm-Dicke (6,5 mm Fleisch je Seite) und mittig in der 43-mm-Breite, die Mittellinie also 21,5 mm von jeder Kante. In der Traverse liegt die Schlitzmitte damit ebenfalls 21,5 mm vom Traversenende, die Schlitzkante 11,5 mm, weil die Außenkante des Stiels bündig mit diesem Ende liegt. An der Kreuzung bleibt es bei den zwei M8-Bolzen: Dort würde ein Domino das Falten verhindern.
 
-1. **Rahmen A und B je als Rechteck verleimen.** Anreißen, fräsen, trocken zusammenstecken und prüfen: Die Mittellinie des Stiels liegt 21,5 mm von seiner Außenkante, und diese Kante ist die Bezugskante für das Traversenende. Je Ecke einen der beiden Schlitze auf „breit“ fräsen, damit die Ecke ohne Zwang zusammenrutscht. Beim Verleimen die Diagonalen kontrollieren – Rahmen A 1204 mm, Rahmen B 1077 mm –, denn ein Stoß mit Domino richtet sich nicht von selbst aus, und ein einmal verzogener Rahmen bleibt verzogen. Kleber: D3-Leim, ein Buche-Domino hält in Buche sehr gut.
-2. **Füße anschrägen.** Weil die Rahmen später mit 30° Neigung stehen, liegt die Unterseite der unteren Traverse sonst nur auf einer Kante auf. Die Unterseite an beiden Enden um 30° anschrägen (maximal 9,5 mm), sodass sie waagerecht auf dem Boden steht.
-3. **Kreuzung bohren.** Beide Rahmen wie in der Zeichnung aufstellen: Auflagen 374 mm auseinander, Kreuzung 335 mm hoch, Rahmen B mittig in A. An den beiden Kreuzungspunkten je ein Ø 8,5-mm-Loch quer durch beide Stiele bohren. Die Stiele liegen dort 2 mm nebeneinander; in diesen Spalt kommt später die Kunststoffscheibe.
-4. **Verschrauben.** Durch beide Kreuzungen je eine Gewindestange M8 stecken: in den 2-mm-Spalt zwischen den Stielen eine Kunststoffscheibe, außen je eine Unterlegscheibe, dann die Stoppmutter. Die Muttern so einstellen, dass sich die Rahmen gerade noch von Hand drehen – die Kunststoffscheibe ist die Gleitfläche. Danach wird nichts mehr nachgestellt.
-5. **Öffnung begrenzen.** Ein Gurt oder eine Kette zwischen den beiden unteren Traversen verhindert, dass der Ständer weiter aufklappt und wegrutscht. Beim Vorbild ist genau das die rote Schnur.
-6. **Oberfläche.** Schliff 120/180/240, danach Hartöl oder Wachs – Buche-Leimholz dunkelt stark nach, das ist bei einem Ständer aus dem Baumarkt normal.
+Die vollständige Anleitung – Reihenfolge, Maschineneinstellungen, Anreißmaße, Prüfpunkte und Fehlersuche – steht in **`docs/bauanleitung.md`**.
 
 ## Klappen
 
@@ -122,6 +119,7 @@ Alle Maße stehen im Rezept `build.bup.jsonl`; wer etwas ändern will, ändert d
 | `docs/beschlaege-bauhaus.md` | Die Beschläge der Kreuzung mit Produktlinks, Preisen und Bestand, generiert |
 | `docs/beschlaege-bauhaus.csv` | Dieselben Daten maschinenlesbar, eine Zeile je Teil |
 | `docs/beschlaege-verfuegbarkeit.csv` | Bestand der Beschläge je Markt |
+| `docs/bauanleitung.md` | Bauanleitung für die Werkstatt, Schritt für Schritt |
 | `tools/refresh_bauhaus.py` | Holt Holz und Beschläge neu (`--refresh` lädt jede Seite und jeden Bestand) |
 
 Öffnen und prüfen:
@@ -148,7 +146,8 @@ benchup call hackbrettstaender.bup --batch build.bup.jsonl --brief
 ## Annahmen und offene Punkte
 
 - Für die Maße wurde ein Hackbrett von etwa 1000 × 400 mm und eine Spielhöhe von rund 700 mm angenommen. Passt das Instrument nicht, sind Rahmenhöhen und Breiten im Rezept schnell angepasst.
-- Schrauben, Dominos, Gurt und Filzgleiter sind nicht modelliert: BenchUp schneidet Verbindungen nur aus zwei sich überlappenden Brettern und kennt keine losen Verbindungsmittel. Die Ecken sind deshalb als stumpfer Stoß gezeichnet, Lage und Größe der Dominos stehen als Notiz im Modell.
+- Die Ecken sind als stumpfer Stoß gezeichnet, Lage und Größe der Dominos stehen als Notiz im Modell: BenchUp schneidet Verbindungen nur aus zwei sich überlappenden Brettern und kennt keine losen Verbindungsmittel.
+- Die Kantenrundung ist im Modell enthalten: R3 auf den Längskanten, R2 an der Auflagefläche. An der Kreuzung und an den Stoßfugen ist sie scharf gezeichnet, weil das Modell nur ganze Kanten kennt – in der Werkstatt läuft die Rundung dort 60 mm vor der Kreuzung und 12 mm vor jeder Fuge aus.
 - Bildtexturen kann BenchUp nicht auf Materialien legen; die Bretter tragen deshalb den aus der Textur entnommenen Farbton statt der Maserung.
 - Die getreppten Auflagekerben des Vorbilds sind bewusst nicht übernommen: Das Hackbrett liegt hier flächig auf den beiden oberen Traversen. Wenn du die Kerben willst (zur Fixierung des Bretts oder für zwei Neigungswinkel), können sie als Stufen in die Stiele geschnitten werden.
-- Die Fußanschrägung ist im Modell nicht enthalten; die Rahmen stehen dort auf ihrer Unterkante. Auf der Werkbank gehört der 30°-Schnitt an die Unterseite der unteren Traversen.
+- Die Fußanschrägung ist im Modell nicht enthalten; die Rahmen stehen dort auf ihrer Unterkante. Auf der Werkbank wird die Kante zwischen Unterseite und Außenfläche der beiden unteren Traversen auf 30° abgeschrägt, sodass eine 19 mm breite Fläche aufliegt – der Ständer steht dadurch etwa 8 mm tiefer als gezeichnet.
