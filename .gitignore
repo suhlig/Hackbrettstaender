@@ -1,0 +1,2 @@
+# Downloaded product pages, kept so that a refresh only reloads what changed.
+.cache/
