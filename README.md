@@ -33,6 +33,12 @@ Weil die beiden oberen Traversen nicht auf gleicher Höhe liegen (B liegt 78 mm 
 | Neigung der Auflagefläche | ca. 12° (vorn tiefer) |
 | Auflagefläche je Traverse | 19 mm breit, 900 bzw. 810 mm lang |
 
+## Holzton
+
+![Buchenoberfläche der Regalstollen](docs/buche-textur.jpg)
+
+Die Bretter sind im Modell in einem warmen Bucheton eingefärbt (RGB 208/168/150), der aus der Oberfläche der Regalstollen entnommen ist – die Textur liegt als `docs/buche-textur.jpg` im Repo. BenchUp kann keine Bildtexturen auf Materialien legen, sondern Flächen nur einfarbig einfärben, deshalb steht der Farbton stellvertretend für die Maserung. Nach dem Ölen wird das Holz etwas kräftiger und röter als im Render.
+
 ## Zuschnitt
 
 Acht Teile, fertig auf Länge. Die Überblattungen werden aus dem vorhandenen Querschnitt geschnitten, es kommt keine Zugabe dazu.
@@ -79,6 +85,7 @@ Alle Maße stehen im Rezept `build.bup.jsonl`; wer etwas ändern will, ändert d
 | `hackbrettstaender.bup` | BenchUp-Projekt mit beiden Rahmen, Zapfen, Maßen und Notizen |
 | `build.bup.jsonl` | Rezept, das das Projekt von Null aufbaut |
 | `docs/iso.png`, `docs/seite.png`, `docs/front.png` | Ansichten aus dem Modell |
+| `docs/buche-textur.jpg` | Holzton-Vorlage, aus der die Farbe im Modell stammt |
 | `docs/referenz-petutschnigg.jpg` | Vorbildfoto |
 
 Öffnen und prüfen:
@@ -106,5 +113,6 @@ benchup call hackbrettstaender.bup --batch build.bup.jsonl --brief
 
 - Für die Maße wurde ein Hackbrett von etwa 1000 × 400 mm und eine Spielhöhe von rund 700 mm angenommen. Passt das Instrument nicht, sind Rahmenhöhen und Breiten im Rezept schnell angepasst.
 - Schrauben, Gurt und Filzgleiter sind nicht modelliert, weil BenchUp keine Verbindungselemente kennt. Sie stehen als Notiz im Modell.
+- Bildtexturen kann BenchUp nicht auf Materialien legen; die Bretter tragen deshalb den aus der Textur entnommenen Farbton statt der Maserung.
 - Die getreppten Auflagekerben des Vorbilds sind bewusst nicht übernommen: Das Hackbrett liegt hier flächig auf den beiden oberen Traversen. Wenn du die Kerben willst (zur Fixierung des Bretts oder für zwei Neigungswinkel), können sie als Stufen in die Stiele geschnitten werden.
 - Die Fußanschrägung ist im Modell nicht enthalten; die Rahmen stehen dort auf ihrer Unterkante. Auf der Werkbank gehört der 30°-Schnitt an die Unterseite der unteren Traversen.

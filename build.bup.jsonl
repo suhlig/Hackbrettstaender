@@ -30,4 +30,5 @@
 {"tool": "add_text", "arguments": {"point_mm": [0, 0, 690], "offset_mm": [0, 0, 95], "text": "AUFLAGEN 374 MM AUSEINANDER, BRETT LIEGT 12 GRAD SCHRAEG"}}
 {"tool": "add_text", "arguments": {"point_mm": [0, -198.7, 0], "offset_mm": [0, -260, -95], "text": "ALLES 43 X 19 MM: 2 X 900, 2 X 800, 2 X 810, 2 X 710"}}
 {"tool": "add_text", "arguments": {"point_mm": [0, 0, 334.8], "offset_mm": [0, -350, -150], "text": "KREUZUNG BEI 335 MM, 2 X M8 VERSCHRAUBT, GURT BEGRENZT DIE OEFFNUNG"}}
+{"tool": "paint", "arguments": {"ids": ["$10.created[0]", "$19.created[0]"], "rgb": [208, 168, 150]}}
 {"tool": "check_model", "arguments": {}}
