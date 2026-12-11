@@ -1,21 +1,41 @@
 #set document(title: "Hackbrettständer – Bauanleitung")
 #set page(
   paper: "a4",
-  margin: (x: 20mm, top: 16mm, bottom: 18mm),
+  margin: (x: 20mm, top: 20mm, bottom: 22mm),
   numbering: "1",
   header: context {
     let page-number = counter(page).get().first()
-    if page-number > 1 {
-      set text(size: 8pt, fill: luma(100))
-      grid(
-        columns: (1fr, auto),
-        [Hackbrettständer – Bauanleitung],
-        [Seite #page-number],
-      )
-    }
+    set text(font: "IBM Plex Sans", size: 8pt, fill: luma(90))
+    grid(
+      columns: (1fr, auto),
+      align: (left + horizon, right + horizon),
+      text(size: 12pt, weight: "bold", fill: luma(30))[Steffen Uhlig – Hobbytischler],
+      [
+        #text(size: 8pt)[Hackbrettständer – Bauanleitung]
+        #linebreak()
+        #text(size: 8pt)[Seite #page-number]
+      ],
+    )
+    v(2pt)
+    line(length: 100%, stroke: 0.5pt + luma(180))
+  },
+  footer: context {
+    set text(font: "IBM Plex Mono", size: 7.5pt, fill: luma(80))
+    v(3pt)
+    line(length: 100%, stroke: 0.5pt + luma(180))
+    v(3pt)
+    grid(
+      columns: (1fr, auto, auto),
+      column-gutter: 10pt,
+      align: (left, center, right),
+      [Werkstatt: Hindenburgstr. 20, 71149 Bondorf],
+      [Telefon: +49 151 2535 0419],
+      [eMail: s\@uhlig.it],
+    )
   },
 )
-#set text(size: 10.5pt, lang: "de")
+#set text(font: "IBM Plex Sans", size: 10.5pt, lang: "de")
+#show raw: set text(font: "IBM Plex Mono")
 #set par(leading: 0.62em, spacing: 1.05em)
 #set heading(numbering: "1.")
 
@@ -231,9 +251,9 @@ Beide Rahmen wie später im Gebrauch zusammenstellen: Rahmen A mit den Holmen 2 
 
 Jetzt ist der Ständer fertig bis auf die Beschläge – und genau jetzt kommt die Oberfläche, nicht nach der Montage.
 
-+ Schliff 240, die Rundungen mit Gefühl und ohne Druck, sonst schleift man sie eckig.
-+ Hartöl oder Wachs, zwei dünne Aufträge. Die Bohrlöcher mit einem Wattestäbchen mitnehmen oder abkleben, damit kein Öl hineinläuft.
-+ Über Nacht trocknen lassen.
++ Mit 120, 180 und 240 schleifen; die Rundungen mit Gefühl und ohne Druck, sonst schleift man sie eckig.
++ Holzöl, einen dünnen Auftrag. Die Bohrlöcher mit einem Wattestäbchen mitnehmen oder abkleben, damit kein Öl hineinläuft.
++ 24 Stunden trocknen lassen.
 
 #hinweis[
   Warum vor den Beschlägen: Öl unter Scheiben und Muttern macht eine Schmiere, die man nie wieder loswird, und die Stoppmuttern sitzen auf geöltem Holz schlechter. Außerdem kommt man an alle Kanten heran, solange keine Gewindestange im Weg ist.
@@ -285,6 +305,8 @@ Den Haken der Kette aushängen, dann Rahmen A um die beiden Bolzen in die Öffnu
   [Das Brett wackelt auf den Auflagen], [Auflagen nicht parallel oder ein Rahmen verzogen; Filzgleiter gleichen nur kleine Unterschiede aus],
   [Die Kette hält nicht], [Haken in ein zu weit außen liegendes Glied eingehängt; ein Glied weiter einhängen und die Öffnung prüfen],
 )
+
+#pagebreak()
 
 = Anhang
 

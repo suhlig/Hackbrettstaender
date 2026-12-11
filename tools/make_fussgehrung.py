@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import math
 import sys
+from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -32,8 +33,18 @@ SS = 2       # Übertragung für weiche Kanten
 
 
 def load_font(size_mm: float, bold: bool = False) -> ImageFont.FreeTypeFont:
-    name = "Arial Bold.ttf" if bold else "Arial.ttf"
-    return ImageFont.truetype(f"/System/Library/Fonts/Supplemental/{name}", int(size_mm * PX * SS))
+    name = "IBMPlexSans-Bold.otf" if bold else "IBMPlexSans-Regular.otf"
+    candidates = [
+        Path.home() / "Library/Fonts" / name,
+        Path("/Library/Fonts") / name,
+        Path("/System/Library/Fonts") / name,
+        Path("/System/Library/Fonts/Supplemental")
+        / ("Arial Bold.ttf" if bold else "Arial.ttf"),
+    ]
+    for path in candidates:
+        if path.exists():
+            return ImageFont.truetype(str(path), int(size_mm * PX * SS))
+    raise FileNotFoundError(name)
 
 
 def proj(p) -> tuple[float, float]:

@@ -335,7 +335,7 @@ class Sheet:
             else ""
         )
         self.items.append(
-            f'<text x="{x:.2f}" y="{y:.2f}" font-family="Helvetica, Arial, sans-serif" '
+            f'<text x="{x:.2f}" y="{y:.2f}" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif" '
             f'font-size="{size:.2f}" font-weight="{weight}" fill="{fill}" '
             f'text-anchor="{anchor}" dominant-baseline="middle"{transform}>'
             f"{escape(value)}</text>"

@@ -107,6 +107,8 @@ Die Zeit steht getrennt im Dokument: 5,5 h bisher erfasst, ca. 8 h Fertigung als
 
 Die Oberfläche ist im Modell gesetzt: beide Rahmen werden mit 120/180/240 geschliffen und einmal mit Holzöl behandelt (1 Schicht, 24 h Trocknung). `tools/set_finish.py` trägt sie nach einem Neuaufbau wieder ein.
 
+Die PDFs setzen IBM Plex Sans (Text und Zeichnungen) und IBM Plex Mono (Fußzeile) voraus. Beide müssen installiert sein; sonst fällt Typst auf Ersatzschriften zurück.
+
 ### BenchUp-App: Material, Preise und Leim
 
 Die App-Preise sind Geräte-Einstellungen, keine Projektdaten. `get_estimate` (CLI/MCP) liefert deshalb nur Zeit und Holzliste; der Materialkatalog, das Finish-Produkt und der Leim werden in der App gesetzt. Nach einem Neuaufbau aus dem Rezept sind sie nicht automatisch wieder da:
