@@ -51,6 +51,13 @@ UEBERDECKUNG_UNTEN = 0.7  # verdeckte Überdeckung der unteren Strebe je Seite
 KLOTZ = 40.0              # Klötze 40 x 40, eine Materialbreite unter der Traverse
 STOCK_LANG = 2500.0
 
+# Oberfläche: nach dem Hobeln schleifen, einmal mit Holzöl behandeln.
+SANDING_GRITS = [120, 180, 240]
+OIL_COATS = 1
+OIL_MINUTES_PER_M2 = 6.0
+OIL_DRYING_HOURS = 24.0
+OIL_FINAL_DRYING_HOURS = 24.0
+
 bt = MATERIAL_STAERKE
 bw = MATERIAL_BREITE
 

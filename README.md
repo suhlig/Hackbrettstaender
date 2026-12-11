@@ -91,6 +91,35 @@ Der Bolzen läuft waagerecht durch 40 mm Holm A, den 2-mm-Spalt und 40 mm Holm B
 
 Eine Schlossschraube wäre die naheliegende Alternative, weil ihr Kopf das Verdrehen übernimmt und die Mutter nur noch die Einstellung halten müsste. Von der Länge her ginge sie jetzt auf: 82 mm Holz, Mutter (8 mm) und zwei Scheiben (1–2 mm) sind rund 92 mm, bei **M8 × 100** (Art. 23660289, 1,12 €/Stück) blieben etwa 8 mm Reserve. Dagegen spricht der Vierkant unter dem Kopf: Er ist 8 mm breit und füllt den 2-mm-Spalt, sodass die Rahmen auf Metall statt auf der Kunststoffscheibe reiben. Außerdem liegt 8 × 100 mm derzeit in keinem Markt im 50-km-Radius. Es bleibt bei der Stange.
 
+## Zeichnung und Kalkulation für den Kunden
+
+`docs/kundenzeichnung.pdf` enthält die beiden Rahmen in ihrer Ebene, bemaßt im Maßstab 1:6, die Stückliste, die Beschläge und die Materialkosten. Die Zeichnungen sind `docs/rahmen-a.svg` und `docs/rahmen-b.svg`; erzeugt werden sie zusammen mit `docs/kunden-daten.typ` von `tools/make_kundenunterlagen.py` aus denselben Kennzahlen wie das Modell (`tools/build_model.py`) und den vorhandenen Bauhaus-Listen. `make kunden` baut alles neu.
+
+| Aufgabe | BenchUp | Wo es für das Kundendokument herkommt |
+|---|---|---|
+| Stückliste | `get_cut_list` gruppiert gleiche Teile und zählt sie; die Längen enthalten die Überdeckung der Verbindungen (A Holm 825,4 statt 825 mm, untere Streben 405,4/321,4 statt 404/320 mm) | Fertigmaße aus `tools/build_model.py` |
+| 2D-Zeichnung | keine bemaßten Einzelzeichnungen; `render` liefert nur PNG-Ansichten des ganzen Modells | `tools/make_kundenunterlagen.py` zeichnet die Rahmen in ihrer Ebene als SVG |
+| Kosten | Die App hat eine **Time-&-Cost-Estimates**-Ansicht und rechnet einen Preis, wenn dort Materialpreise und Stundsätze hinterlegt sind; diese Sätze stehen nicht im Projekt. `get_estimate` (CLI/MCP) liefert nur Zeit und Holzliste, keine Kosten. | Holz und Beschläge aus `docs/regalstollen-bauhaus.csv` und `docs/beschlaege-bauhaus.csv`, Verbrauch als Pauschale |
+
+Mit dem eingerichteten Materialkatalog zeigt das Panel **11,20 € (partial)** für zwei Stollen, **1 h 12 min** Arbeit und **24 h 0 min** Trocknung (acht Dominos, Schleifen 120/180/240, eine Ölschicht). „partial“ heißt, dass Beschläge und Verbrauchsmaterial nicht im Modell stehen. Die Kundenkalkulation nutzt die belegten Bauhaus-Preise und rechnet drei Stollen, damit sie reproduzierbar bleibt.
+
+Die Zeit steht getrennt im Dokument: 5,5 h bisher erfasst, ca. 8 h Fertigung als Erfahrungswert und eine BenchUp-Schätzung von 1,2 h Arbeit plus 24 h Trocknung für acht Dominos, drei Schleifgänge (120/180/240) und eine Ölschicht. Sie wird nicht in Geld umgerechnet. Die Materialkosten sind 16,80 € Holz, 2,47 € Beschläge und 12,00 € Verbrauchspauschale, zusammen **31,27 €** (Preisstand 10.12.2026; der Verbrauch ist eine Annahme, kein belegter Preis). Die Beschläge sind anteilig aus den Gebinden gerechnet; bei einem einzelnen Ständer kosten die Gebinde zusammen mehr.
+
+Die Oberfläche ist im Modell gesetzt: beide Rahmen werden mit 120/180/240 geschliffen und einmal mit Holzöl behandelt (1 Schicht, 24 h Trocknung). `tools/set_finish.py` trägt sie nach einem Neuaufbau wieder ein.
+
+### BenchUp-App: Material, Preise und Leim
+
+Die App-Preise sind Geräte-Einstellungen, keine Projektdaten. `get_estimate` (CLI/MCP) liefert deshalb nur Zeit und Holzliste; der Materialkatalog, das Finish-Produkt und der Leim werden in der App gesetzt. Nach einem Neuaufbau aus dem Rezept sind sie nicht automatisch wieder da:
+
+- **Settings → Material:** Currency EUR; Holzstollen 18 × 40 × 2500 mm, 5,60 €/Stück; Finish-Produkt Holzöl mit Gebindepreis und Reichweite (m² pro Gebinde pro Anstrich).
+- **Material zuweisen:** beide Rahmen auswählen → Inspector → Materials → den Katalog-Stollen wählen, nicht „Project material“. Ohne diese Zuordnung zählt die App keine Holzfläche und keinen Preis.
+- **Leim:** beide Rahmen auswählen → Tools → Glue Selected Contact Surfaces. Das Leimwerkzeug gibt es nur in der App, nicht im CLI/MCP.
+- **Zuschnitt:** Das Panel rechnet 2 Stollen (11,20 €), weil die Gehrungszugabe nicht im Modell ist. Für die Werkstatt und das Kundendokument gelten 3 Stollen (16,80 €).
+
+`tools/set_finish.py` ist der einzige Teil davon, der im Build steckt. Materialzuordnung und Leim sind App-Änderungen und überleben `make` nicht; für das Kundendokument sind sie nicht nötig.
+
+Offene BenchUp-Feature-Requests dazu: [#39 Leim im CLI/MCP](https://github.com/zerobuck3d/benchup/issues/39), [#40 Materialkatalog und Preiszuordnung](https://github.com/zerobuck3d/benchup/issues/40), [#41 Rohmaß-/Gehrungszugabe im Zuschnitt](https://github.com/zerobuck3d/benchup/issues/41).
+
 ## Bau
 
 Jede der acht Ecken ist ein stumpfer Stoß mit einem **Domino 6 × 40 mm**. Für 40 × 18 mm Buchenleimholz ist das die passende Verbindung: 6 mm sind ein Drittel der 18 mm Dicke, und der Stoß behält den vollen Querschnitt. Eine Überblattung würde die Ecke genau dort auf 9 mm halbieren, wo das größte Moment sitzt. Getragen wird der Stoß ohnehin auf Druck – der Holm steht unter der Traverse –, der Domino hält die Ecke in Form und nimmt die Kräfte aus Aufstellen, Anlehnen und Rangieren.
@@ -123,6 +152,7 @@ Alle Maße rechnet `tools/build_model.py` aus wenigen Kennzahlen und schreibt da
 | `build.bup.jsonl` | Rezept, das das Projekt von Null aufbaut (ohne Dominos, die kommen aus dem Skript) |
 | `tools/add_dominoes.py` | Trägt die acht Domino-Verbindungen in die Projektdatei ein, mehrfach ausführbar |
 | `tools/set_display.py` | Setzt nach dem Neuaufbau Anzeige-Einheit (mm) und Flächendarstellung (Shaded) |
+| `tools/set_finish.py` | Trägt nach dem Neuaufbau die Oberfläche ein: Schleifen 120/180/240 und 1× Holzöl |
 | `tools/make_fussgehrung.py` | Zeichnet die isometrische Figur der Fußgehrung mit Sägeblattwinkel |
 | `Makefile` | Baut Modell, Ansichten und PDF mit genauen Abhängigkeiten |
 | `docs/iso.png`, `docs/seite.png`, `docs/front.png` | Ansichten aus dem Modell |
@@ -136,6 +166,11 @@ Alle Maße rechnet `tools/build_model.py` aus wenigen Kennzahlen und schreibt da
 | `docs/beschlaege-verfuegbarkeit.csv` | Bestand der Beschläge je Markt |
 | `docs/bauanleitung.pdf` | Bauanleitung für die Werkstatt, für A4 ausgedruckt |
 | `docs/bauanleitung.typ` | Quelle der Anleitung, mit `typst compile docs/bauanleitung.typ` neu gebaut |
+| `docs/kundenzeichnung.pdf` | Zeichnungen, Stückliste und Materialkosten für den Kunden |
+| `docs/kundenzeichnung.typ` | Quelle des Kundendokuments |
+| `docs/rahmen-a.svg`, `docs/rahmen-b.svg` | bemaßte Rahmenzeichnungen 1:6, aus dem Modell erzeugt |
+| `docs/kunden-daten.typ` | Stückliste, Beschläge, Kosten und Zeiten als Typst-Daten, erzeugt |
+| `tools/make_kundenunterlagen.py` | erzeugt die beiden SVGs und `kunden-daten.typ` aus Modell und Preislisten |
 | `tools/refresh_bauhaus.py` | Holt Holz und Beschläge neu (`--refresh` lädt jede Seite und jeden Bestand) |
 
 Öffnen und prüfen:
@@ -155,8 +190,9 @@ benchup render hackbrettstaender.bup -o docs/iso.png --view iso --size 1600x1200
 Alles auf einmal baut das `Makefile`; es erzeugt nur, was sich geändert hat:
 
 ```sh
-make            # .bup, die drei Ansichten und das PDF
+make            # .bup, die drei Ansichten, das PDF und die Kundenunterlagen
 make check      # check_model auf dem gebauten Modell
+make kunden     # Rahmenzeichnungen, Stückliste und Materialkosten neu
 make refresh    # Holz- und Beschlagslisten online neu holen
 make clean      # erzeugte Dateien löschen (alles aus den Quellen neu baubar)
 ```
@@ -169,6 +205,7 @@ benchup new hackbrettstaender.bup --force --name "Hackbrettständer"
 benchup call hackbrettstaender.bup --batch build.bup.jsonl --brief
 python3 tools/add_dominoes.py hackbrettstaender.bup
 python3 tools/set_display.py hackbrettstaender.bup
+python3 tools/set_finish.py hackbrettstaender.bup
 ```
 
 `tools/set_display.py` stellt nach dem Neuaufbau die Anzeige auf Millimeter und die Flächen auf Shaded; ohne den Schritt erschienen die eingefärbten Bretter als violette Platzhalter.
