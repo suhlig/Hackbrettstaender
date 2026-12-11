@@ -209,6 +209,10 @@ Warum die Ausnahme an der Kreuzung: Die Kunststoffscheibe ist 17 mm groß, die F
 
 Die Rundung vor dem Verleimen zu fräsen hat einen Grund: Nach dem Zusammenbau kommt der Fräser nicht mehr in die Innenwinkel der Rahmen.
 
+#hinweis[
+  Die Bilder in dieser Anleitung zeigen die Teile mit scharfen Kanten. Das Modell enthält die acht Domino-Taschen; BenchUp rechnet an einem so ausgearbeiteten Brett keine Fräserprofile mehr, deshalb ist R3 dort nicht eingezeichnet. Gebaut wird trotzdem gerundet, so wie hier beschrieben.
+]
+
 = Verleimen
 
 Vorher alle Teile mit 120er und 180er Papier schleifen; an die Stoßflächen kommt kein Öl, dort muss der Leim auf blankem Holz sitzen.
@@ -331,4 +335,4 @@ Den Haken der Kette aushängen, dann Rahmen B um die beiden Bolzen in die Öffnu
 - Holz: Regalstollen Buche 2500 × 43 × 19 mm, Bauhaus, 5,60 € je Stück – `docs/regalstollen-bauhaus.md`
 - Beschläge mit Produktlinks und Bestand je Markt – `docs/beschlaege-bauhaus.md`
 - Modell und Ansichten – `hackbrettstaender.bup`, `docs/iso.png`, `docs/seite.png`, `docs/front.png`
-- Aufbau von Null – `build.bup.jsonl`
+- Aufbau von Null – `build.bup.jsonl`, danach `tools/add_dominoes.py` für die acht Dominos

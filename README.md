@@ -61,6 +61,8 @@ Acht Teile, fertig auf Länge. Die obere Traverse läuft über die volle Rahmenb
 
 Die Stiele reichen vom Boden bis zur oberen Traverse und sind deshalb um deren Stärke kürzer als die Rahmenhöhe: 800 − 43 = 757 und 710 − 43 = 667 mm. Die untere Strebe sitzt zwischen ihnen: 900 − 86 = 814 und 810 − 86 = 724 mm. Zum Zuschnitt kommen an den Stielen 11 mm zu, die die 30°-Gehrung an den Fußenden wieder wegnimmt.
 
+Die Tabelle nennt Fertigmaße. Das Modell gibt den Stielen und den unteren Streben 0,2 mm Überdeckung, weil BenchUp eine Verbindung nur aus zwei sich überlappenden Brettern schneiden kann; deshalb stehen im Zuschnitt des Modells 757,2 / 667,2 und 814,4 / 724,4 mm. Geschnitten wird nach der Tabelle, die 0,2 mm verschwinden in der Fuge.
+
 Das reicht aus **drei Stollen à 2,5 m**:
 
 - Stollen 1: 900 + 814 + 757 = 2471 mm
@@ -94,6 +96,8 @@ Jede der acht Ecken ist ein stumpfer Stoß mit einem **Domino 6 × 40 mm**. Für
 
 Der Domino steht in der Rahmenebene und geht je 20 mm in beide Teile. Quer liegt er mittig in der 19-mm-Dicke, also 6,5 mm Fleisch je Seite. In der 43-mm-Richtung liegt er ebenfalls mittig, mit der Mittellinie 21,5 mm von jeder Kante: an den oberen Ecken heißt das 21,5 mm vom Traversenende (Schlitzkante 11,5 mm), an den unteren 21,5 mm über der Unterkante der Strebe, also 101,5 mm über dem Fuß. An der Kreuzung bleibt es bei den zwei M8-Bolzen: Dort würde ein Domino das Falten verhindern.
 
+Die acht Verbindungen sind im Modell als echte Holzerbindung enthalten (`Domino`, Tasche 20 × 6 mm, 20 mm tief, 0,1 mm Spiel), nicht nur als Notiz. Die BenchUp-App bietet die Verbindung an, das CLI noch nicht: `tools/add_dominoes.py` schreibt sie deshalb direkt in die Projektdatei (siehe „Von Grund auf neu bauen“).
+
 Die vollständige Anleitung – Reihenfolge, Maschineneinstellungen, Anreißmaße, Prüfpunkte und Fehlersuche – steht als **`docs/bauanleitung.pdf`** zum Ausdrucken bereit, die Typst-Quelle liegt daneben in `docs/bauanleitung.typ`.
 
 ## Klappen
@@ -113,8 +117,9 @@ Alle Maße stehen im Rezept `build.bup.jsonl`; wer etwas ändern will, ändert d
 
 | Datei | Inhalt |
 |---|---|
-| `hackbrettstaender.bup` | BenchUp-Projekt mit beiden Rahmen, Maßen und Notizen |
-| `build.bup.jsonl` | Rezept, das das Projekt von Null aufbaut |
+| `hackbrettstaender.bup` | BenchUp-Projekt mit beiden Rahmen, den acht Dominos, Maßen und Notizen |
+| `build.bup.jsonl` | Rezept, das das Projekt von Null aufbaut (ohne Dominos, die kommen aus dem Skript) |
+| `tools/add_dominoes.py` | Trägt die acht Domino-Verbindungen in die Projektdatei ein, mehrfach ausführbar |
 | `docs/iso.png`, `docs/seite.png`, `docs/front.png` | Ansichten aus dem Modell |
 | `docs/buche-textur.jpg` | Holzton-Vorlage, aus der die Farbe im Modell stammt |
 | `docs/regalstollen-bauhaus.md` | Preis-, Gewichts- und Bestandsliste, Tabellen generiert |
@@ -146,13 +151,16 @@ Von Grund auf neu bauen (überschreibt die Datei):
 ```sh
 benchup new hackbrettstaender.bup --force --name "Hackbrettständer"
 benchup call hackbrettstaender.bup --batch build.bup.jsonl --brief
+python3 tools/add_dominoes.py hackbrettstaender.bup
 ```
+
+Danach steht die Flächendarstellung wieder auf **Materials**; sie lässt sich nur in der App oder direkt in der Datei als `display.face_style` auf **Shaded** stellen (siehe „Holzton“).
 
 ## Annahmen und offene Punkte
 
 - Für die Maße wurde ein Hackbrett von etwa 1000 × 400 mm und eine Spielhöhe von rund 700 mm angenommen. Passt das Instrument nicht, sind Rahmenhöhen und Breiten im Rezept schnell angepasst.
-- Die Ecken sind als stumpfer Stoß gezeichnet, Lage und Größe der Dominos stehen als Notiz im Modell: BenchUp schneidet Verbindungen nur aus zwei sich überlappenden Brettern und kennt keine losen Verbindungsmittel.
-- Die Kantenrundung ist im Modell enthalten (R3 auf allen Längskanten). An der Kreuzung und an den Stoßfugen ist sie scharf gezeichnet, weil das Modell nur ganze Kanten kennt – in der Werkstatt läuft die Rundung dort 60 mm vor der Kreuzung und 12 mm vor jeder Fuge aus.
+- Die Ecken sind als stumpfer Stoß mit Domino 6 × 40 mm modelliert. Weil das CLI die Verbindung noch nicht anbietet, trägt `tools/add_dominoes.py` sie ein; nach jedem Neubau aus dem Rezept muss das Skript laufen.
+- Die Kantenrundung ist **nicht** im Modell: Sobald eine Domino-Tasche im Brett sitzt, wertet BenchUp an diesem Brett keine Fräserprofile mehr aus und meldet es als nicht geschlossenen Körper. Das Modell zeigt die Bretter deshalb mit scharfen Kanten; R3 wird in der Werkstatt gefräst und steht in der Anleitung. An der Kreuzung und an den Stoßfugen bleibt es scharf: Dort läuft die Rundung 60 mm vor der Kreuzung und 12 mm vor jeder Fuge aus. Wer die gerundete Fassung trotzdem sehen will, findet sie in der Git-Historie (`git show a3231ad:hackbrettstaender.bup > /tmp/rund.bup`) – dort sind die Dominos dafür nur als Notiz im Modell.
 - Bildtexturen kann BenchUp nicht auf Materialien legen; die Bretter tragen deshalb den aus der Textur entnommenen Farbton statt der Maserung.
 - Die getreppten Auflagekerben des Vorbilds sind bewusst nicht übernommen: Das Hackbrett liegt hier flächig auf den beiden oberen Traversen. Wenn du die Kerben willst (zur Fixierung des Bretts oder für zwei Neigungswinkel), können sie als Stufen in die Stiele geschnitten werden.
 - Die Fußgehrung ist im Modell nicht enthalten: Die Stiele enden dort rechtwinklig, ihre Ecken reichen 9,5 mm unter die Auflagefläche. Auf der Werkbank werden die unteren Stielenden auf 30° angeschrägt, sodass eine 43 × 22 mm große waagerechte Fläche aufliegt; die Höhe von 693 mm und die Kreuzung bei 325 mm im Modell sind die des fertigen Ständers.
