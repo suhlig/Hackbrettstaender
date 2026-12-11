@@ -122,6 +122,8 @@ Alle Maße rechnet `tools/build_model.py` aus wenigen Kennzahlen und schreibt da
 | `tools/build_model.py` | Rechnet die Geometrie aus den Kennzahlen und erzeugt `build.bup.jsonl` |
 | `build.bup.jsonl` | Rezept, das das Projekt von Null aufbaut (ohne Dominos, die kommen aus dem Skript) |
 | `tools/add_dominoes.py` | Trägt die acht Domino-Verbindungen in die Projektdatei ein, mehrfach ausführbar |
+| `tools/set_display.py` | Setzt nach dem Neuaufbau Anzeige-Einheit (mm) und Flächendarstellung (Shaded) |
+| `Makefile` | Baut Modell, Ansichten und PDF mit genauen Abhängigkeiten |
 | `docs/iso.png`, `docs/seite.png`, `docs/front.png` | Ansichten aus dem Modell |
 | `docs/buche-textur.jpg` | Holzton-Vorlage, aus der die Farbe im Modell stammt |
 | `docs/regalstollen-bauhaus.md` | Preis-, Gewichts- und Bestandsliste, Tabellen generiert |
@@ -148,16 +150,26 @@ Neu rendern:
 benchup render hackbrettstaender.bup -o docs/iso.png --view iso --size 1600x1200
 ```
 
-Von Grund auf neu bauen (überschreibt die Datei):
+Alles auf einmal baut das `Makefile`; es erzeugt nur, was sich geändert hat:
+
+```sh
+make            # .bup, die drei Ansichten und das PDF
+make check      # check_model auf dem gebauten Modell
+make refresh    # Holz- und Beschlagslisten online neu holen
+make clean      # erzeugte Dateien löschen (alles aus den Quellen neu baubar)
+```
+
+Von Grund auf neu bauen (entspricht `make`, überschreibt die Datei):
 
 ```sh
 python3 tools/build_model.py > build.bup.jsonl
 benchup new hackbrettstaender.bup --force --name "Hackbrettständer"
 benchup call hackbrettstaender.bup --batch build.bup.jsonl --brief
 python3 tools/add_dominoes.py hackbrettstaender.bup
+python3 tools/set_display.py hackbrettstaender.bup
 ```
 
-Danach steht die Flächendarstellung wieder auf **Materials**; sie lässt sich nur in der App oder direkt in der Datei als `display.face_style` auf **Shaded** stellen (siehe „Holzton“). Die Anzeige-Einheit steht in der Datei auf `millimeters`.
+`tools/set_display.py` stellt nach dem Neuaufbau die Anzeige auf Millimeter und die Flächen auf Shaded; ohne den Schritt erschienen die eingefärbten Bretter als violette Platzhalter.
 
 ## Annahmen und offene Punkte
 
