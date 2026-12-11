@@ -1,9 +1,10 @@
 # Produkte des Hackbrettständers aus den Quellen erzeugen.
 # Nur was sich geändert hat, wird neu gebaut; nichts hängt an einem Sammelziel.
 #
-#   make            alles: .bup, drei Ansichten, PDF, Kundenunterlagen
+#   make            alles: .bup, drei Ansichten, PDF, Kundenunterlagen, Einkaufsliste
 #   make check      Modell prüfen (check_model)
 #   make kunden     Rahmenzeichnungen, Stückliste und Materialkosten neu bauen
+#   make einkauf    Einkaufsliste für den Baumarkt neu bauen
 #   make refresh    Holz- und Beschlagslisten online neu holen
 #   make clean      erzeugte Dateien löschen (alles aus den Quellen neu baubar)
 
@@ -20,10 +21,11 @@ RAHMEN_A := docs/rahmen-a.svg
 RAHMEN_B := docs/rahmen-b.svg
 KUNDE   := docs/kundenzeichnung.pdf
 KUNDEN_STAMP := .cache/kundenunterlagen.stamp
+EINKAUF := docs/einkaufsliste.pdf
 
-.PHONY: all check kunden refresh clean
+.PHONY: all check kunden einkauf refresh clean
 
-all: $(BUP) $(VIEWS) $(FIG) $(PDF) $(KUNDE)
+all: $(BUP) $(VIEWS) $(FIG) $(PDF) $(KUNDE) $(EINKAUF)
 
 # Rezept aus dem Generator (Kennzahlen stehen in tools/build_model.py)
 $(RECIPE): tools/build_model.py
@@ -73,6 +75,12 @@ kunden: $(ISO) $(SEITE)
 	python3 tools/make_kundenunterlagen.py
 	typst compile docs/kundenzeichnung.typ docs/kundenzeichnung.pdf
 
+# Einkaufsliste: eine Seite, Mengen und Artikelnummern aus dem Projekt
+einkauf: $(EINKAUF)
+
+$(EINKAUF): docs/einkaufsliste.typ docs/vorlagen/briefkopf.typ
+	typst compile docs/einkaufsliste.typ $@
+
 check: $(BUP)
 	benchup call $(BUP) check_model '{}'
 
@@ -80,4 +88,4 @@ refresh:
 	python3 tools/refresh_bauhaus.py --refresh
 
 clean:
-	rm -f $(RECIPE) $(BUP) $(VIEWS) $(FIG) $(PDF) $(KUNDENDATEN) $(RAHMEN_A) $(RAHMEN_B) $(KUNDE) $(KUNDEN_STAMP)
+	rm -f $(RECIPE) $(BUP) $(VIEWS) $(FIG) $(PDF) $(KUNDENDATEN) $(RAHMEN_A) $(RAHMEN_B) $(KUNDE) $(EINKAUF) $(KUNDEN_STAMP)
