@@ -6,8 +6,8 @@ CLI's ``add_joint`` tool still offers only the six older kinds, so this script
 writes the connection the same way the app does: into the project file.
 
 The boards must overlap by a fraction of a millimetre where they meet, which
-is why build.bup.jsonl makes the stiles 0.2 mm and the lower rails 0.4 mm
-longer than the finished part. The joint cuts that overlap back to one seam and
+which is why build.bup.jsonl makes the uprights 0.2 mm and the lower rails
+1.4 mm longer than the finished part. The joint cuts that overlap back to one seam and
 leaves a 20 x 6 mm pocket, 20 mm deep, in both boards — a Domino 6 x 40.
 
 Usage:
@@ -64,9 +64,9 @@ def pairs(ids: dict[str, int]) -> list[tuple[int, int, dict]]:
     found = []
     for frame in ("A", "B"):
         for side in ("links", "rechts"):
-            stile = ids[f"{frame} Stiel {side}"]
-            found.append((stile, ids[f"{frame} Riegel oben"], settings(TOP_JOINT)))
-            found.append((ids[f"{frame} Riegel unten"], stile, settings(BOTTOM_JOINT)))
+            holm = ids[f"{frame} Holm {side}"]
+            found.append((holm, ids[f"{frame} Riegel oben"], settings(TOP_JOINT)))
+            found.append((ids[f"{frame} Riegel unten"], holm, settings(BOTTOM_JOINT)))
     return found
 
 

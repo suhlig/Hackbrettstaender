@@ -51,11 +51,11 @@
 #line(length: 100%, stroke: 0.8pt)
 #v(0.8em)
 
-Ein faltbarer X-Bock für ein Hackbrett: zwei geschlossene Rahmen aus 19 × 43 mm Buchenleimholz, acht Dominos, zwei Bolzen. Etwa ein Tag in der Werkstatt, rund 20 € Material.
+Ein faltbarer X-Bock für ein Hackbrett: zwei geschlossene Rahmen aus gehobeltem Buchenleimholz 40 × 18 mm, acht Dominos, zwei Bolzen, zwei Auflageklötze. Etwa ein Tag in der Werkstatt, rund 20 € Material.
 
 #figure(
   image("iso.png", width: 62%),
-  caption: [Rahmen A (900 × 800 mm) steht hinten, Rahmen B (810 × 710 mm) liegt vorn und klappt zum Transport in A hinein.],
+  caption: [Rahmen A (400 × 865 mm) steht hinten, Rahmen B (484 × 823 mm) liegt vorn und klappt zum Transport in B hinein.],
 )
 
 #table(
@@ -63,11 +63,11 @@ Ein faltbarer X-Bock für ein Hackbrett: zwei geschlossene Rahmen aus 19 × 43 m
   inset: (x: 6pt, y: 3pt),
   stroke: 0.4pt + luma(180),
   table.header([*Größe*], [*Wert*]),
-  [Stellmaß], [900 × 416 × 693 mm],
-  [Rahmen A / B], [900 × 800 mm / 810 × 710 mm],
-  [Querschnitt], [43 × 19 mm, alles aus Regalstollen],
-  [Kreuzung], [325 mm über dem Boden, 2 × Gewindestange M8],
-  [Auflagen], [374 mm auseinander, Brett etwa 12° geneigt],
+  [Stellmaß], [484 × 369 × 803 mm],
+  [Rahmen A / B], [400 × 865 mm / 484 × 823 mm],
+  [Querschnitt], [40 × 18 mm, aus 43 × 19 gehobelt],
+  [Kreuzung], [353 mm über dem Boden, 2 × Gewindestange M8],
+  [Auflagen], [vorn 710, hinten 800 mm, 320 mm auseinander, Brett etwa 15,7° geneigt],
   [Kanten], [R3 gerundet, an der Kreuzung und den Fugen scharf],
 )
 
@@ -75,9 +75,9 @@ Ein faltbarer X-Bock für ein Hackbrett: zwei geschlossene Rahmen aus 19 × 43 m
 
 == Holz
 
-Drei Regalstollen Buche, 2500 × 43 × 19 mm, zusammen 16,80 €. Preise, Gewichte und Bestand der Märkte stehen in `docs/regalstollen-bauhaus.md`.
+Drei Regalstollen Buche, 2500 × 43 × 19 mm, zusammen 16,80 €. Vor dem Zuschnitt werden sie auf 40 × 18 mm gehobelt. Preise, Gewichte und Bestand der Märkte stehen in `docs/regalstollen-bauhaus.md`.
 
-Die Brettbreite und die Stärke nicht nachhobeln: Alle Maße und alle Fräsungen rechnen mit genau diesem Querschnitt. Ein krummer oder verdrehter Stollen wird aussortiert, nicht gerichtet.
+Alle Maße und Fräsungen rechnen mit dem *gehobelten* Querschnitt von 40 × 18 mm. Ein krummer oder verdrehter Stollen wird aussortiert, nicht gerichtet.
 
 == Beschläge und Kleinteile
 
@@ -101,9 +101,9 @@ Produktlinks, Preise und Bestand der Beschläge: `docs/beschlaege-bauhaus.md`. J
 == Werkzeug
 
 - Dominofräse DF 500, Fräser 6 mm, Queranschlag
-- Kreissäge mit Winkelanschlag, Blatt um 30° schwenkbar
+- Kreissäge mit Winkelanschlag, Blatt um 24° und 22° schwenkbar
 - Oberfräse mit Rundungsfräser *R3*
-- Bohrmaschine, 8,5-mm-Holzbohrer, mindestens 100 mm lang
+- Bohrmaschine, 8,5-mm-Holzbohrer, mindestens 110 mm lang (oder von beiden Seiten bohren)
 - Vier lange Schraubzwingen, Anschlagwinkel, Maßband, Streichmaß, Bleistift
 - Stemmeisen 6–10 mm, Schleifpapier 120/180/240, Öl oder Wachs
 - 13er Schlüssel oder Ratsche für M8
@@ -115,79 +115,80 @@ Produktlinks, Preise und Bestand der Beschläge: `docs/beschlaege-bauhaus.md`. J
   inset: (x: 6pt, y: 3pt),
   stroke: 0.4pt + luma(180),
   table.header([*Teil*], [*Länge*], [*Querschnitt*], [*Stück*]),
-  [Traverse A, oben], [900 mm], [43 × 19 mm], [1],
-  [Riegel A, unten zwischen den Stielen], [814 mm], [43 × 19 mm], [1],
-  [Stiel A, links und rechts], [757 mm], [43 × 19 mm], [2],
-  [Traverse B, oben], [810 mm], [43 × 19 mm], [1],
-  [Riegel B, unten zwischen den Stielen], [724 mm], [43 × 19 mm], [1],
-  [Stiel B, links und rechts], [667 mm], [43 × 19 mm], [2],
+  [Traverse A, oben], [400 mm], [40 × 18 mm], [1],
+  [Riegel A, unten zwischen den Holmen], [320 mm], [40 × 18 mm], [1],
+  [Holm A, links und rechts], [825 mm], [40 × 18 mm], [2],
+  [Traverse B, oben], [484 mm], [40 × 18 mm], [1],
+  [Riegel B, unten zwischen den Holmen], [404 mm], [40 × 18 mm], [1],
+  [Holm B, links und rechts], [783 mm], [40 × 18 mm], [2],
+  [Klötze, aus demselben Stollen], [40 × 40 mm], [40 × 18 mm], [2],
 )
 
-Die Stiele reichen vom Boden bis zur oberen Traverse und sind um deren Stärke kürzer als die Rahmenhöhe: 800 − 43 = 757 und 710 − 43 = 667 mm. Die untere Strebe sitzt zwischen ihnen: 900 − 86 = 814 und 810 − 86 = 724 mm; ihre Unterkante liegt 80 mm über dem Boden, darunter stehen die Füße.
+Die Holme reichen vom Boden bis zur oberen Traverse und sind um deren Breite kürzer als die Rahmenhöhe: 865 − 40 = 825 und 823 − 40 = 783 mm. Die untere Strebe sitzt zwischen ihnen: 400 − 80 = 320 und 484 − 80 = 404 mm; ihre Unterkante liegt 80 mm über dem Fuß.
 
 Aufteilung auf drei Stollen, jeweils erst ein Ende putzen:
 
-- Stollen 1: 900 + 814 + 757 = 2471 mm
-- Stollen 2: 810 + 724 + 757 = 2291 mm
-- Stollen 3: 667 + 667 = 1334 mm
+- Stollen 1: 484 + 404 + 791 (Holm B, 783 + 8 mm Gehrung) = 1679 mm
+- Stollen 2: 400 + 320 + 791 (Holm B, 783 + 8 mm Gehrung) = 1511 mm
+- Stollen 3: 832 + 832 (Holme A, 825 + 7 mm Gehrung) + 2 × 40 (Klötze) = 1744 mm
 
-Die Schnittenden müssen winklig sein, weil die Teile satt aufeinander stoßen. Teile beschriften: A oder B, und an den Stielen das Fußende markieren. Dort kommen 11 mm Zugabe für die Gehrung dazu (Abschnitt 5); die Längen in der Tabelle sind die fertigen Maße.
+Die Schnittenden müssen winklig sein, weil die Teile satt aufeinander stoßen. Teile beschriften: A oder B, und an den Holmen das Fußende und die Neigung markieren (A hinten 21,8°, B vorn 24,3°). Dort kommt die Gehrungszugabe dazu (Abschnitt 5): vorn 8 mm, hinten 7 mm. Die Längen in der Tabelle sind die fertigen Maße.
 
 = Ecken: Dominos
 
-Jede der acht Ecken ist ein stumpfer Stoß mit einem Domino 6 × 40 mm, je 20 mm in beiden Teilen. Der Domino steht in der Rahmenebene, also längs in den Stielen und quer in den Riegeln.
+Jede der acht Ecken ist ein stumpfer Stoß mit einem Domino 6 × 40 mm, je 20 mm in beiden Teilen. Der Domino steht in der Rahmenebene, also längs in den Holmen und quer in den Riegeln.
 
-- In der *19-mm-Dicke* liegt er mittig: 9,5 mm von jeder Fläche, 6,5 mm Fleisch je Seite.
-- In der *43-mm-Richtung* liegt er mittig: Mittellinie 21,5 mm von jeder Kante, der 20 mm breite Schlitz beginnt 11,5 mm von der Kante.
-- An den *oberen* Ecken stößt der Stiel mit der Stirnfläche gegen die Traverse: Schlitzmitte 21,5 mm vom Traversenende.
-- An den *unteren* Ecken stößt der Riegel mit der Stirnfläche gegen die Innenfläche des Stiels: Schlitzmitte 21,5 mm über der Riegelunterkante, also 101,5 mm über dem Fuß.
+- In der *18-mm-Dicke* liegt er mittig: 9 mm von jeder Fläche, 6 mm Fleisch je Seite.
+- In der *40-mm-Richtung* liegt er mittig: Mittellinie 20 mm von jeder Kante, der 20 mm breite Schlitz beginnt 10 mm von der Kante.
+- An den *oberen* Ecken stößt der Holm mit der Stirnfläche gegen die Traverse: Schlitzmitte 20 mm vom Traversenende.
+- An den *unteren* Ecken stößt der Riegel mit der Stirnfläche gegen die Innenfläche des Holms: Schlitzmitte 20 mm über der Riegelunterkante, also 100 mm über dem Fuß.
 
-+ Die Mittellinien anreißen: an der Stielstirnfläche 21,5 mm von beiden Kanten, an der Traverse 21,5 mm vom Ende, am Riegel 21,5 mm von seiner Unterkante, am Stiel 101,5 mm über dem Fußende.
-+ DF 500 mit 6-mm-Fräser, Tiefe 20 mm, Anschlag auf 9,5 mm, Queranschlag auf die angerissene Linie.
++ Die Mittellinien anreißen: an der Holmstirnfläche 20 mm von beiden Kanten, an der Traverse 20 mm vom Ende, am Riegel 20 mm von seiner Unterkante, am Holm 100 mm über dem Fußende.
++ DF 500 mit 6-mm-Fräser, Tiefe 20 mm, Anschlag auf 9 mm, Queranschlag auf die angerissene Linie.
 + Je Ecke einen der beiden Schlitze auf „breit“ fräsen, damit die Ecke ohne Zwang zusammenrutscht.
 + Alle acht Ecken trocken stecken und prüfen: Die Rahmen müssen sich ohne Nachdruck schließen, die Kanten bündig stehen.
 
 = Probelauf
 
-Jeden Rahmen trocken stecken, mit zwei Zwingen zusammenhalten und die Diagonalen messen, denn ein Stoß mit Domino richtet sich nicht von selbst aus: Rahmen A 1204 mm, Rahmen B 1077 mm. Weicht eine Diagonale ab, sitzt ein Domino nicht mittig – lieber jetzt nacharbeiten als nach dem Leimen.
+Jeden Rahmen trocken stecken, mit zwei Zwingen zusammenhalten und die Diagonalen messen, denn ein Stoß mit Domino richtet sich nicht von selbst aus: Rahmen A 953 mm, Rahmen B 955 mm. Weicht eine Diagonale ab, sitzt ein Domino nicht mittig – lieber jetzt nacharbeiten als nach dem Leimen.
 
-Der Rahmen steht dabei auf den Stielenden; erst nach dem Anschrägen (nächster Abschnitt) liegt er flächig auf.
+Der Rahmen steht dabei auf den Holmenden; erst nach dem Anschrägen (nächster Abschnitt) liegt er flächig auf.
 
 = Füße
 
-Die Füße sind die unteren Enden der vier Stiele. Eine Strebe am Boden gibt es nicht – die untere Strebe sitzt 80 mm darüber, deshalb steht der Ständer auf vier Punkten wie ein Stuhl und nicht auf einer 900 mm langen Kante, die auf keinem realen Boden satt aufliegt.
+Die Füße sind die unteren Enden der vier Holme. Eine Strebe am Boden gibt es nicht – die untere Strebe sitzt 80 mm darüber, deshalb steht der Ständer auf vier Punkten wie ein Stuhl und nicht auf einer langen Kante, die auf keinem realen Boden satt aufliegt.
 
-Weil der Rahmen 30° geneigt steht, liegt ein rechtwinklig abgesägtes Stielende sonst nur auf einer Kante auf. Jedes untere Stielende wird deshalb auf 30° angeschrägt:
+Weil die Rahmen geneigt stehen, liegt ein rechtwinklig abgesägtes Holmende sonst nur auf einer Kante auf. Jedes untere Holmende wird deshalb auf die Neigung des Rahmens angeschrägt – hinten (A) 21,8°, vorn (B) 24,3°:
 
-- Der Schnitt geht quer zur 19-mm-Dicke und nimmt an der tiefsten Kante 11 mm weg; danach liegt eine 43 × 22 mm große waagerechte Fläche auf.
-- Zugabe beim Zuschnitt: 11 mm auf die Länge (768 bzw. 678 mm); nach dem Schnitt misst die kurze Seite 757 bzw. 667 mm.
-- Kreissäge: Blatt auf 30° kippen, Stiel flach auf die 43-mm-Fläche legen und das Ende an der kürzeren Seite auf Maß kürzen.
-- Welche Seite tief liegt, zeigt der Probelauf: In der 30°-Lage berührt nur eine Kante den Boden, und die wird weggenommen.
+- Der Schnitt geht quer zur 18-mm-Dicke und nimmt an der tiefsten Kante vorn etwa 8 mm, hinten etwa 7 mm weg; danach liegt eine etwa 40 × 20 mm große waagerechte Fläche auf.
+- Zugabe beim Zuschnitt: Holm B 791 mm (783 + 8), Holm A 832 mm (825 + 7); nach dem Schnitt misst die kurze Seite 783 bzw. 825 mm.
+- Kreissäge: Blatt auf 24,3° (Holm B) bzw. 21,8° (Holm A) kippen, Holm flach auf die 40-mm-Fläche legen und das Ende an der kürzeren Seite auf Maß kürzen.
+- Welche Seite tief liegt, zeigt der Probelauf: In der geneigten Lage berührt nur eine Kante den Boden, und die wird weggenommen.
 
 #figure(
   block(width: 100%, height: 46mm, {
     let p(x, y) = (x * 1.9mm, y * 1.9mm)
     place(top + left, pad(left: 6mm, top: 6mm, polygon(
       fill: luma(232), stroke: 0.7pt,
-      p(11, 0), p(62, 0), p(62, 19), p(0, 19),
+      p(8, 0), p(62, 0), p(62, 18), p(0, 18),
     )))
-    place(top + left, pad(left: 1mm, top: 20mm, text(size: 8pt)[30°]))
-    place(top + left, pad(left: 26mm, top: 1mm, text(size: 8pt)[11 mm]))
-    place(top + left, pad(left: 118mm, top: 14mm, text(size: 8pt)[19 mm]))
-    place(top + left, pad(left: 34mm, top: 22mm, text(size: 8pt)[Auflage 22 mm]))
+    place(top + left, pad(left: 1mm, top: 20mm, text(size: 8pt)[24,3° / 21,8°]))
+    place(top + left, pad(left: 24mm, top: 1mm, text(size: 8pt)[8 / 7 mm]))
+    place(top + left, pad(left: 118mm, top: 14mm, text(size: 8pt)[18 mm]))
+    place(top + left, pad(left: 34mm, top: 22mm, text(size: 8pt)[Auflage 20 mm]))
   }),
-  caption: [Stielende im Schnitt, 19 mm dick und 43 mm breit. Das Blatt steht 30° und nimmt 11 mm der Länge weg; die Schnittfläche wird 22 mm breit und liegt im aufgestellten Ständer waagerecht auf.],
+  caption: [Holmende im Schnitt, 18 mm dick und 40 mm breit. Das Blatt steht auf der Rahmenneigung (vorn 24,3°, hinten 21,8°) und nimmt der Länge nach etwa 8 bzw. 7 mm weg; die Schnittfläche wird rund 20 mm breit und liegt im aufgestellten Ständer waagerecht auf.],
 )
 
-Kontrolle: Beide Rahmen aufstellen; jeder muss satt und ohne Kippeln auf der Bank stehen, die Auflage ist 43 × 22 mm groß. Ein Lineal unter der Strebe muss Luft haben.
+Kontrolle: Beide Rahmen aufstellen; jeder muss satt und ohne Kippeln auf der Bank stehen, die Auflage ist etwa 40 × 20 mm groß. Ein Lineal unter der Strebe muss Luft haben.
 
 #hinweis[
-  Warum die Strebe hochsitzt: Auf einer 900 mm langen Kante liegt kein Boden satt, irgendwo hebt immer eine Unebenheit den ganzen Rahmen an. Mit vier kurzen Füßen an den Ecken steht der Ständer wie ein Stuhl; ein Restkippeln gleichen vier Filzgleiter aus. Außerdem liegt die Strebe nicht im Wasser und nicht im Schmutz.
+  Warum die Strebe hochsitzt: Auf einer langen Kante liegt kein Boden satt, irgendwo hebt immer eine Unebenheit den ganzen Rahmen an. Mit vier kurzen Füßen an den Ecken steht der Ständer wie ein Stuhl; ein Restkippeln gleichen vier Filzgleiter aus. Außerdem liegt die Strebe nicht im Wasser und nicht im Schmutz.
 ]
 
 = Kanten runden
 
-Gerundet wird mit *R3* auf allen Längskanten – ein Fräser für alles. Auf der 19-mm-Fläche bleiben 13 mm flach, auf der 43-mm-Fläche 37 mm; für die Auflagefläche des Bretts ist das reichlich, und eine zweite Radiusgröße bringt keinen Gewinn, sondern nur eine zweite Einstellung.
+Gerundet wird mit *R3* auf allen Längskanten – ein Fräser für alles. Auf der 18-mm-Fläche bleiben 12 mm flach, auf der 40-mm-Fläche 34 mm; für die Auflagefläche des Bretts ist das reichlich, und eine zweite Radiusgröße bringt keinen Gewinn, sondern nur eine zweite Einstellung.
 
 #table(
   columns: (1.3fr, 1fr),
@@ -195,17 +196,17 @@ Gerundet wird mit *R3* auf allen Längskanten – ein Fräser für alles. Auf de
   stroke: 0.4pt + luma(180),
   table.header([*Kante*], [*Behandlung*]),
   [Alle Längskanten aller acht Teile], [R3, in zwei leichten Durchgängen],
-  [Die zwei Längskanten der Stiel-Innenfläche (zeigt zur Standmitte), 60 mm um die Kreuzung], [scharf lassen, nur entgraten],
+  [Die zwei Längskanten der Holm-Innenfläche (zeigt zur Standmitte), 60 mm um die Kreuzung], [scharf lassen, nur entgraten],
   [12 mm vor jeder Stoßfuge], [Rundung auslaufen lassen],
   [Die Gehrungsflächen der Füße], [scharf lassen, darauf steht der Ständer],
 )
 
 #figure(
   image("seite.png", width: 58%),
-  caption: [Der Ständer von der Seite: Kreuzung bei 325 mm, Auflagen 374 mm auseinander.],
+  caption: [Der Ständer von der Seite: Kreuzung bei 353 mm, Auflagen 320 mm auseinander.],
 )
 
-Warum die Ausnahme an der Kreuzung: Die Kunststoffscheibe ist 17 mm groß, die Flächen im Spalt sind 19 mm breit, und weil die Stiele im 60°-Winkel zusammentreffen, muss die Scheibe in die Schnittfläche zweier 19-mm-Bänder passen. Da bleibt 1 mm Luft je Seite. Eine 3-mm-Rundung nimmt 6 mm weg; die Scheibe läge dann auf der Wölbung statt auf der Fläche und würde beim Klappen als Keil wirken.
+Warum die Ausnahme an der Kreuzung: Die Kunststoffscheibe ist 17 mm groß, die Flächen im Spalt sind 18 mm breit, und weil die Holme im 46°-Winkel zusammentreffen, muss die Scheibe in die Schnittfläche zweier 18-mm-Bänder passen. Da bleibt 0,5 mm Luft je Seite. Eine 3-mm-Rundung nimmt 6 mm weg; die Scheibe läge dann auf der Wölbung statt auf der Fläche und würde beim Klappen als Keil wirken.
 
 Die Rundung vor dem Verleimen zu fräsen hat einen Grund: Nach dem Zusammenbau kommt der Fräser nicht mehr in die Innenwinkel der Rahmen.
 
@@ -220,7 +221,7 @@ Vorher alle Teile mit 120er und 180er Papier schleifen; an die Stoßflächen kom
 + Rahmen für Rahmen, nicht beide gleichzeitig.
 + Trocken stecken, prüfen, dann D3-Leim in Schlitze und auf die Stirnflächen. Nicht zu viel: Beim Zusammenziehen soll nichts in die Rahmenöffnung laufen.
 + Zwingen setzen, je Rahmen vier, an jeder Ecke eine, abwechselnd von vorn und hinten.
-+ Diagonalen kontrollieren: A 1204 mm, B 1077 mm. Einmal verzogen bleibt verzogen – das ist der Moment, in dem es noch zu richten ist.
++ Diagonalen kontrollieren: A 953 mm, B 955 mm. Einmal verzogen bleibt verzogen – das ist der Moment, in dem es noch zu richten ist.
 + Leimreste mit dem feuchten Lappen abnehmen, Zwingen mindestens 30 Minuten, besser eine Stunde sitzen lassen.
 
 = Ecken nachziehen
@@ -229,11 +230,11 @@ An jeder Ecke liegen 12 mm, an denen die Rundung ausgelaufen ist. Mit dem Stemme
 
 = Kreuzung bohren
 
-Beide Rahmen wie später im Gebrauch zusammenstellen: Rahmen B mittig in A, Auflagen *374 mm* auseinander. Winkel und Kreuzungshöhe ergeben sich daraus von selbst; zur Kontrolle liegt die Kreuzung 325 mm über der Bank.
+Beide Rahmen wie später im Gebrauch zusammenstellen: Rahmen A mit den Holmen 2 mm neben B, Auflagen *320 mm* auseinander. Winkel und Kreuzungshöhe ergeben sich daraus von selbst; zur Kontrolle liegt die Kreuzung 353 mm über der Bank.
 
 + Die Rahmen mit Zwingen und einer quer geschraubten Leiste in dieser Stellung festsetzen, sodass sich nichts mehr verschieben kann.
-+ Auf der Außenseite eines Stiels den Kreuzungspunkt anreißen: die Höhe wie eben gemessen, quer mittig in der 19-mm-Fläche (9,5 mm von jeder Kante).
-+ Ein Bohrmuster aus einem 30 mm dicken Reststück anfertigen (8,5-mm-Loch), auf die Stelle zwingen und waagerecht durchbohren: durch 43 mm Stiel A, den 2-mm-Spalt und 43 mm Stiel B, also 88 mm Holz. Ist der Bohrer zu kurz, von beiden Seiten bohren und die Flucht kontrollieren.
++ Auf der Außenseite eines Holms den Kreuzungspunkt anreißen: die Höhe wie eben gemessen, quer mittig in der 18-mm-Fläche (9 mm von jeder Kante).
++ Ein Bohrmuster aus einem 30 mm dicken Reststück anfertigen (8,5-mm-Loch), auf die Stelle zwingen und waagerecht durchbohren: durch 40 mm Holm A, den 2-mm-Spalt und 40 mm Holm B, also 82 mm Holz. Ist der Bohrer zu kurz, von beiden Seiten bohren und die Flucht kontrollieren.
 + Auf der anderen Seite wiederholen. Die beiden Löcher müssen auf gleicher Höhe sitzen, sonst klemmt der Ständer beim Klappen.
 
 = Schleifen und ölen
@@ -250,39 +251,27 @@ Jetzt ist der Ständer fertig bis auf die Beschläge – und genau jetzt kommt d
 
 = Beschläge montieren
 
-+ Gewindestange auf 120 mm kürzen (Säge oder Trennscheibe), Grat entfernen und die Gewindegänge mit einer aufgedrehten Mutter nachschneiden.
-+ Von außen aufstecken: Unterlegscheibe 25 mm, Stiel A, Kunststoffscheibe 17 mm im Spalt, Stiel B, Unterlegscheibe 25 mm, Stoppmutter, Stoppmutter.
++ Gewindestange auf 110 mm kürzen (Säge oder Trennscheibe), Grat entfernen und die Gewindegänge mit einer aufgedrehten Mutter nachschneiden.
++ Von außen aufstecken: Unterlegscheibe 25 mm, Holm A, Kunststoffscheibe 17 mm im Spalt, Holm B, Unterlegscheibe 25 mm, Stoppmutter, Stoppmutter.
 + Die erste Mutter so weit anziehen, dass sich die Rahmen gerade noch von Hand drehen – die Kunststoffscheibe ist die Gleitfläche, nicht das Holz. Dann die zweite Mutter gegen die erste kontern.
 + Beide Kreuzungen gleich einstellen, sonst verwindet sich der Ständer. Danach wird nichts mehr nachgestellt.
 
 = Kette mit Haken
 
-Die Öffnung wird nicht von einem Gurtband, sondern von einer Kette mit Haken begrenzt. Damit lässt sich der Ständer in Stufen aufstellen: Jede Gliedlänge verändert die Öffnung um etwa 1,5° und die Brettneigung um knapp 1°.
+Die Öffnung wird nicht von einem Gurtband, sondern von einer Kette mit Haken begrenzt. Damit lässt sich der Ständer in Stufen aufstellen: Jede Gliedlänge verändert die Öffnung um etwa 1–1,5° und die Brettneigung um knapp 1°.
 
 + Je eine Ösenschraube in die Mitte der Außenfläche der beiden unteren Streben, etwa 25 mm über der Auflage.
 + Die Kette an einer Öse dauerhaft befestigen; am anderen Ende durch die Öse führen und den Haken in ein Glied einhängen. Welches Glied, bestimmt die Öffnung; der Rest der Kette hängt lose.
 + Zum Klappen den Haken aushängen – die Rahmen lassen sich dann ineinanderlegen.
 
-#table(
-  columns: (auto, auto, auto, auto, auto),
-  inset: (x: 6pt, y: 3pt),
-  stroke: 0.4pt + luma(180),
-  table.header(
-    [*Öffnung je Rahmen*], [*Kette zwischen den Ösen*], [*Auflagen*], [*Höhe hinten*], [*Brettneigung*],
-  ),
-  [25°], [340 mm], [316 mm], [721 mm], [14,5°],
-  [27,5°], [368 mm], [345 mm], [706 mm], [13,0°],
-  [30°], [397 mm], [374 mm], [689 mm], [11,9°],
-  [32,5°], [426 mm], [402 mm], [672 mm], [10,7°],
-  [35°], [455 mm], [429 mm], [652 mm], [9,7°],
-)
-
-Die Werte sind aus der Modellgeometrie gerechnet; am fertigen Ständer gemessen sind sie ein paar Millimeter anders. Die 30°-Zeile ist die Ausgangsstellung. Mit weiterer Öffnung wird der Ständer flacher und tiefer, mit engerer höher und steiler – enger heißt aber auch: die Füße rücken zusammen, und die Standsicherheit nimmt ab. Unter 25° würde ich nicht gehen.
+#hinweis[
+  Die Grundstellung ist vorn 710 mm / hinten 800 mm bei 320 mm Auflagenabstand (Brett etwa 15,7°). Mit weiterer Öffnung wird der Ständer flacher und tiefer, mit engerer höher und steiler – enger heißt aber auch: die Füße rücken zusammen, und die Standsicherheit nimmt ab. Die genauen Kettenlängen am aufgestellten Ständer prüfen.
+]
 
 = Aufstellen und prüfen
 
 #pruefung[Der Ständer steht auf vier Füßen und kippelt nicht.]
-#pruefung[Die Auflagen sind 374 mm auseinander, das Brett liegt vorn etwa 12° tiefer.]
+#pruefung[Die Auflagen sind 320 mm auseinander, das Brett liegt vorn etwa 15,7° tiefer.]
 #pruefung[Die Rahmen drehen sich ohne Werkzeug ineinander, nichts schleift.]
 #pruefung[Beide Stoppmuttern sind gekontert und sitzen nach einer Woche noch.]
 #pruefung[Die Kette ist eingehängt und hält die Öffnung, bevor der Ständer zu weit aufgeht.]
@@ -290,7 +279,7 @@ Die Werte sind aus der Modellgeometrie gerechnet; am fertigen Ständer gemessen 
 
 = Klappen und Transport
 
-Den Haken der Kette aushängen, dann Rahmen B um die beiden Bolzen in die Öffnung von Rahmen A drehen. Es wird nichts gelöst; Werkzeug braucht nur der Aufbau der Rahmen selbst. Die beiden Rahmen liegen ineinander, das Paket ist etwa 40 mm dick.
+Den Haken der Kette aushängen, dann Rahmen A um die beiden Bolzen in die Öffnung von Rahmen B drehen. Es wird nichts gelöst; Werkzeug braucht nur der Aufbau der Rahmen selbst. Die beiden Rahmen liegen ineinander, das Paket ist etwa 38 mm dick.
 
 = Wenn etwas klemmt
 
@@ -300,7 +289,7 @@ Den Haken der Kette aushängen, dann Rahmen B um die beiden Bolzen in die Öffnu
   stroke: 0.4pt + luma(180),
   table.header([*Beobachtung*], [*Ursache und Abhilfe*]),
   [Der Ständer kippelt], [Fußanschrägung sitzt schief oder auf der falschen Kante; nachschleifen, bis die vier Füße satt aufliegen. Kleine Unebenheiten mit Filzgleitern ausgleichen],
-  [Die Rahmen drehen schwer], [Stoppmuttern zu fest; lösen, einstellen, wieder kontern. Prüfen, ob die Kunststoffscheibe im Spalt liegt und nicht zwischen Scheibe und Stiel klemmt],
+  [Die Rahmen drehen schwer], [Stoppmuttern zu fest; lösen, einstellen, wieder kontern. Prüfen, ob die Kunststoffscheibe im Spalt liegt und nicht zwischen Scheibe und Holm klemmt],
   [Beim Klappen wandert der Spalt], [Löcher stehen nicht parallel; wenn es mehr als einen Millimeter ist, auf 9 mm aufbohren],
   [Der Rahmen ist verzogen], [Diagonale messen; ein Stoß mit Domino richtet sich nicht selbst. Nur über die Zwingen beim Leimen zu korrigieren – danach ist es zu spät],
   [Das Brett wackelt auf den Auflagen], [Auflagen nicht parallel oder ein Rahmen verzogen; Filzgleiter gleichen nur kleine Unterschiede aus],
@@ -316,23 +305,23 @@ Den Haken der Kette aushängen, dann Rahmen B um die beiden Bolzen in die Öffnu
   inset: (x: 6pt, y: 3pt),
   stroke: 0.4pt + luma(180),
   table.header([*Größe*], [*Wert*]),
-  [Stellmaß (B × T × H)], [900 × 416 × 693 mm],
-  [Rahmen A außen], [900 × 800 mm],
-  [Rahmen B außen], [810 × 710 mm],
-  [Alle Bauteile], [43 × 19 mm],
-  [Kreuzungshöhe], [325 mm über dem Boden],
-  [Abstand der Auflagen], [374 mm],
-  [Neigung je Rahmen], [30°, Öffnungswinkel 60°],
-  [Neigung der Auflage], [etwa 12°, vorn tiefer],
-  [Auflagefläche je Traverse], [19 mm breit, 900 bzw. 810 mm lang],
-  [Füße], [die unteren Stielenden, 30° angeschrägt, 43 × 22 mm Auflage],
-  [Standfläche], [rund 400 mm tief, vier Füße],
+  [Stellmaß (B × T × H)], [484 × 369 × 803 mm],
+  [Rahmen A außen], [400 × 865 mm],
+  [Rahmen B außen], [484 × 823 mm],
+  [Alle Bauteile], [40 × 18 mm],
+  [Kreuzungshöhe], [353 mm über dem Boden],
+  [Auflagen], [vorn 710 mm, hinten 800 mm, 320 mm auseinander],
+  [Neigung der Rahmen], [vorn 24,3°, hinten 21,8° (Öffnung etwa 46°)],
+  [Neigung der Auflage], [etwa 15,7°, vorn tiefer],
+  [Vordere Auflage], [2 Klötze 40 × 40, innen unter der oberen Traverse],
+  [Füße], [die unteren Holmenden, vorn 24,3° / hinten 21,8° angeschrägt, etwa 40 × 20 mm Auflage],
+  [Standfläche], [rund 370 mm tief, vier Füße],
   [Kanten], [R3, an der Kreuzung und den Fugen scharf],
 )
 
 == Quellen
 
-- Holz: Regalstollen Buche 2500 × 43 × 19 mm, Bauhaus, 5,60 € je Stück – `docs/regalstollen-bauhaus.md`
+- Holz: Regalstollen Buche 2500 × 43 × 19 mm, Bauhaus, 5,60 € je Stück, auf 40 × 18 mm gehobelt – `docs/regalstollen-bauhaus.md`
 - Beschläge mit Produktlinks und Bestand je Markt – `docs/beschlaege-bauhaus.md`
 - Modell und Ansichten – `hackbrettstaender.bup`, `docs/iso.png`, `docs/seite.png`, `docs/front.png`
-- Aufbau von Null – `build.bup.jsonl`, danach `tools/add_dominoes.py` für die acht Dominos
+- Aufbau von Null – `tools/build_model.py` erzeugt `build.bup.jsonl`, danach `tools/add_dominoes.py` für die acht Dominos
