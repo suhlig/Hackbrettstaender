@@ -12,11 +12,12 @@ ISO     := docs/iso.png
 FRONT   := docs/front.png
 SEITE   := docs/seite.png
 VIEWS   := $(ISO) $(FRONT) $(SEITE)
+FIG     := docs/fussgehrung.png
 PDF     := docs/bauanleitung.pdf
 
 .PHONY: all check refresh clean
 
-all: $(BUP) $(VIEWS) $(PDF)
+all: $(BUP) $(VIEWS) $(FIG) $(PDF)
 
 # Rezept aus dem Generator (Kennzahlen stehen in tools/build_model.py)
 $(RECIPE): tools/build_model.py
@@ -39,8 +40,12 @@ $(FRONT): $(BUP)
 $(SEITE): $(BUP)
 	benchup render $(BUP) -o $@ --view left --size 1600x1200
 
+# bemaßte Fußgehrung (schematische Schnittfigur)
+$(FIG): tools/make_fussgehrung.py
+	python3 tools/make_fussgehrung.py $@
+
 # PDF aus der Typst-Quelle und genau den Bildern, die sie einbindet
-$(PDF): docs/bauanleitung.typ $(ISO) $(SEITE)
+$(PDF): docs/bauanleitung.typ $(ISO) $(SEITE) $(FIG)
 	typst compile docs/bauanleitung.typ $@
 
 check: $(BUP)
@@ -50,4 +55,4 @@ refresh:
 	python3 tools/refresh_bauhaus.py --refresh
 
 clean:
-	rm -f $(RECIPE) $(BUP) $(VIEWS) $(PDF)
+	rm -f $(RECIPE) $(BUP) $(VIEWS) $(FIG) $(PDF)

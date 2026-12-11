@@ -123,8 +123,10 @@ Alle Maße rechnet `tools/build_model.py` aus wenigen Kennzahlen und schreibt da
 | `build.bup.jsonl` | Rezept, das das Projekt von Null aufbaut (ohne Dominos, die kommen aus dem Skript) |
 | `tools/add_dominoes.py` | Trägt die acht Domino-Verbindungen in die Projektdatei ein, mehrfach ausführbar |
 | `tools/set_display.py` | Setzt nach dem Neuaufbau Anzeige-Einheit (mm) und Flächendarstellung (Shaded) |
+| `tools/make_fussgehrung.py` | Zeichnet die bemaßte Schnittfigur `docs/fussgehrung.png` |
 | `Makefile` | Baut Modell, Ansichten und PDF mit genauen Abhängigkeiten |
 | `docs/iso.png`, `docs/seite.png`, `docs/front.png` | Ansichten aus dem Modell |
+| `docs/fussgehrung.png` | Bemaßte Schnittfigur der Fußgehrung (in der Bauanleitung) |
 | `docs/buche-textur.jpg` | Holzton-Vorlage, aus der die Farbe im Modell stammt |
 | `docs/regalstollen-bauhaus.md` | Preis-, Gewichts- und Bestandsliste, Tabellen generiert |
 | `docs/regalstollen-bauhaus.csv` | Dieselben Daten maschinenlesbar, eine Zeile je Variante |

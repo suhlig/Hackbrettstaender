@@ -166,18 +166,8 @@ Weil die Rahmen geneigt stehen, liegt ein rechtwinklig abgesägtes Holmende sons
 - Welche Seite tief liegt, zeigt der Probelauf: In der geneigten Lage berührt nur eine Kante den Boden, und die wird weggenommen.
 
 #figure(
-  block(width: 100%, height: 46mm, {
-    let p(x, y) = (x * 1.9mm, y * 1.9mm)
-    place(top + left, pad(left: 6mm, top: 6mm, polygon(
-      fill: luma(232), stroke: 0.7pt,
-      p(8, 0), p(62, 0), p(62, 18), p(0, 18),
-    )))
-    place(top + left, pad(left: 1mm, top: 20mm, text(size: 8pt)[24,3° / 21,8°]))
-    place(top + left, pad(left: 24mm, top: 1mm, text(size: 8pt)[8 / 7 mm]))
-    place(top + left, pad(left: 118mm, top: 14mm, text(size: 8pt)[18 mm]))
-    place(top + left, pad(left: 34mm, top: 22mm, text(size: 8pt)[Auflage 20 mm]))
-  }),
-  caption: [Holmende im Schnitt, 18 mm dick und 40 mm breit. Das Blatt steht auf der Rahmenneigung (vorn 24,3°, hinten 21,8°) und nimmt der Länge nach etwa 8 bzw. 7 mm weg; die Schnittfläche wird rund 20 mm breit und liegt im aufgestellten Ständer waagerecht auf.],
+  image("fussgehrung.png", width: 86%),
+  caption: [Holmende im Schnitt (Seitenansicht), 18 mm dick; gestrichelt die ursprüngliche Stirnfläche. Die Säge steht auf der Rahmenneigung (vorn 24,3°, hinten 21,8°) und nimmt der Länge nach 8 bzw. 7 mm weg. Die Schnittfläche (Auflage) ist rund 20 mm tief und 40 mm breit und liegt im aufgestellten Ständer waagerecht auf.],
 )
 
 Kontrolle: Beide Rahmen aufstellen; jeder muss satt und ohne Kippeln auf der Bank stehen, die Auflage ist etwa 40 × 20 mm groß. Ein Lineal unter der Strebe muss Luft haben.
