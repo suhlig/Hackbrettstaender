@@ -68,7 +68,7 @@ Die nächsten beiden Seiten zeigen jeden Rahmen in seiner Ebene (true shape) mit
 #v(0.6em)
 #hinweis[
   *Materialkosten voraussichtlich #kosten_summe.*
-  Die Einzelposten ergeben #kosten_exakt. Die Summe ist auf #kosten_rundung gerundet. Darin sind #kosten_belegt belegte Preise für Holz und Beschläge (Stand #preisstand) und eine Pauschale für Werkstattverbrauch enthalten. Die Arbeitszeit wird ausgewiesen, aber nicht in Geld umgerechnet.
+  Die Einzelposten ergeben #kosten_exakt. Die Summe ist auf die nächsten #kosten_rundung aufgerundet. Darin sind #kosten_belegt belegte Preise für Holz und Beschläge (Stand #preisstand) und eine Pauschale für Werkstattverbrauch enthalten. Die Arbeitszeit wird ausgewiesen, aber nicht in Geld umgerechnet.
 ]
 
 #pagebreak()
@@ -136,10 +136,10 @@ Dazu acht Dominos 6 × 40 mm, eine Kette mit Haken sowie Leim, Hartöl und Schle
   stroke: 0.4pt + luma(180),
   table.header([*Position*], [*Grundlage*], [*Betrag*]),
   ..kosten.map(k => (k.posten, k.detail, k.summe)).flatten(),
-  [*Summe Material (gerundet)*], [], [*#kosten_summe*],
+  [*Summe Material (aufgerundet)*], [], [*#kosten_summe*],
 )
 
-Die Einzelposten ergeben #kosten_exakt. Die Summe ist auf #kosten_rundung gerundet. Belegt sind #kosten_belegt (Holz und Beschläge, Preisstand #preisstand, Bauhaus-Endpreise inkl. MwSt.). Die Preise sind eine Momentaufnahme; vor dem Kauf nachsehen. Die Beschlagkosten sind anteilig aus den Gebinden gerechnet; wer nur einen Ständer baut, kauft die Gebinde voll und liegt bei den Beschlägen höher, die Reste reichen für weitere Ständer. Die Materialkosten werden zum Einkaufspreis weitergegeben. Arbeitszeit, Werkzeug und Lieferung sind nicht enthalten.
+Die Einzelposten ergeben #kosten_exakt. Die Summe ist auf die nächsten #kosten_rundung aufgerundet. Belegt sind #kosten_belegt (Holz und Beschläge, Preisstand #preisstand, Bauhaus-Endpreise inkl. MwSt.). Die Preise sind eine Momentaufnahme; vor dem Kauf nachsehen. Die Beschlagkosten sind anteilig aus den Gebinden gerechnet; wer nur einen Ständer baut, kauft die Gebinde voll und liegt bei den Beschlägen höher, die Reste reichen für weitere Ständer. Die Materialkosten werden zum Einkaufspreis weitergegeben. Arbeitszeit, Werkzeug und Lieferung sind nicht enthalten.
 
 == Arbeitszeit
 

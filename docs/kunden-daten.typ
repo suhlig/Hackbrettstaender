@@ -99,7 +99,7 @@
   ),
 )
 
-#let kosten_summe = "30 €"
+#let kosten_summe = "35 €"
 #let kosten_exakt = "31,27 €"
 #let kosten_rundung = "5 €"
 #let kosten_belegt = "19,27 €"

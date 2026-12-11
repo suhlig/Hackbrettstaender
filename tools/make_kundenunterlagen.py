@@ -111,8 +111,14 @@ def estimate_step(value: float) -> int:
 
 
 def round_estimate(value: float) -> float:
+    """Auf den nächsten Schritt der Treppe aufrunden, nie abrunden.
+
+    Ein Voranschlag darf nicht unter den Einzelposten liegen; 31,27 € ergibt
+    deshalb 35 € und nicht 30 €. Der winzige Abzug fängt ein, dass eine Summe,
+    die genau auf einem Schritt liegt, durch Gleitkomma knapp darüber fällt.
+    """
     step = estimate_step(value)
-    return math.floor(value / step + 0.5) * step
+    return math.ceil(value / step - 1e-9) * step
 
 
 def num(value: float) -> str:
