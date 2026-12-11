@@ -132,7 +132,7 @@ Aufteilung auf drei Stollen, jeweils erst ein Ende putzen:
 - Stollen 2: 400 + 320 + 791 (Holm B, 783 + 8 mm Gehrung) = 1511 mm
 - Stollen 3: 832 + 832 (Holme A, 825 + 7 mm Gehrung) + 2 × 40 (Klötze) = 1744 mm
 
-Die Schnittenden müssen winklig sein, weil die Teile satt aufeinander stoßen. Teile beschriften: A oder B, und an den Holmen das Fußende und die Neigung markieren (A hinten 21,8°, B vorn 24,3°). Dort kommt die Gehrungszugabe dazu (Abschnitt 5): vorn 8 mm, hinten 7 mm. Die Längen in der Tabelle sind die fertigen Maße.
+Die Schnittenden müssen winklig sein, weil die Teile satt aufeinander stoßen. Teile beschriften: A oder B, und an den Holmen das Fußende und die Neigung markieren (A hinten 22°, B vorn 24°). Die Gehrung wird direkt auf das Fertigmaß geschnitten (Abschnitt 5); bis zur langen Gehrungskante braucht ein Holmende deshalb 8 bzw. 7 mm mehr, das sind die 791 und 832 in der Aufteilung. Die Längen in der Tabelle sind die fertigen Maße.
 
 = Ecken: Dominos
 
@@ -158,19 +158,19 @@ Der Rahmen steht dabei auf den Holmenden; erst nach dem Anschrägen (nächster A
 
 Die Füße sind die unteren Enden der vier Holme. Eine Strebe am Boden gibt es nicht – die untere Strebe sitzt 80 mm darüber, deshalb steht der Ständer auf vier Punkten wie ein Stuhl und nicht auf einer langen Kante, die auf keinem realen Boden satt aufliegt.
 
-Weil die Rahmen geneigt stehen, liegt ein rechtwinklig abgesägtes Holmende sonst nur auf einer Kante auf. Jedes untere Holmende wird deshalb auf die Neigung des Rahmens angeschrägt – hinten (A) 21,8°, vorn (B) 24,3°:
+Weil die Rahmen geneigt stehen, liegt ein rechtwinklig abgesägtes Holmende sonst nur auf einer Kante auf. Jedes untere Holmende wird deshalb mit geneigtem Sägeblatt quer zur 18-mm-Dicke angeschnitten – hinten (Rahmen A) 22°, vorn (Rahmen B) 24°:
 
-- Der Schnitt geht quer zur 18-mm-Dicke und nimmt an der tiefsten Kante vorn etwa 8 mm, hinten etwa 7 mm weg; danach liegt eine etwa 40 × 20 mm große waagerechte Fläche auf.
-- Zugabe beim Zuschnitt: Holm B 791 mm (783 + 8), Holm A 832 mm (825 + 7); nach dem Schnitt misst die kurze Seite 783 bzw. 825 mm.
-- Kreissäge: Blatt auf 24,3° (Holm B) bzw. 21,8° (Holm A) kippen, Holm flach auf die 40-mm-Fläche legen und das Ende an der kürzeren Seite auf Maß kürzen.
-- Welche Seite tief liegt, zeigt der Probelauf: In der geneigten Lage berührt nur eine Kante den Boden, und die wird weggenommen.
+- Sägeblatt auf 24° (Holm B) bzw. 22° (Holm A) stellen; die Rahmenneigung ist 24,3° bzw. 21,8°, über die 40 mm Auflage macht die Rundung weniger als 0,2 mm aus.
+- Den Holm flach auf die 40-mm-Fläche legen und das Ende so kürzen, dass die kurze Seite 783 mm (Holm B) bzw. 825 mm (Holm A) misst.
+- Welche Seite tief liegt, zeigt der Probelauf: In der geneigten Lage berührt nur eine Kante den Boden; der Schnitt nimmt sie weg.
+- Nach dem Schnitt liegt die Gehrungsfläche im aufgestellten Ständer waagerecht auf.
 
 #figure(
-  image("fussgehrung.png", width: 86%),
-  caption: [Holmende im Schnitt (Seitenansicht), 18 mm dick; gestrichelt die ursprüngliche Stirnfläche. Die Säge steht auf der Rahmenneigung (vorn 24,3°, hinten 21,8°) und nimmt der Länge nach 8 bzw. 7 mm weg. Die Schnittfläche (Auflage) ist rund 20 mm tief und 40 mm breit und liegt im aufgestellten Ständer waagerecht auf.],
+  image("fussgehrung.png", width: 80%),
+  caption: [Holmende isometrisch. Das Sägeblatt steht auf 24° (vorn) bzw. 22° (hinten); die Rahmenneigung rechnet sich zu 24,3° bzw. 21,8°, die Rundung liegt unter 0,2 mm. Gestrichelt die ursprüngliche Stirnfläche, an der der Winkel gemessen wird. Die Länge folgt aus dem Zuschnitt.],
 )
 
-Kontrolle: Beide Rahmen aufstellen; jeder muss satt und ohne Kippeln auf der Bank stehen, die Auflage ist etwa 40 × 20 mm groß. Ein Lineal unter der Strebe muss Luft haben.
+Kontrolle: Beide Rahmen aufstellen; jeder muss satt und ohne Kippeln auf der Bank stehen. Ein Lineal unter der Strebe muss Luft haben.
 
 #hinweis[
   Warum die Strebe hochsitzt: Auf einer langen Kante liegt kein Boden satt, irgendwo hebt immer eine Unebenheit den ganzen Rahmen an. Mit vier kurzen Füßen an den Ecken steht der Ständer wie ein Stuhl; ein Restkippeln gleichen vier Filzgleiter aus. Außerdem liegt die Strebe nicht im Wasser und nicht im Schmutz.
@@ -301,10 +301,10 @@ Den Haken der Kette aushängen, dann Rahmen A um die beiden Bolzen in die Öffnu
   [Alle Bauteile], [40 × 18 mm],
   [Kreuzungshöhe], [353 mm über dem Boden],
   [Auflagen], [vorn 710 mm, hinten 800 mm, 320 mm auseinander],
-  [Neigung der Rahmen], [vorn 24,3°, hinten 21,8° (Öffnung etwa 46°)],
+  [Neigung der Rahmen], [vorn 24,3°, hinten 21,8° (Sägeblatt 24°/22°, Öffnung etwa 46°)],
   [Neigung der Auflage], [etwa 15,7°, vorn tiefer],
   [Vordere Auflage], [2 Klötze 40 × 40, innen unter der oberen Traverse],
-  [Füße], [die unteren Holmenden, vorn 24,3° / hinten 21,8° angeschrägt, etwa 40 × 20 mm Auflage],
+  [Füße], [die unteren Holmenden, vorn 24° / hinten 22° gesägt (Rahmenneigung 24,3°/21,8°), etwa 40 × 20 mm Auflage],
   [Standfläche], [rund 370 mm tief, vier Füße],
   [Kanten], [R3, an der Kreuzung und den Fugen scharf],
 )

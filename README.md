@@ -28,12 +28,12 @@ Die vordere Auflage (Klotz-Oberkante) liegt 710 mm, die hintere 800 mm über dem
 | Rahmen B (vorn) außen | 484 × 823 mm |
 | Alle Bauteile | 40 × 18 mm (aus 43 × 19 gehobelt) |
 | Eckverbindung | 8 × Domino 6 × 40 mm, je 20 mm in beiden Teilen |
-| Neigung der Rahmen | vorn 24,3°, hinten 21,8° (Öffnung etwa 46°) |
+| Neigung der Rahmen | vorn 24,3°, hinten 21,8° (Sägeblatt 24°/22°, Öffnung etwa 46°) |
 | Kreuzung / Schrauben | 353 mm über dem Boden, 2 × Gewindestange M8 mit Stoppmutter |
 | Auflagen | vorn 710 mm, hinten 800 mm, 320 mm auseinander |
 | Neigung der Auflagefläche | ca. 15,7° (vorn tiefer) |
 | Vordere Auflage | 2 Klötze 40 × 40 × 18, innen unter der oberen Traverse, Oberkante 710 mm |
-| Füße | die unteren Holmenden, vorn 24,3° / hinten 21,8° angeschrägt, Auflage etwa 40 × 20 mm |
+| Füße | die unteren Holmenden, vorn 24° / hinten 22° gesägt (Rahmenneigung 24,3°/21,8°), Auflage etwa 40 × 20 mm |
 | Standfläche | rund 370 mm tief, vier Füße |
 | Kanten | R3 gerundet, an der Kreuzung und den Fugen scharf |
 | Öffnung begrenzen | Kette mit Haken, in Gliedern verstellbar |
@@ -62,7 +62,7 @@ Acht Teile plus zwei Klötze, fertig auf Länge. Die obere Traverse läuft über
 
 Die Holme reichen vom Boden bis zur oberen Traverse und sind um deren Breite kürzer als die Rahmenhöhe: 865 − 40 = 825 und 823 − 40 = 783 mm. Die untere Strebe sitzt zwischen ihnen: 400 − 80 = 320 und 484 − 80 = 404 mm; ihre Unterkante liegt 80 mm über dem Fuß.
 
-Die Tabelle nennt Fertigmaße. Zum Zuschnitt kommt an den Holmenden die Fußgehrung dazu: vorn 18 · tan 24,3° ≈ 8 mm, hinten 18 · tan 21,8° ≈ 7 mm. Das Modell gibt den Holmen 0,2 mm und den unteren Streben 0,7 mm Überdeckung je Seite, weil BenchUp eine Verbindung nur aus zwei sich überlappenden Brettern schneiden kann; geschnitten wird nach der Tabelle, die Überdeckung verschwindet in der Fuge.
+Die Tabelle nennt Fertigmaße, gemessen an der kurzen Seite der Gehrung. Geschnitten wird mit geneigtem Sägeblatt direkt auf dieses Maß – vorn 24°, hinten 22° (Abschnitt 5 der Bauanleitung). Bis zur langen Gehrungskante braucht ein Holmende am Stollen 8 bzw. 7 mm mehr, daher die 791 und 832 mm in der Aufteilung unten. Das Modell gibt den Holmen 0,2 mm und den unteren Streben 0,7 mm Überdeckung je Seite, weil BenchUp eine Verbindung nur aus zwei sich überlappenden Brettern schneiden kann; geschnitten wird nach der Tabelle, die Überdeckung verschwindet in der Fuge.
 
 Das reicht aus **drei Stollen à 2,5 m** (jeweils erst ein Ende putzen):
 
@@ -123,10 +123,10 @@ Alle Maße rechnet `tools/build_model.py` aus wenigen Kennzahlen und schreibt da
 | `build.bup.jsonl` | Rezept, das das Projekt von Null aufbaut (ohne Dominos, die kommen aus dem Skript) |
 | `tools/add_dominoes.py` | Trägt die acht Domino-Verbindungen in die Projektdatei ein, mehrfach ausführbar |
 | `tools/set_display.py` | Setzt nach dem Neuaufbau Anzeige-Einheit (mm) und Flächendarstellung (Shaded) |
-| `tools/make_fussgehrung.py` | Zeichnet die bemaßte Schnittfigur `docs/fussgehrung.png` |
+| `tools/make_fussgehrung.py` | Zeichnet die isometrische Figur der Fußgehrung mit Sägeblattwinkel |
 | `Makefile` | Baut Modell, Ansichten und PDF mit genauen Abhängigkeiten |
 | `docs/iso.png`, `docs/seite.png`, `docs/front.png` | Ansichten aus dem Modell |
-| `docs/fussgehrung.png` | Bemaßte Schnittfigur der Fußgehrung (in der Bauanleitung) |
+| `docs/fussgehrung.png` | Isometrische Figur der Fußgehrung mit Sägeblattwinkel (in der Bauanleitung) |
 | `docs/buche-textur.jpg` | Holzton-Vorlage, aus der die Farbe im Modell stammt |
 | `docs/regalstollen-bauhaus.md` | Preis-, Gewichts- und Bestandsliste, Tabellen generiert |
 | `docs/regalstollen-bauhaus.csv` | Dieselben Daten maschinenlesbar, eine Zeile je Variante |
@@ -180,4 +180,4 @@ python3 tools/set_display.py hackbrettstaender.bup
 - Die vordere Auflage sitzt auf zwei Klötzen 40 × 40, die innen (hinten) an den Holmen unter der oberen Traverse leimen. Der obere Riegel bildet dabei eine 40 mm hohe Lippe vor dem Instrument; das Brett liegt auf den Klötzen dahinter auf.
 - Die Kantenrundung ist **nicht** im Modell: Sobald eine Domino-Tasche im Brett sitzt, wertet BenchUp an diesem Brett keine Fräserprofile mehr aus und meldet es als nicht geschlossenen Körper. Das Modell zeigt die Bretter deshalb mit scharfen Kanten; R3 wird in der Werkstatt gefräst und steht in der Anleitung. An der Kreuzung und an den Stoßfugen bleibt es scharf.
 - Bildtexturen kann BenchUp nicht auf Materialien legen; die Bretter tragen deshalb den aus der Textur entnommenen Farbton statt der Maserung.
-- Die Fußgehrung ist im Modell nicht enthalten: Die Holme enden dort rechtwinklig, ihre Ecken reichen vorn etwa 15 mm, hinten etwa 7 mm unter die Bodenlinie. Auf der Werkbank werden die unteren Holmenden auf Gehrung gekürzt (vorn 24,3°, hinten 21,8°), sodass eine etwa 40 × 20 mm große waagerechte Fläche aufliegt.
+- Die Fußgehrung ist im Modell nicht enthalten: Die Holme enden dort rechtwinklig, ihre Ecken reichen vorn etwa 15 mm, hinten etwa 7 mm unter die Bodenlinie. Auf der Werkbank werden die unteren Holmenden auf Gehrung angeschnitten (Sägeblatt vorn 24°, hinten 22°; rechnerisch 24,3°/21,8°), sodass eine etwa 40 × 20 mm große waagerechte Fläche aufliegt.

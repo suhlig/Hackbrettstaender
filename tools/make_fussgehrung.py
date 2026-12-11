@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Zeichnet die Fußgehrung des Holms als bemaßte Schnittfigur.
+"""Zeichnet das Holmende isometrisch mit der Fußgehrung.
 
-Seitenansicht des Holmendes: 18 mm dick, links auf Rahmenneigung
-angeschrägt. Der Schnitt nimmt der Länge nach vorn 8 mm, hinten 7 mm weg;
-die dabei entstehende Auflagefläche ist rund 20 mm tief.
+Das Brett liegt flach (Dicke 18 mm nach oben); an der Stirnseite ist die
+Gehrung geschnitten. Die Seitenfläche mit dem Schnitt ist verzerrungsfrei
+gezeichnet, damit der Winkel im Bild stimmt. Angegeben wird nur der Winkel,
+um den das Sägeblatt geneigt wird – die Länge kommt aus dem Zuschnitt.
 
     python3 tools/make_fussgehrung.py docs/fussgehrung.png
 """
@@ -15,16 +16,19 @@ import sys
 from PIL import Image, ImageDraw, ImageFont
 
 BLACK = (25, 25, 25)
-GREY = (140, 140, 140)
-FILL = (233, 233, 233)
+GREY = (150, 150, 150)
+TOP = (200, 200, 200)
+CUT = (250, 250, 250)
+SIDE = (224, 224, 224)
 
-T = 18.0   # Dicke in der Zeichenebene
-R = 8.0    # weggenommene Länge (vorn; hinten 7)
-L = 55.0   # gezeichnete Bauteillänge (schematisch)
+W = 40.0   # Breite
+T = 18.0   # Dicke (nach oben)
+L = 52.0   # gezeigte Länge
+THETA = math.radians(24.0)   # dargestellter Sägeblattwinkel (vorn)
+H = T * math.tan(THETA)      # am oberen Rand weggeschnittene Länge
 
-ML, MR, MT, MB = 34, 40, 24, 16   # Ränder in mm
-PX = 20.0                          # Pixel je mm (Zeichenmaßstab)
-SS = 2                             # Übertragung für weiche Kanten
+PX = 20.0    # Pixel je mm (Zeichenmaßstab)
+SS = 2       # Übertragung für weiche Kanten
 
 
 def load_font(size_mm: float, bold: bool = False) -> ImageFont.FreeTypeFont:
@@ -32,86 +36,87 @@ def load_font(size_mm: float, bold: bool = False) -> ImageFont.FreeTypeFont:
     return ImageFont.truetype(f"/System/Library/Fonts/Supplemental/{name}", int(size_mm * PX * SS))
 
 
+def proj(p) -> tuple[float, float]:
+    # Länge waagerecht, Dicke senkrecht, Breite schräg nach hinten oben.
+    x, y, z = p
+    return (y + 0.5 * x, -(z + 0.35 * x))
+
+
 def make(path: str) -> None:
-    w_mm, h_mm = ML + L + MR, MT + T + MB
+    pts = [proj((x, y, z)) for x in (0.0, W) for y in (0.0, L) for z in (0.0, T)]
+    minx, maxx = min(p[0] for p in pts), max(p[0] for p in pts)
+    miny, maxy = min(p[1] for p in pts), max(p[1] for p in pts)
+    pad_l, pad_r, pad_t, pad_b = 12.0, 12.0, 14.0, 12.0
+    w_mm, h_mm = (maxx - minx) + pad_l + pad_r, (maxy - miny) + pad_t + pad_b
+
     img = Image.new("RGB", (int(w_mm * PX * SS), int(h_mm * PX * SS)), "white")
     d = ImageDraw.Draw(img)
-    font = load_font(4.0)
-    fontb = load_font(4.2, bold=True)
+    font = load_font(3.2)
+    font_bold = load_font(3.4, bold=True)
 
-    def px(p):
-        return (p[0] * PX * SS, p[1] * PX * SS)
+    def P3(p):
+        q = proj(p)
+        return ((q[0] - minx + pad_l) * PX * SS, (q[1] - miny + pad_t) * PX * SS)
 
-    def line(p, q, fill=BLACK, w=0.35):
-        d.line([px(p), px(q)], fill=fill, width=max(1, round(w * PX * SS)))
+    def P2(p):
+        return ((p[0] - minx + pad_l) * PX * SS, (p[1] - miny + pad_t) * PX * SS)
 
-    def dash(p, q, fill=GREY, w=0.30, on=2.6, off=2.0):
-        dx, dy = q[0] - p[0], q[1] - p[1]
+    def wmm(v):
+        return max(1, round(v * PX * SS))
+
+    def line(a, b, fill=BLACK, w=0.35):
+        d.line([P3(a), P3(b)], fill=fill, width=wmm(w))
+
+    def line2(a, b, fill=GREY, w=0.25):
+        d.line([P2(a), P2(b)], fill=fill, width=wmm(w))
+
+    def dash(a, b, fill=GREY, w=0.30, on=2.4, off=1.8):
+        pa, pb = P3(a), P3(b)
+        dx, dy = pb[0] - pa[0], pb[1] - pa[1]
         length = math.hypot(dx, dy)
         ux, uy = dx / length, dy / length
         s = 0.0
         while s < length:
-            e = min(s + on, length)
-            line((p[0] + ux * s, p[1] + uy * s), (p[0] + ux * e, p[1] + uy * e), fill, w)
-            s = e + off
+            e = min(s + on * PX * SS, length)
+            d.line([(pa[0] + ux * s, pa[1] + uy * s), (pa[0] + ux * e, pa[1] + uy * e)],
+                   fill=fill, width=wmm(w))
+            s = e + off * PX * SS
 
-    def arrow(tip, tail, fill=BLACK, size=2.8):
-        dx, dy = tip[0] - tail[0], tip[1] - tail[1]
-        length = math.hypot(dx, dy)
-        ux, uy = dx / length, dy / length
-        bx, by = tip[0] - ux * size, tip[1] - uy * size
-        ox, oy = -uy * size * 0.42, ux * size * 0.42
-        d.polygon([px(tip), px((bx + ox, by + oy)), px((bx - ox, by - oy))], fill=fill)
+    def poly(points, fill, outline=BLACK, w=0.40):
+        d.polygon([P3(p) for p in points], fill=fill)
+        closed = list(points) + [points[0]]
+        for a, b in zip(closed, closed[1:]):
+            line(a, b, outline, w)
 
-    def dim(p, q, fill=BLACK):
-        line(p, q, fill, 0.30)
-        arrow(p, q, fill)
-        arrow(q, p, fill)
+    def text(p2, s, f=font):
+        d.text(P2(p2), s, font=f, fill=BLACK, anchor="mm")
 
-    def text(xy, s, f=font, fill=BLACK, anchor="lm"):
-        d.text(px(xy), s, font=f, fill=fill, anchor=anchor)
+    # Eckpunkte: y = Länge, z = Dicke, x = Breite
+    A, B = (0.0, 0.0, 0.0), (W, 0.0, 0.0)        # vorn unten
+    C, D = (W, L, 0.0), (0.0, L, 0.0)            # hinten unten
+    A2, B2 = (0.0, H, T), (W, H, T)              # Schnitt oben
+    C2, D2 = (W, L, T), (0.0, L, T)              # hinten oben
+    At = (0.0, 0.0, T)                     # alte Stirnfläche oben
 
-    bx, by = ML, MT          # linke obere Ecke des Rohlings
-    A = (bx + R, by)         # nach dem Schnitt oben
-    B = (bx + L, by)         # oben rechts
-    C = (bx + L, by + T)     # unten rechts
-    D = (bx, by + T)         # unten links (Ecke vor dem Schnitt)
+    # Flächen: Oberseite, Schnittfläche (links), Seite x=0 (verzerrungsfrei)
+    poly([A2, B2, C2, D2], TOP)
+    poly([A, B, B2, A2], CUT, w=0.70)
+    poly([A, D, D2, A2], SIDE, w=0.85)
 
-    # Bauteil mit angeschrägtem Ende
-    d.polygon([px(A), px(B), px(C), px(D)], fill=FILL, outline=BLACK, width=max(1, round(0.55 * PX * SS)))
-    # ursprüngliche Stirnfläche (vor dem Schnitt)
-    dash((bx, by), D)
+    # alte Stirnfläche (vor dem Schnitt) als senkrechte Bezugslinie
+    dash(A, At)
 
-    # die Schnittfläche (Auflage) etwas kräftiger
-    line(D, A, BLACK, 0.85)
+    # Winkel am Punkt A: zwischen alter Stirnfläche (senkrecht) und Schnitt
+    arc = []
+    for i in range(17):
+        phi = THETA * i / 16
+        arc.append((0.0, 15.0 * math.sin(phi), 15.0 * math.cos(phi)))
+    for a, b in zip(arc, arc[1:]):
+        line(a, b, BLACK, 0.35)
 
-    # Dicke 18 mm
-    xd = bx + L + 14
-    line((bx + L, by), (bx + L + 18, by), GREY, 0.25)
-    line((bx + L, by + T), (bx + L + 18, by + T), GREY, 0.25)
-    dim((xd, by), (xd, by + T))
-    text((xd + 3, by + T / 2), "18 mm", anchor="lm")
-
-    # weggenommene Länge 8 / 7 mm
-    yd = by - 12
-    line((bx, by), (bx, by - 14), GREY, 0.25)
-    line((A[0], by), (A[0], by - 14), GREY, 0.25)
-    dim((bx, yd), (A[0], yd))
-    text(((bx + A[0]) / 2, by - 16), "vorn 8 / hinten 7 mm", anchor="ms")
-
-    # Winkel zwischen alter Stirnfläche und Schnitt
-    cx, cy = D
-    rad = 8.5
-    bbox = [px((cx - rad, cy - rad)), px((cx + rad, cy + rad))]
-    d.arc(bbox, start=270, end=270 + math.degrees(math.atan2(R, T)), fill=BLACK, width=max(1, round(0.3 * PX * SS)))
-    text((cx, D[1] + 7), "vorn 24,3° / hinten 21,8°", anchor="lm")
-
-    # Auflagefläche (Schnittfläche) mit Ziehpfeil
-    m = ((D[0] + A[0]) / 2, (D[1] + A[1]) / 2)
-    tx, ty = bx + R + 6, by + T / 2
-    line((tx - 1, ty), m, BLACK, 0.3)
-    arrow(m, (tx - 1, ty), BLACK, 2.4)
-    text((tx + 1.5, ty), "Auflage ≈ 20 mm", anchor="lm")
+    # Winkelwert am Bogen, mit kurzer Führungslinie in den freien Keil
+    text((0.0, -24.0), "24°", font_bold)
+    line2((0.0, -21.8), (3.16, -14.66))
 
     img = img.resize((img.width // SS, img.height // SS), Image.LANCZOS)
     img.save(path)
