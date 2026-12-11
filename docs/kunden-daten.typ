@@ -1,6 +1,6 @@
 // Erzeugt von tools/make_kundenunterlagen.py – nicht von Hand ändern.
 
-#let preisstand = "11.12.2026"
+#let preisstand = "12.12.2026"
 
 #let rahmen = (
   (

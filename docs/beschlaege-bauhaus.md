@@ -5,7 +5,7 @@ Die Teile, die an der Kreuzung stecken: zwei Bolzen aus Gewindestange M8, je ein
 Jede Zeile nennt die Variante mit, die zum Ständer passt: M 8 mit 1 m Länge, 17 mm Kunststoffscheibe, 25 mm Unterlegscheibe, M 8 Stoppmutter. Der Link führt auf genau diese Variante, nicht auf die Produktfamilie; die Art.-Nr. ist der Schlüssel, unter dem der Markt sie findet.
 
 <!-- hardware:start -->
-Stand: 2026-12-11. Entfernungen ab 71149 Bondorf, höchstens 50 km.
+Stand: 2026-12-12. Entfernungen ab 71149 Bondorf, höchstens 50 km.
 
 | Verwendung | Produkt und Variante | Art.-Nr. | Packung | Gewicht | Preis | je Ständer | Kosten je Ständer |
 |---|---|---|---|---|---|---|---|
