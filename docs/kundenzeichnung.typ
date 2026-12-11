@@ -1,41 +1,6 @@
 #set document(title: "Hackbrettständer – Zeichnung, Stückliste und Materialkosten")
-#set page(
-  paper: "a4",
-  margin: (x: 20mm, top: 20mm, bottom: 22mm),
-  numbering: "1",
-  header: context {
-    let page-number = counter(page).get().first()
-    set text(font: "IBM Plex Sans", size: 8pt, fill: luma(90))
-    grid(
-      columns: (1fr, auto),
-      align: (left + horizon, right + horizon),
-      text(size: 12pt, weight: "bold", fill: luma(30))[Steffen Uhlig – Hobbytischler],
-      [
-        #text(size: 8pt)[Hackbrettständer – Zeichnung, Stückliste und Materialkosten]
-        #linebreak()
-        #text(size: 8pt)[Seite #page-number]
-      ],
-    )
-    v(2pt)
-    line(length: 100%, stroke: 0.5pt + luma(180))
-  },
-  footer: context {
-    set text(font: "IBM Plex Mono", size: 7.5pt, fill: luma(80))
-    v(3pt)
-    line(length: 100%, stroke: 0.5pt + luma(180))
-    v(3pt)
-    grid(
-      columns: (1fr, auto, auto),
-      column-gutter: 10pt,
-      align: (left, center, right),
-      [Werkstatt: Hindenburgstr. 20, 71149 Bondorf],
-      [Telefon: +49 151 2535 0419],
-      [eMail: s\@uhlig.it],
-    )
-  },
-)
-#set text(font: "IBM Plex Sans", size: 10.5pt, lang: "de")
-#show raw: set text(font: "IBM Plex Mono")
+#import "vorlagen/briefkopf.typ": geschaeftsbogen
+#show: geschaeftsbogen.with(titel: "Hackbrettständer – Zeichnung, Stückliste und Materialkosten")
 #set par(leading: 0.62em, spacing: 1.05em)
 #set heading(numbering: "1.")
 
@@ -103,7 +68,7 @@ Die nächsten beiden Seiten zeigen jeden Rahmen in seiner Ebene (true shape) mit
 #v(0.6em)
 #hinweis[
   *Materialkosten voraussichtlich #kosten_summe.*
-  Darin sind #kosten_belegt belegte Preise für Holz und Beschläge (Stand #preisstand) und eine Pauschale für Werkstattverbrauch enthalten. Die Arbeitszeit wird ausgewiesen, aber nicht in Geld umgerechnet.
+  Die Einzelposten ergeben #kosten_exakt. Die Summe ist auf #kosten_rundung gerundet. Darin sind #kosten_belegt belegte Preise für Holz und Beschläge (Stand #preisstand) und eine Pauschale für Werkstattverbrauch enthalten. Die Arbeitszeit wird ausgewiesen, aber nicht in Geld umgerechnet.
 ]
 
 #pagebreak()
@@ -171,10 +136,10 @@ Dazu acht Dominos 6 × 40 mm, eine Kette mit Haken sowie Leim, Hartöl und Schle
   stroke: 0.4pt + luma(180),
   table.header([*Position*], [*Grundlage*], [*Betrag*]),
   ..kosten.map(k => (k.posten, k.detail, k.summe)).flatten(),
-  [*Summe Material*], [], [*#kosten_summe*],
+  [*Summe Material (gerundet)*], [], [*#kosten_summe*],
 )
 
-Belegt sind #kosten_belegt (Holz und Beschläge, Preisstand #preisstand, Bauhaus-Endpreise inkl. MwSt.). Die Preise sind eine Momentaufnahme; vor dem Kauf nachsehen. Die Beschlagkosten sind anteilig aus den Gebinden gerechnet; wer nur einen Ständer baut, kauft die Gebinde voll und liegt bei den Beschlägen höher, die Reste reichen für weitere Ständer. Die Materialkosten werden zum Einkaufspreis weitergegeben. Arbeitszeit, Werkzeug und Lieferung sind nicht enthalten.
+Die Einzelposten ergeben #kosten_exakt. Die Summe ist auf #kosten_rundung gerundet. Belegt sind #kosten_belegt (Holz und Beschläge, Preisstand #preisstand, Bauhaus-Endpreise inkl. MwSt.). Die Preise sind eine Momentaufnahme; vor dem Kauf nachsehen. Die Beschlagkosten sind anteilig aus den Gebinden gerechnet; wer nur einen Ständer baut, kauft die Gebinde voll und liegt bei den Beschlägen höher, die Reste reichen für weitere Ständer. Die Materialkosten werden zum Einkaufspreis weitergegeben. Arbeitszeit, Werkzeug und Lieferung sind nicht enthalten.
 
 == Arbeitszeit
 
@@ -185,16 +150,16 @@ Belegt sind #kosten_belegt (Holz und Beschläge, Preisstand #preisstand, Bauhaus
   table.header([*Posten*], [*Zeit*]),
   [Erstgespräch und Konstruktion, bisher erfasst], [#stunden_bisher h],
   [Fertigung in der Werkstatt, Erfahrungswert], [ca. #stunden_fertigung h],
-  [BenchUp-Schätzung: 8 Dominos, Schleifen, 1× Öl], [#benchup_arbeit Arbeit + #benchup_trocknung Trocknung],
+  [Schätzung aus dem Modell: 8 Dominos, Schleifen, 1× Öl], [#modell_arbeit Arbeit + #modell_trocknung Trocknung],
 )
 
-BenchUp rechnet #benchup_detail; dazu #benchup_trocknung Trocknung. Zuschnitt, Fräsen und Leimen sind nicht enthalten. Die Arbeitszeit wird erfasst, aber nicht in Geld umgerechnet.
+Die Modellschätzung rechnet #modell_detail. Dazu kommen #modell_trocknung Trocknung. Zuschnitt, Fräsen und Leimen sind nicht enthalten. Die Arbeitszeit wird erfasst, aber nicht in Geld umgerechnet.
 
 = Grundlagen
 
-- Maße und Stückliste: `hackbrettstaender.bup`, erzeugt aus `tools/build_model.py`; die Zeichnungen kommen aus denselben Kennzahlen.
-- Holzpreise: `docs/regalstollen-bauhaus.md`, Bauhaus, Stand #preisstand.
-- Beschlagpreise: `docs/beschlaege-bauhaus.md`, Bauhaus, Stand #preisstand.
-- Zeit: `docs/zeiterfassung.csv`; Fertigung als Erfahrungswert, BenchUp-Schätzung für Dominos, Schleifen und Ölen.
+- Maße und Stückliste: aus dem Aufmaß und dem CAD-Modell des Ständers; die Zeichnungen kommen aus denselben Kennzahlen.
+- Holzpreise: Bauhaus, Stand #preisstand.
+- Beschlagpreise: Bauhaus, Stand #preisstand.
+- Zeit: erfasste Projektzeit; Fertigung als Erfahrungswert, Modellschätzung für Dominos, Schleifen und Ölen.
 
 Für die Werkstatt gilt die Bauanleitung; diese Zeichnungen dienen der Übersicht und der Maßkontrolle.

@@ -99,7 +99,9 @@
   ),
 )
 
-#let kosten_summe = "31,27 €"
+#let kosten_summe = "30 €"
+#let kosten_exakt = "31,27 €"
+#let kosten_rundung = "5 €"
 #let kosten_belegt = "19,27 €"
 
 #let beschlaege = (
@@ -131,7 +133,7 @@
 
 #let stunden_bisher = "5,5"
 #let stunden_fertigung = "8"
-#let benchup_arbeit = "1,2 h"
-#let benchup_trocknung = "24 h"
-#let benchup_detail = "40 min Dominos, 28 min Schleifen, 3,5 min Öl"
-#let benchup_fertig = "10"
+#let modell_arbeit = "1,2 h"
+#let modell_trocknung = "24 h"
+#let modell_detail = "40 min Dominos, 28 min Schleifen, 3,5 min Öl"
+#let modell_fertig = "10"

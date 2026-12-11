@@ -103,11 +103,11 @@ Eine Schlossschraube wäre die naheliegende Alternative, weil ihr Kopf das Verdr
 
 Mit dem eingerichteten Materialkatalog zeigt das Panel **11,20 € (partial)** für zwei Stollen, **1 h 12 min** Arbeit und **24 h 0 min** Trocknung (acht Dominos, Schleifen 120/180/240, eine Ölschicht). „partial“ heißt, dass Beschläge und Verbrauchsmaterial nicht im Modell stehen. Die Kundenkalkulation nutzt die belegten Bauhaus-Preise und rechnet drei Stollen, damit sie reproduzierbar bleibt.
 
-Die Zeit steht getrennt im Dokument: 5,5 h bisher erfasst, ca. 8 h Fertigung als Erfahrungswert und eine BenchUp-Schätzung von 1,2 h Arbeit plus 24 h Trocknung für acht Dominos, drei Schleifgänge (120/180/240) und eine Ölschicht. Sie wird nicht in Geld umgerechnet. Die Materialkosten sind 16,80 € Holz, 2,47 € Beschläge und 12,00 € Verbrauchspauschale, zusammen **31,27 €** (Preisstand 10.12.2026; der Verbrauch ist eine Annahme, kein belegter Preis). Die Beschläge sind anteilig aus den Gebinden gerechnet; bei einem einzelnen Ständer kosten die Gebinde zusammen mehr.
+Die Zeit steht getrennt im Dokument: 5,5 h bisher erfasst, ca. 8 h Fertigung als Erfahrungswert und eine Modellschätzung von 1,2 h Arbeit plus 24 h Trocknung für acht Dominos, drei Schleifgänge (120/180/240) und eine Ölschicht. Sie wird nicht in Geld umgerechnet. Die Materialkosten sind 16,80 € Holz, 2,47 € Beschläge und 12,00 € Verbrauchspauschale, zusammen 31,27 € (Preisstand 10.12.2026; der Verbrauch ist eine Annahme, kein belegter Preis). Die Kundenschätzung ist nach der Rundungsregel auf **30 €** gerundet; die Einzelposten bleiben die belegten Preise. Gerundet wird unter 50 € auf 5 €, unter 100 € auf 10 €, unter 500 € auf 50 €, darüber auf 100 € usw. Die Beschläge sind anteilig aus den Gebinden gerechnet; bei einem einzelnen Ständer kosten die Gebinde zusammen mehr.
 
 Die Oberfläche ist im Modell gesetzt: beide Rahmen werden mit 120/180/240 geschliffen und einmal mit Holzöl behandelt (1 Schicht, 24 h Trocknung). `tools/set_finish.py` trägt sie nach einem Neuaufbau wieder ein.
 
-Die PDFs setzen IBM Plex Sans (Text und Zeichnungen) und IBM Plex Mono (Fußzeile) voraus. Beide müssen installiert sein; sonst fällt Typst auf Ersatzschriften zurück.
+Die PDFs setzen IBM Plex Sans (Text und Zeichnungen) und IBM Plex Mono (Fußzeile) voraus. Beide müssen installiert sein; sonst fällt Typst auf Ersatzschriften zurück. Kopf- und Fußzeile stehen in `docs/vorlagen/briefkopf.typ`; beide PDFs importieren sie.
 
 ### BenchUp-App: Material, Preise und Leim
 
@@ -170,6 +170,7 @@ Alle Maße rechnet `tools/build_model.py` aus wenigen Kennzahlen und schreibt da
 | `docs/bauanleitung.typ` | Quelle der Anleitung, mit `typst compile docs/bauanleitung.typ` neu gebaut |
 | `docs/kundenzeichnung.pdf` | Zeichnungen, Stückliste und Materialkosten für den Kunden |
 | `docs/kundenzeichnung.typ` | Quelle des Kundendokuments |
+| `docs/vorlagen/briefkopf.typ` | Gemeinsame Kopf-/Fußzeile und Seiteneinrichtung für die PDFs |
 | `docs/rahmen-a.svg`, `docs/rahmen-b.svg` | bemaßte Rahmenzeichnungen 1:6, aus dem Modell erzeugt |
 | `docs/kunden-daten.typ` | Stückliste, Beschläge, Kosten und Zeiten als Typst-Daten, erzeugt |
 | `tools/make_kundenunterlagen.py` | erzeugt die beiden SVGs und `kunden-daten.typ` aus Modell und Preislisten |

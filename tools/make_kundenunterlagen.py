@@ -84,6 +84,37 @@ def eur(value: float) -> str:
     return f"{value:.2f}".replace(".", ",") + " €"
 
 
+def eur_whole(value: float) -> str:
+    return f"{value:.0f} €"
+
+
+def estimate_step(value: float) -> int:
+    ladder = [
+        (50, 5),
+        (100, 10),
+        (500, 50),
+        (1000, 100),
+        (5000, 500),
+        (10000, 1000),
+        (50000, 5000),
+        (100000, 10000),
+    ]
+    for threshold, step in ladder:
+        if value < threshold:
+            return step
+    step = 10000
+    threshold = 100000
+    while value >= threshold:
+        step *= 10
+        threshold *= 10
+    return step
+
+
+def round_estimate(value: float) -> float:
+    step = estimate_step(value)
+    return math.floor(value / step + 0.5) * step
+
+
 def num(value: float) -> str:
     text = f"{value:.2f}".rstrip("0").rstrip(".")
     return text.replace(".", ",")
@@ -593,7 +624,9 @@ def write_data(frames_data: list[dict], parts: list[dict], cost: dict,
         [
             ")",
             "",
-            f"#let kosten_summe = {typst_string(eur(cost['total']))}",
+            f"#let kosten_summe = {typst_string(eur_whole(round_estimate(cost['total'])))}",
+            f"#let kosten_exakt = {typst_string(eur(cost['total']))}",
+            f"#let kosten_rundung = {typst_string(eur_whole(estimate_step(cost['total'])))}",
             f"#let kosten_belegt = {typst_string(eur(cost['wood_total'] + cost['hardware_total']))}",
             "",
             "#let beschlaege = (",
@@ -624,10 +657,10 @@ def write_data(frames_data: list[dict], parts: list[dict], cost: dict,
             "",
             f"#let stunden_bisher = {typst_string(num(timings['recorded']))}",
             f"#let stunden_fertigung = {typst_string(num(timings['build']))}",
-            f"#let benchup_arbeit = {typst_string(duration(timings['work']))}",
-            f"#let benchup_trocknung = {typst_string(duration(timings['wait']))}",
-            f"#let benchup_detail = {typst_string(timings['detail'])}",
-            f"#let benchup_fertig = {typst_string(str(timings['finished']))}",
+            f"#let modell_arbeit = {typst_string(duration(timings['work']))}",
+            f"#let modell_trocknung = {typst_string(duration(timings['wait']))}",
+            f"#let modell_detail = {typst_string(timings['detail'])}",
+            f"#let modell_fertig = {typst_string(str(timings['finished']))}",
             "",
         ]
     )
