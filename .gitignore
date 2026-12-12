@@ -12,3 +12,6 @@ docs/einkaufsliste.pdf
 docs/etiketten.pdf
 docs/etiketten-legende.pdf
 docs/kundenzeichnung.pdf
+
+# The bundle that goes onto a release; rebuild it with make dist.
+dist/

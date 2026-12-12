@@ -2,6 +2,7 @@
 # Nur was sich geändert hat, wird neu gebaut; nichts hängt an einem Sammelziel.
 #
 #   make            alles: .bup, drei Ansichten, PDF, Kundenunterlagen, Einkaufsliste, Etiketten
+#   make dist       dieselben Dateien gesammelt in dist/ (das hängt der Release an)
 #   make check      Modell prüfen (check_model)
 #   make kunden     Rahmenzeichnungen, Stückliste und Materialkosten neu bauen
 #   make einkauf    Einkaufsliste für den Baumarkt neu bauen
@@ -26,10 +27,13 @@ EINKAUF := docs/einkaufsliste.pdf
 ETIKETTEN := docs/etiketten.pdf
 ETIKETTEN_DATEN := docs/etiketten-daten.typ
 LEGENDE := docs/etiketten-legende.pdf
+DIST    := dist
+# Was ein Release als Anhang bekommt: fertige Dokumente, Bilder und das Projekt
+ASSETS  := $(BUP) $(VIEWS) $(FIG) $(PDF) $(RAHMEN_A) $(RAHMEN_B) $(KUNDE) $(EINKAUF) $(ETIKETTEN) $(LEGENDE)
 # Muss zu den Maßen oben in docs/vorlagen/etikett.typ passen
 ETIKETT_SEITE := 57.86x64.21mm
 
-.PHONY: all check kunden einkauf etiketten etiketten-drucken refresh clean
+.PHONY: all check kunden einkauf etiketten etiketten-drucken refresh clean dist
 
 all: $(BUP) $(VIEWS) $(FIG) $(PDF) $(KUNDE) $(EINKAUF) $(ETIKETTEN) $(LEGENDE)
 
@@ -111,5 +115,13 @@ etiketten-drucken: $(ETIKETTEN)
 refresh:
 	python3 tools/refresh_bauhaus.py --refresh
 
+# Alles Fertige an einem Ort, flach und ohne Zwischendateien
+# (Typst-Daten, Rezept). Das ist der Anhang eines Releases.
+dist: $(ASSETS)
+	rm -rf $(DIST)
+	mkdir -p $(DIST)
+	cp $(ASSETS) $(DIST)/
+
 clean:
 	rm -f $(RECIPE) $(BUP) $(VIEWS) $(FIG) $(PDF) $(KUNDENDATEN) $(RAHMEN_A) $(RAHMEN_B) $(KUNDE) $(EINKAUF) $(ETIKETTEN) $(ETIKETTEN_DATEN) $(LEGENDE) $(KUNDEN_STAMP)
+	rm -rf $(DIST)

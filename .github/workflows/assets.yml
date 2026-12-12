@@ -1,0 +1,107 @@
+# Baut alles, was aus den Quellen entsteht, und hängt es an ein Release.
+#
+#   make clean && make dist   jede Datei aus den Quellen neu bauen, dann sammeln
+#   check_model               bricht ab, wenn das Modell nicht aufgeht
+#
+# Werkzeuge, die der Läufer nicht mitbringt: die BenchUp-CLI (aus dem
+# BenchUp-Repo, auf einen Commit festgelegt), Typst in einer festen Version,
+# Pillow und die Schriften IBM Plex. Ohne IBM Plex fallen PDFs und
+# Fußgehrung auf Ersatzschriften zurück, deshalb wird das Paket installiert.
+
+name: Assets
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+concurrency:
+  group: assets-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'release' }}
+
+env:
+  # Die BenchUp-CLI wird aus dem Repo gebaut, weil sie nicht auf crates.io
+  # liegt. Beim Aktualisieren den Commit aus zerobuck3d/benchup eintragen.
+  BENCHUP_REPO: https://github.com/zerobuck3d/benchup
+  BENCHUP_REV: a15ac95c73337e24b87cacd0739f1498e5dc94de
+  TYPST_VERSION: 0.15.1
+
+permissions:
+  contents: read
+
+jobs:
+  bauen:
+    name: Assets bauen
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Python einrichten
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Pillow und Schriften installieren
+        run: |
+          python3 -m pip install --disable-pip-version-check pillow
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-ibm-plex
+
+      - name: Typst installieren
+        run: |
+          curl --fail --silent --show-error --location --output /tmp/typst.tar.xz \
+            "https://github.com/typst/typst/releases/download/v${TYPST_VERSION}/typst-x86_64-unknown-linux-musl.tar.xz"
+          sudo tar --extract --file /tmp/typst.tar.xz --strip-components=1 \
+            --directory /usr/local/bin typst-x86_64-unknown-linux-musl/typst
+          typst --version
+
+      - name: BenchUp-CLI cachen
+        id: cache-benchup
+        uses: actions/cache@v4
+        with:
+          path: ~/.cargo/bin/benchup
+          key: benchup-${{ env.BENCHUP_REV }}
+
+      - name: Rust einrichten
+        if: steps.cache-benchup.outputs.cache-hit != 'true'
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: BenchUp-CLI bauen
+        if: steps.cache-benchup.outputs.cache-hit != 'true'
+        run: cargo install --git "$BENCHUP_REPO" --rev "$BENCHUP_REV" --locked benchup-cli
+
+      - name: Alles aus den Quellen bauen
+        run: make clean && make dist
+
+      - name: Modell prüfen
+        run: |
+          benchup call hackbrettstaender.bup check_model '{}' > check_model.json
+          jq -e '.passed == true' check_model.json > /dev/null
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hackbrettstaender-assets
+          path: dist/
+          if-no-files-found: error
+
+  release:
+    name: Assets ans Release hängen
+    needs: bauen
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: hackbrettstaender-assets
+          path: dist
+
+      - name: Hochladen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" dist/* --clobber

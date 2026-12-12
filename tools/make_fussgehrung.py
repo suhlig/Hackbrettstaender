@@ -32,15 +32,26 @@ PX = 20.0    # Pixel je mm (Zeichenmaßstab)
 SS = 2       # Übertragung für weiche Kanten
 
 
+FONT_DIRS = [
+    Path.home() / "Library/Fonts",  # macOS, nur für diesen Benutzer
+    Path("/Library/Fonts"),  # macOS, für alle Benutzer
+    Path("/System/Library/Fonts"),
+    Path.home() / ".local/share/fonts",  # Linux, nur für diesen Benutzer
+    Path.home() / ".fonts",
+    Path("/usr/share/fonts/truetype/ibm-plex"),  # Debian/Ubuntu: fonts-ibm-plex
+    Path("/usr/share/fonts/opentype/ibm-plex"),
+]
+
+
 def load_font(size_mm: float, bold: bool = False) -> ImageFont.FreeTypeFont:
-    name = "IBMPlexSans-Bold.otf" if bold else "IBMPlexSans-Regular.otf"
+    name = "IBMPlexSans-Bold" if bold else "IBMPlexSans-Regular"
     candidates = [
-        Path.home() / "Library/Fonts" / name,
-        Path("/Library/Fonts") / name,
-        Path("/System/Library/Fonts") / name,
-        Path("/System/Library/Fonts/Supplemental")
-        / ("Arial Bold.ttf" if bold else "Arial.ttf"),
+        directory / (name + suffix) for directory in FONT_DIRS for suffix in (".otf", ".ttf")
     ]
+    # Arial liegt auf jedem macOS und hält als Ersatz her, wenn IBM Plex fehlt
+    candidates.append(
+        Path("/System/Library/Fonts/Supplemental") / ("Arial Bold.ttf" if bold else "Arial.ttf")
+    )
     for path in candidates:
         if path.exists():
             return ImageFont.truetype(str(path), int(size_mm * PX * SS))

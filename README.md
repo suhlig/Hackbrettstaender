@@ -173,6 +173,7 @@ Alle Maße rechnet `tools/build_model.py` aus wenigen Kennzahlen und schreibt da
 | `tools/set_finish.py` | Trägt nach dem Neuaufbau die Oberfläche ein: Schleifen 120/180/240 und 1× Holzöl |
 | `tools/make_fussgehrung.py` | Zeichnet die isometrische Figur der Fußgehrung mit Sägeblattwinkel |
 | `Makefile` | Baut Modell, Ansichten und PDF mit genauen Abhängigkeiten |
+| `.github/workflows/assets.yml` | Baut auf GitHub alle Assets und hängt sie an ein Release |
 | `docs/iso.png`, `docs/seite.png`, `docs/front.png` | Ansichten aus dem Modell |
 | `docs/fussgehrung.png` | Isometrische Figur der Fußgehrung mit Sägeblattwinkel (in der Bauanleitung) |
 | `docs/buche-textur.jpg` | Holzton-Vorlage, aus der die Farbe im Modell stammt |
@@ -222,6 +223,7 @@ make kunden     # Rahmenzeichnungen, Stückliste und Materialkosten neu
 make einkauf    # Einkaufsliste für den Baumarkt neu
 make etiketten  # Werkstatt-Etiketten und die Legende bauen
 make etiketten-drucken  # Etiketten ohne Skalierung an den Thermoking schicken
+make dist       # alle fertigen Dateien in dist/ sammeln (der Anhang eines Releases)
 make refresh    # Holz- und Beschlagslisten online neu holen
 make clean      # erzeugte Dateien löschen (alles aus den Quellen neu baubar)
 ```
@@ -244,6 +246,12 @@ python3 tools/set_finish.py hackbrettstaender.bup
 `hackbrettstaender.bup` entsteht vollständig aus `build.bup.jsonl` und den Skripten. `make` baut die Datei bei Bedarf neu und überschreibt sie dabei; alles, was nicht aus diesen Quellen stammt, geht verloren. Das betrifft den App-Zustand: BenchUp speichert die Datei als PNG-Container mit Vorschaubild, Projekt-ID, Viewports und Undo-Verlauf, das CLI schreibt eine reine gzip-Datei. Nach einem Neubau ist die `.bup` deshalb wieder gzip; ein in der App gespeicherter Thumbnail-Stand wird ersetzt. Quelle ist das Rezept, nicht die zuletzt gespeicherte App-Datei.
 
 Die App ab Version 0.7.1 bemerkt eine geänderte Datei selbst und lädt sie neu; hat sie ungespeicherte Änderungen, fragt sie nach und man wählt „Reload from disk“.
+
+### Assets bauen und veröffentlichen
+
+`make dist` sammelt in `dist/`, was aus den Quellen fertig wird: das BenchUp-Projekt, die drei Ansichten, die Fußgehrung, die beiden Rahmenzeichnungen und die fünf PDFs. Dieselbe Sammlung baut `.github/workflows/assets.yml` bei jedem Push auf `main`, bei Pull Requests und von Hand über *Actions → Assets → Run workflow*; bei einem veröffentlichten Release hängt der Workflow sie an das Release.
+
+Der Workflow räumt vorher mit `make clean` auf und lässt alles neu entstehen, damit jede Datei wirklich aus den Quellen kommt und nicht aus dem Repo. Mitgebracht werden muss, was der Läufer nicht hat: die BenchUp-CLI, festgelegt über `BENCHUP_REV` auf einen Commit aus `zerobuck3d/benchup` (die CLI liegt nicht auf crates.io), Typst in der Version aus `TYPST_VERSION`, Pillow und die Schriften IBM Plex – ohne die fallen PDFs und Fußgehrung auf Ersatzschriften zurück.
 
 ## Annahmen und offene Punkte
 
