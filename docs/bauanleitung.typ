@@ -5,9 +5,9 @@
 #set heading(numbering: "1.")
 
 #show heading.where(level: 1): set text(size: 13.5pt)
-#show heading.where(level: 1): set block(above: 1.3em, below: 0.55em)
+#show heading.where(level: 1): set block(above: 1.3em, below: 0.8em)
 #show heading.where(level: 2): set text(size: 11pt, weight: "bold")
-#show heading.where(level: 2): set block(above: 1em, below: 0.3em)
+#show heading.where(level: 2): set block(above: 1em, below: 0.6em)
 
 #let hinweis(body) = block(
   width: 100%,
