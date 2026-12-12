@@ -37,7 +37,9 @@ all: $(BUP) $(VIEWS) $(FIG) $(PDF) $(KUNDE) $(EINKAUF) $(ETIKETTEN) $(LEGENDE)
 $(RECIPE): tools/build_model.py
 	python3 tools/build_model.py > $@
 
-# BenchUp-Projekt aus Rezept, Dominos, Anzeige und Oberfläche
+# BenchUp-Projekt aus Rezept, Dominos, Anzeige und Oberfläche.
+# Achtung: ersetzt die .bup vollständig; App-Zustand (Thumbnail, Projekt-ID,
+# Viewports, Undo) geht verloren. Quelle ist das Rezept, nicht die App-Datei.
 $(BUP): $(RECIPE) tools/add_dominoes.py tools/set_display.py tools/set_finish.py
 	benchup new $@ --force --name "Hackbrettständer"
 	benchup call $@ --batch $(RECIPE) --brief

@@ -163,7 +163,7 @@ Alle Maße rechnet `tools/build_model.py` aus wenigen Kennzahlen und schreibt da
 
 | Datei | Inhalt |
 |---|---|
-| `hackbrettstaender.bup` | BenchUp-Projekt mit beiden Rahmen, den acht Dominos, Maßen und Notizen |
+| `hackbrettstaender.bup` | BenchUp-Projekt mit beiden Rahmen, den acht Dominos, Maßen und Notizen; Build-Produkt aus dem Rezept (gzip) |
 | `tools/build_model.py` | Rechnet die Geometrie aus den Kennzahlen und erzeugt `build.bup.jsonl` |
 | `build.bup.jsonl` | Rezept, das das Projekt von Null aufbaut (ohne Dominos, die kommen aus dem Skript) |
 | `tools/add_dominoes.py` | Trägt die acht Domino-Verbindungen in die Projektdatei ein, mehrfach ausführbar |
@@ -236,6 +236,12 @@ python3 tools/set_finish.py hackbrettstaender.bup
 ```
 
 `tools/set_display.py` stellt nach dem Neuaufbau die Anzeige auf Millimeter und die Flächen auf Shaded; ohne den Schritt erschienen die eingefärbten Bretter als violette Platzhalter.
+
+### Die `.bup` ist ein Build-Produkt
+
+`hackbrettstaender.bup` entsteht vollständig aus `build.bup.jsonl` und den Skripten. `make` baut die Datei bei Bedarf neu und überschreibt sie dabei; alles, was nicht aus diesen Quellen stammt, geht verloren. Das betrifft den App-Zustand: BenchUp speichert die Datei als PNG-Container mit Vorschaubild, Projekt-ID, Viewports und Undo-Verlauf, das CLI schreibt eine reine gzip-Datei. Nach einem Neubau ist die `.bup` deshalb wieder gzip; ein in der App gespeicherter Thumbnail-Stand wird ersetzt. Quelle ist das Rezept, nicht die zuletzt gespeicherte App-Datei.
+
+Die App ab Version 0.7.1 bemerkt eine geänderte Datei selbst und lädt sie neu; hat sie ungespeicherte Änderungen, fragt sie nach und man wählt „Reload from disk“.
 
 ## Annahmen und offene Punkte
 
