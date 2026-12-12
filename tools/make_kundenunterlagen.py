@@ -35,8 +35,10 @@ from build_model import (
     MATERIAL_STAERKE,
     RAHMEN_HINTEN_BREITE,
     RAHMEN_VORN_BREITE,
+    RIEGEL_LICHT_VORN,
     RIEGEL_UNTEN_HOEHE,
     rahmen_kennzahlen,
+    vordere_riegel_hoehe,
 )
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -138,6 +140,7 @@ def frames() -> list[dict]:
             "breite": int(round(RAHMEN_HINTEN_BREITE)),
             "hoehe": int(round(h_hinten)),
             "klotz": False,
+            "riegel_uk": int(round(RIEGEL_UNTEN_HOEHE)),
         },
         {
             "key": "B",
@@ -145,6 +148,7 @@ def frames() -> list[dict]:
             "breite": int(round(RAHMEN_VORN_BREITE)),
             "hoehe": int(round(h_vorn)),
             "klotz": True,
+            "riegel_uk": int(round(vordere_riegel_hoehe())),
         },
     ]
 
@@ -153,7 +157,10 @@ def parts_for(frame: dict) -> list[dict]:
     width = frame["breite"]
     height = frame["hoehe"]
     board = int(round(MATERIAL_BREITE))
-    rail_bottom = int(round(RIEGEL_UNTEN_HOEHE))
+    rail_bottom = frame["riegel_uk"]
+    rail_hint = f"zwischen den Holmen, Unterkante {rail_bottom} mm"
+    if frame["key"] == "B":
+        rail_hint += f" (im Ständer {int(round(RIEGEL_LICHT_VORN))} mm über dem Boden)"
     parts = [
         {
             "rahmen": frame["key"],
@@ -177,7 +184,7 @@ def parts_for(frame: dict) -> list[dict]:
             "laenge": f"{width - 2 * board} mm",
             "querschnitt": f"{board} × {int(round(MATERIAL_STAERKE))} mm",
             "stueck": 1,
-            "hinweis": f"zwischen den Holmen, Unterkante {rail_bottom} mm",
+            "hinweis": rail_hint,
         },
     ]
     if frame["klotz"]:
@@ -478,7 +485,7 @@ def render_frame(frame: dict, path: Path) -> None:
     sheet = Sheet(frame)
     W, H = sheet.W, sheet.H
     board = int(round(MATERIAL_BREITE))
-    rail_bottom = int(round(RIEGEL_UNTEN_HOEHE))
+    rail_bottom = frame["riegel_uk"]
     rail_top = rail_bottom + board
     holm_top = H - board
 
@@ -576,6 +583,7 @@ def write_data(frames_data: list[dict], parts: list[dict], cost: dict,
                 f"    breite: {frame['breite']},",
                 f"    hoehe: {frame['hoehe']},",
                 f"    klotz: {'true' if frame['klotz'] else 'false'},",
+                f"    riegel_uk: {frame['riegel_uk']},",
                 "  ),",
             ]
         )

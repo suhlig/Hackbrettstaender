@@ -2,7 +2,7 @@
 {"tool": "create_board", "arguments": {"name": "B Holm links", "origin_mm": [-242.0, -9.0, 0], "size_mm": [40.0, 18.0, 783.037], "grain_axis": "z"}}
 {"tool": "create_board", "arguments": {"name": "B Holm rechts", "origin_mm": [202.0, -9.0, 0], "size_mm": [40.0, 18.0, 783.037], "grain_axis": "z"}}
 {"tool": "create_board", "arguments": {"name": "B Traverse oben", "origin_mm": [-242.0, -9.0, 782.837], "size_mm": [484.0, 18.0, 40.0], "grain_axis": "x"}}
-{"tool": "create_board", "arguments": {"name": "B Riegel unten", "origin_mm": [-202.7, -9.0, 80.0], "size_mm": [405.4, 18.0, 40.0], "grain_axis": "x"}}
+{"tool": "create_board", "arguments": {"name": "B Riegel unten", "origin_mm": [-202.7, -9.0, 147.85], "size_mm": [405.4, 18.0, 40.0], "grain_axis": "x"}}
 {"tool": "create_board", "arguments": {"name": "B Klotz links", "origin_mm": [-242.0, 9.0, 742.837], "size_mm": [40.0, 18.0, 40.0], "grain_axis": "x"}}
 {"tool": "create_board", "arguments": {"name": "B Klotz rechts", "origin_mm": [202.0, 9.0, 742.837], "size_mm": [40.0, 18.0, 40.0], "grain_axis": "x"}}
 {"tool": "group", "arguments": {"ids": ["$2.created", "$3.created", "$4.created", "$5.created", "$6.created", "$7.created"], "name": "Rahmen B vorn (breit, tiefer)", "component": false}}

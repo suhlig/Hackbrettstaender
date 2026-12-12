@@ -86,7 +86,8 @@ def labels() -> list[dict]:
             elif part["teil"] == "Riegel unten":
                 out.append(label(
                     frame, part["teil"], part["laenge"],
-                    part["querschnitt"], "zwischen den Holmen, UK 80 mm",
+                    part["querschnitt"],
+                    f"zwischen den Holmen, UK {frame['riegel_uk']} mm",
                     f"{key} Riegel unten",
                 ))
             else:

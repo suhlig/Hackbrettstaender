@@ -34,6 +34,7 @@ Die vordere Auflage (Klotz-Oberkante) liegt 710 mm, die hintere 800 mm über dem
 | Neigung der Auflagefläche | ca. 15,7° (vorn tiefer) |
 | Vordere Auflage | 2 Klötze 40 × 40 × 18, innen unter der oberen Traverse, Oberkante 710 mm |
 | Füße | die unteren Holmenden, vorn 24° / hinten 22° gesägt (Rahmenneigung 24,3°/21,8°), Auflage etwa 40 × 20 mm |
+| Untere Streben | Unterkante hinten 80 mm über dem Fuß, vorn 148 mm (im Ständer 120 mm über dem Boden) |
 | Standfläche | rund 370 mm tief, vier Füße |
 | Kanten | R3 gerundet, an der Kreuzung und den Fugen scharf |
 | Öffnung begrenzen | Kette mit Haken, in Gliedern verstellbar |
@@ -48,7 +49,7 @@ Damit der Ton in BenchUp auch zu sehen ist, muss die Flächendarstellung (**face
 
 ## Zuschnitt
 
-Acht Teile plus zwei Klötze, fertig auf Länge. Die obere Traverse läuft über die volle Rahmenbreite, die Holme stehen von ihr bis zum Boden; die untere Strebe sitzt zwischen den Holmen und lässt unten 80 mm für die Füße frei.
+Acht Teile plus zwei Klötze, fertig auf Länge. Die obere Traverse läuft über die volle Rahmenbreite, die Holme stehen von ihr bis zum Boden; die untere Strebe sitzt zwischen den Holmen und lässt unten vorn 120 mm, hinten 80 mm für die Füße frei.
 
 | Teil | Länge | Stück |
 |---|---|---|
@@ -60,7 +61,7 @@ Acht Teile plus zwei Klötze, fertig auf Länge. Die obere Traverse läuft über
 | Rahmen B, Holm links/rechts | 783 mm | 2 |
 | Klötze (aus demselben Stollen) | 40 × 40 mm | 2 |
 
-Die Holme reichen vom Boden bis zur oberen Traverse und sind um deren Breite kürzer als die Rahmenhöhe: 865 − 40 = 825 und 823 − 40 = 783 mm. Die untere Strebe sitzt zwischen ihnen: 400 − 80 = 320 und 484 − 80 = 404 mm; ihre Unterkante liegt 80 mm über dem Fuß.
+Die Holme reichen vom Boden bis zur oberen Traverse und sind um deren Breite kürzer als die Rahmenhöhe: 865 − 40 = 825 und 823 − 40 = 783 mm. Die unteren Streben sitzen zwischen ihnen: 400 − 80 = 320 und 484 − 80 = 404 mm. Ihre Unterkante liegt hinten 80 mm über dem Fuß, vorn 148 mm (im aufgestellten Ständer 120 mm über dem Boden).
 
 Die Tabelle nennt Fertigmaße, gemessen an der kurzen Seite der Gehrung. Geschnitten wird mit geneigtem Sägeblatt direkt auf dieses Maß – vorn 24°, hinten 22° (Abschnitt 5 der Bauanleitung). Bis zur langen Gehrungskante braucht ein Holmende am Stollen 8 bzw. 7 mm mehr, daher die 791 und 832 mm in der Aufteilung unten. Das Modell gibt den Holmen 0,2 mm und den unteren Streben 0,7 mm Überdeckung je Seite, weil BenchUp eine Verbindung nur aus zwei sich überlappenden Brettern schneiden kann; geschnitten wird nach der Tabelle, die Überdeckung verschwindet in der Fuge.
 
@@ -130,7 +131,7 @@ Offene BenchUp-Feature-Requests dazu: [#39 Leim im CLI/MCP](https://github.com/z
 
 Jede der acht Ecken ist ein stumpfer Stoß mit einem **Domino 6 × 40 mm**. Für 40 × 18 mm Buchenleimholz ist das die passende Verbindung: 6 mm sind ein Drittel der 18 mm Dicke, und der Stoß behält den vollen Querschnitt. Eine Überblattung würde die Ecke genau dort auf 9 mm halbieren, wo das größte Moment sitzt. Getragen wird der Stoß ohnehin auf Druck – der Holm steht unter der Traverse –, der Domino hält die Ecke in Form und nimmt die Kräfte aus Aufstellen, Anlehnen und Rangieren.
 
-Der Domino steht in der Rahmenebene und geht je 20 mm in beide Teile. Quer liegt er mittig in der 18-mm-Dicke, also 6 mm Fleisch je Seite. In der 40-mm-Richtung liegt er ebenfalls mittig, mit der Mittellinie 20 mm von jeder Kante: an den oberen Ecken heißt das 20 mm vom Traversenende (Schlitzkante 10 mm), an den unteren 20 mm über der Unterkante der Strebe, also 100 mm über dem Fuß. An der Kreuzung bleibt es bei den zwei M8-Bolzen: Dort würde ein Domino das Falten verhindern.
+Der Domino steht in der Rahmenebene und geht je 20 mm in beide Teile. Quer liegt er mittig in der 18-mm-Dicke, also 6 mm Fleisch je Seite. In der 40-mm-Richtung liegt er ebenfalls mittig, mit der Mittellinie 20 mm von jeder Kante: an den oberen Ecken heißt das 20 mm vom Traversenende (Schlitzkante 10 mm), an den unteren 20 mm über der Unterkante der Strebe, also hinten 100 mm und vorn 168 mm über dem Fuß. An der Kreuzung bleibt es bei den zwei M8-Bolzen: Dort würde ein Domino das Falten verhindern.
 
 Die acht Verbindungen sind im Modell als echte Holzerbindung enthalten (`Domino`, Tasche 20 × 6 mm, 20 mm tief, 0,1 mm Spiel), nicht nur als Notiz. Die BenchUp-App bietet die Verbindung an, das CLI noch nicht: `tools/add_dominoes.py` schreibt sie deshalb direkt in die Projektdatei (siehe „Von Grund auf neu bauen“).
 
@@ -156,6 +157,7 @@ Alle Maße rechnet `tools/build_model.py` aus wenigen Kennzahlen und schreibt da
 
 - **Auflagen:** `AUFLAGE_VORN`, `AUFLAGE_HINTEN` und `AUFLAGE_ABSTAND` legen die drei Kernmaße fest; Neigung und Kreuzungshöhe folgen daraus.
 - **Neigung/Fußstellung:** `FUSS_UEBERSTAND` verschiebt die Füße nach außen. 0 setzt sie senkrecht unter die Auflagen (kompakt, Kreuzung fast in Holmmitte); größer wird der Ständer flacher, tiefer und standsicherer, die Kreuzung wandert nach oben.
+- **Fußraum:** `RIEGEL_LICHT_VORN` setzt die lichte Höhe unter der vorderen Strebe (Standard 120 mm). Die hintere bleibt bei `RIEGEL_UNTEN_HOEHE` (80 mm über dem Fuß).
 - **Brettbreite:** Rahmen B etwa 80–100 mm schmaler wählen als das Instrument, damit es seitlich nicht übersteht.
 - **Material:** `MATERIAL_STAERKE` und `MATERIAL_BREITE` (fertig gehobelt) sowie `RAHMEN_VORN_BREITE` / `RAHMEN_HINTEN_BREITE`.
 

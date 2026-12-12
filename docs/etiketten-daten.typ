@@ -70,7 +70,7 @@
     teil: "Riegel unten",
     laenge: "404 mm",
     querschnitt: "40 × 18 mm",
-    hinweis: "zwischen den Holmen, UK 80 mm",
+    hinweis: "zwischen den Holmen, UK 148 mm",
     benchup: "B Riegel unten",
   ),
   (
