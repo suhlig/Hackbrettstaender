@@ -43,11 +43,11 @@ Jedes Etikett ist 57,86 × 64,21 mm groß, also genau eine Seite des Thermoking.
   box(width: etikett_breite, height: etikett_hoehe, {
     etikett(beispiel, nummer: beispiel_index + 1, gesamt: etiketten.len())
     marke(1, dx: etikett_breite - 3.6mm, dy: 3.4mm)
-    marke(2, dx: 0.35mm, dy: 8.8mm)
-    marke(3, dx: 0.35mm, dy: 21.6mm)
-    marke(4, dx: 0.35mm, dy: 35.4mm)
+    marke(2, dx: 0.35mm, dy: 9.45mm)
+    marke(3, dx: 0.35mm, dy: 21.85mm)
+    marke(4, dx: 0.35mm, dy: 35.0mm)
     marke(5, dx: 0.35mm, dy: 46.8mm)
-    marke(6, dx: 0.35mm, dy: 54.1mm)
+    marke(6, dx: 0.35mm, dy: 54.35mm)
     marke(7, dx: 0.35mm, dy: 59.0mm)
   }),
   [

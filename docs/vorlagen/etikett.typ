@@ -5,6 +5,11 @@
 // eine Seite groß; die Ränder liegen als Inset darin. 57,86 mm Breite und
 // 4,94 mm Seitenrand sind die Werte des Druckertreibers, 64,21 mm seine
 // Standardhöhe.
+//
+// Schriftgrößen: Der Thermoking druckt mit 203 dpi und kennt kein Grau, jeder
+// Ton wird gerastert. Kleine Schriften unter 7 pt und helles Grau zerfallen
+// dabei in Punkte (Probedruck 12.12.2026). Darum ist alles schwarz und die
+// kleinste Schrift 7 pt.
 
 #let etikett_breite = 57.86mm
 #let etikett_hoehe = 64.21mm
@@ -26,9 +31,9 @@
       align: (left + horizon, right + horizon),
       column-gutter: 3mm,
       [
-        #text(size: 6pt, fill: luma(60))[Hackbrettständer]
+        #text(size: 7pt)[Hackbrettständer]
         #linebreak()
-        #text(size: 8pt, weight: "bold")[#e.rahmen]
+        #text(size: 9pt, weight: "bold")[#e.rahmen]
       ],
       box(
         width: 10mm,
@@ -44,11 +49,11 @@
     v(0.5mm)
     text(size: 28pt, weight: "bold")[#e.laenge]
     v(0.5mm)
-    text(size: 10pt)[#e.querschnitt]
+    text(size: 11pt)[#e.querschnitt]
     v(2.5mm)
-    text(size: 8pt)[#e.hinweis]
+    text(size: 8.5pt, weight: "medium")[#e.hinweis]
 
-    place(bottom + left, text(size: 5.5pt, fill: luma(60))[
+    place(bottom + left, text(size: 7.5pt)[
       BenchUp: #e.benchup#if nummer != none [ · #nummer/#gesamt]
     ])
   },
