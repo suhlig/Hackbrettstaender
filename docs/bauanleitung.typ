@@ -56,6 +56,10 @@ Ein faltbarer X-Bock für ein Hackbrett: zwei geschlossene Rahmen aus gehobeltem
   [Kanten], [R3 gerundet, an der Kreuzung und den Fugen scharf],
 )
 
+#block(above: 0.9em, below: 0.3em, text(size: 13.5pt, weight: "bold")[Inhalt])
+#show outline.entry: set text(size: 9.5pt)
+#outline(title: none, depth: 1)
+
 = Bevor du anfängst
 
 == Holz
