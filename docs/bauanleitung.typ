@@ -185,19 +185,27 @@ Gerundet wird mit *R3* auf allen Längskanten – ein Fräser für alles. Auf de
   stroke: 0.4pt + luma(180),
   table.header([*Kante*], [*Behandlung*]),
   [Alle Längskanten aller acht Teile], [R3, in zwei leichten Durchgängen],
-  [Die zwei Längskanten der Holm-Innenfläche (zeigt zur Standmitte), 60 mm um die Kreuzung], [scharf lassen, nur entgraten],
-  [12 mm vor jeder Stoßfuge], [Rundung auslaufen lassen],
-  [Die Gehrungsflächen der Füße], [scharf lassen, darauf steht der Ständer],
+  [Ausgenommen: die unten abgeklebten Zonen], [scharf lassen, nur entgraten],
 )
+
+#hinweis[
+  *Nicht abrunden – vor dem Fräsen abkleben.* Diese drei Zonen bleiben scharf:
+
+  - *12 mm vor jeder Stoßfuge*, an jedem Bauteil, das dort endet: die Rundung vorher auslaufen lassen. Die Stoßflächen bleiben voll für den Leim, die Fugenlinie messerscharf.
+  - *Je Holm die beiden Längskanten der Innenfläche* (zeigen zur Standmitte), *60 mm um die Kreuzung*, also 30 mm nach jeder Seite: dort liegt später die Kunststoffscheibe im 2-mm-Spalt; eine Rundung würde sie auf die Wölbung setzen.
+  - *Die Gehrungsflächen der Füße*: sie stehen auf dem Boden, nur entgraten.
+
+  Zum Abkleben die Bandkante auf die Anrisslinie kleben: 12 mm vom Bauteilende bzw. 30 mm beiderseits der Kreuzungsmitte. Nach dem Fräsen das Band abziehen und die freigelegte Kante mit 180er Papier nur entgraten.
+]
 
 #figure(
   image("seite.png", width: 58%),
-  caption: [Der Ständer von der Seite: Kreuzung bei 353 mm, Auflagen 320 mm auseinander.],
+  caption: [Der Ständer von der Seite: Kreuzung bei 353 mm, Auflagen 320 mm auseinander. Am Holm bleibt die Innenkante 60 mm um die Kreuzung scharf.],
 )
 
 Warum die Ausnahme an der Kreuzung: Die Kunststoffscheibe ist 17 mm groß, die Flächen im Spalt sind 18 mm breit, und weil die Holme im 46°-Winkel zusammentreffen, muss die Scheibe in die Schnittfläche zweier 18-mm-Bänder passen. Da bleibt 0,5 mm Luft je Seite. Eine 3-mm-Rundung nimmt 6 mm weg; die Scheibe läge dann auf der Wölbung statt auf der Fläche und würde beim Klappen als Keil wirken.
 
-Die Rundung vor dem Verleimen zu fräsen hat einen Grund: Nach dem Zusammenbau kommt der Fräser nicht mehr in die Innenwinkel der Rahmen.
+Die Rundung vor dem Verleimen zu fräsen hat einen Grund: An die Innenwinkel der Rahmenöffnung kommt der Fräser nach dem Zusammenbau nicht heran – das Lager erreicht die Ecke nicht, bevor der Fräser in das querstehende Teil schneidet. Außen ließe sich ein verleimter Rahmen zwar abfahren, aber die Fugen sollen scharf bleiben.
 
 #hinweis[
   Die Bilder in dieser Anleitung zeigen die Teile mit scharfen Kanten. Das Modell enthält die acht Domino-Taschen; an einem so ausgearbeiteten Brett lassen sich keine Fräserprofile mehr auswerten, deshalb ist R3 dort nicht eingezeichnet. Gebaut wird trotzdem gerundet, so wie hier beschrieben.
