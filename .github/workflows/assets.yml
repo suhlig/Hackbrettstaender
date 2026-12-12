@@ -101,7 +101,9 @@ jobs:
           path: dist
 
       - name: Hochladen
+        # Ohne checkout kennt gh das Repository nicht; GH_REPO sagt es ihm.
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
           TAG: ${{ github.event.release.tag_name }}
         run: gh release upload "$TAG" dist/* --clobber
