@@ -119,6 +119,20 @@ Aufteilung auf drei Stollen, jeweils erst ein Ende putzen:
 
 Die Schnittenden müssen winklig sein, weil die Teile satt aufeinander stoßen. Teile beschriften: A oder B, und an den Holmen das Fußende und die Neigung markieren (A hinten 22°, B vorn 24°). Die Gehrung wird direkt auf das Fertigmaß geschnitten (Abschnitt 5); bis zur langen Gehrungskante braucht ein Holmende deshalb 8 bzw. 7 mm mehr, das sind die 791 und 832 in der Aufteilung. Die Längen in der Tabelle sind die fertigen Maße.
 
+Die nächsten beiden Seiten zeigen jeden Rahmen in seiner Ebene (true shape) im Maßstab 1:6, so wie er flach auf der Werkbank liegt. Die gestrichelten Rechtecke sind die Domino-Taschen; die Maße sind die Fertigmaße, gemessen an der kurzen Gehrungsseite.
+
+#pagebreak()
+#figure(
+  image("rahmen-a.svg"),
+  caption: [Rahmen A (hinten) in seiner Ebene, Maßstab 1:6. Gestrichelt die vier Domino-Taschen; oben sitzen sie in Holm und Traverse, unten in Holm und Riegel. Gezeigt ist der flache Rahmen vor dem Gehrungsschnitt.],
+)
+
+#pagebreak()
+#figure(
+  image("rahmen-b.svg"),
+  caption: [Rahmen B (vorn) in seiner Ebene, Maßstab 1:6. Die beiden Klötze 40 × 40 mm liegen hinter den Holmen unter der oberen Traverse. Die untere Strebe sitzt hier 148 mm über dem Fuß, im aufgestellten Ständer 120 mm über dem Boden.],
+)
+
 = Ecken: Dominos
 
 Jede der acht Ecken ist ein stumpfer Stoß mit einem Domino 6 × 40 mm, je 20 mm in beiden Teilen. Der Domino steht in der Rahmenebene, also längs in den Holmen und quer in den Riegeln.

@@ -62,7 +62,7 @@ $(FIG): tools/make_fussgehrung.py
 	python3 tools/make_fussgehrung.py $@
 
 # PDF aus der Typst-Quelle und genau den Bildern, die sie einbindet
-$(PDF): docs/bauanleitung.typ $(ISO) $(SEITE) $(FIG)
+$(PDF): docs/bauanleitung.typ $(ISO) $(SEITE) $(FIG) $(RAHMEN_A) $(RAHMEN_B)
 	typst compile docs/bauanleitung.typ $@
 
 # Kundenunterlagen: zwei bemaßte Rahmenzeichnungen und die Zahlendaten für Typst.
