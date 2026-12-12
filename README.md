@@ -136,6 +136,16 @@ Die acht Verbindungen sind im Modell als echte Holzerbindung enthalten (`Domino`
 
 Die vollständige Anleitung – Reihenfolge, Maschineneinstellungen, Anreißmaße, Prüfpunkte und Fehlersuche – steht als **`docs/bauanleitung.pdf`** zum Ausdrucken bereit, die Typst-Quelle liegt daneben in `docs/bauanleitung.typ`.
 
+### Etiketten für die gesägten Teile
+
+BenchUp legt unter `Tools → Print Workshop Labels…` ein Etikett je Teil an, aber immer auf A4; eine Seitengröße lässt sich dort nicht einstellen. Der Thermoking ist ein Zijiang ZJ-58 mit 58-mm-Rolle und kennt nur 57,86 mm Breite – der A4-Export passt dort nicht.
+
+`make etiketten` baut deshalb `docs/etiketten.pdf` selbst: eine Seite je Bauteil, 57,86 × 64,21 mm, die Standardseite des Druckertreibers (nutzbar sind 48 mm in der Breite). Auf jedem der zehn Etiketten stehen Rahmen, Teil, Fertigmaß, Querschnitt und – bei den Holmen – der Sägeblattwinkel für die Fußgehrung. Die Fußzeile nennt den Namen aus dem BenchUp-Outliner, zum Beispiel „B Holm rechts“; damit findest du das Teil auch dann im Modell, wenn du nur das Etikett in der Hand hast. Die Daten kommen aus `tools/make_etiketten.py`, also aus denselben Kennzahlen wie Modell und Kundenunterlagen.
+
+`docs/etiketten-legende.pdf` zeigt ein Etikett in Originalgröße mit nummerierten Erklärungen, die Schritte zum Nachschlagen des Namens in BenchUp und die Zuordnung aller zehn Etiketten zu den Outliner-Namen. Die Legende ist für A4 gedacht; das Etikettenlayout teilen sich beide Dokumente über `docs/vorlagen/etikett.typ`.
+
+`make etiketten-drucken` schickt das PDF mit `print-scaling=none` direkt an den Thermoking. Wer über den Druckdialog geht, wählt die Seitengröße „57,86 × 64,21 mm“ und „tatsächliche Größe“ (100 %), damit nichts beschnitten oder verkleinert wird. Für eine andere Rolle stehen die Maße oben in `docs/vorlagen/etikett.typ`.
+
 ## Klappen
 
 Rahmen A um die beiden Bolzen in die Öffnung von Rahmen B drehen. Es wird nichts gelöst: Die Bolzen bleiben, wo sie sind, Werkzeug braucht nur der Aufbau der Rahmen selbst. Die beiden Rahmen liegen dann ineinander, das Paket ist etwa 38 mm dick.
@@ -177,6 +187,13 @@ Alle Maße rechnet `tools/build_model.py` aus wenigen Kennzahlen und schreibt da
 | `docs/vorlagen/briefkopf.typ` | Gemeinsame Kopf-/Fußzeile und Seiteneinrichtung für die PDFs |
 | `docs/rahmen-a.svg`, `docs/rahmen-b.svg` | bemaßte Rahmenzeichnungen 1:6, aus dem Modell erzeugt |
 | `docs/kunden-daten.typ` | Stückliste, Beschläge, Kosten und Zeiten als Typst-Daten, erzeugt |
+| `docs/etiketten.pdf` | Ein Etikett je Bauteil für den Thermoking, 57,86 × 64,21 mm |
+| `docs/etiketten.typ` | Quelle der Etiketten; Seitengröße über `vorlagen/etikett.typ` |
+| `docs/etiketten-legende.pdf` | Beispiel-Etikett 1:1 mit Legende und Outliner-Namen, für A4 |
+| `docs/etiketten-legende.typ` | Quelle der Legende |
+| `docs/etiketten-daten.typ` | Etikettendaten, erzeugt |
+| `docs/vorlagen/etikett.typ` | gemeinsames Etikettenlayout für PDF und Legende |
+| `tools/make_etiketten.py` | erzeugt die Etikettendaten aus Modell und Stückliste |
 | `tools/make_kundenunterlagen.py` | erzeugt die beiden SVGs und `kunden-daten.typ` aus Modell und Preislisten |
 | `tools/refresh_bauhaus.py` | Holt Holz und Beschläge neu (`--refresh` lädt jede Seite und jeden Bestand) |
 
@@ -197,10 +214,12 @@ benchup render hackbrettstaender.bup -o docs/iso.png --view iso --size 1600x1200
 Alles auf einmal baut das `Makefile`; es erzeugt nur, was sich geändert hat:
 
 ```sh
-make            # .bup, die drei Ansichten, das PDF, die Kundenunterlagen und die Einkaufsliste
+make            # .bup, die drei Ansichten, das PDF, die Kundenunterlagen, die Einkaufsliste und die Etiketten
 make check      # check_model auf dem gebauten Modell
 make kunden     # Rahmenzeichnungen, Stückliste und Materialkosten neu
 make einkauf    # Einkaufsliste für den Baumarkt neu
+make etiketten  # Werkstatt-Etiketten und die Legende bauen
+make etiketten-drucken  # Etiketten ohne Skalierung an den Thermoking schicken
 make refresh    # Holz- und Beschlagslisten online neu holen
 make clean      # erzeugte Dateien löschen (alles aus den Quellen neu baubar)
 ```

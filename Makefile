@@ -1,10 +1,11 @@
 # Produkte des Hackbrettständers aus den Quellen erzeugen.
 # Nur was sich geändert hat, wird neu gebaut; nichts hängt an einem Sammelziel.
 #
-#   make            alles: .bup, drei Ansichten, PDF, Kundenunterlagen, Einkaufsliste
+#   make            alles: .bup, drei Ansichten, PDF, Kundenunterlagen, Einkaufsliste, Etiketten
 #   make check      Modell prüfen (check_model)
 #   make kunden     Rahmenzeichnungen, Stückliste und Materialkosten neu bauen
 #   make einkauf    Einkaufsliste für den Baumarkt neu bauen
+#   make etiketten  Werkstatt-Etiketten für die 58-mm-Rolle bauen
 #   make refresh    Holz- und Beschlagslisten online neu holen
 #   make clean      erzeugte Dateien löschen (alles aus den Quellen neu baubar)
 
@@ -22,10 +23,15 @@ RAHMEN_B := docs/rahmen-b.svg
 KUNDE   := docs/kundenzeichnung.pdf
 KUNDEN_STAMP := .cache/kundenunterlagen.stamp
 EINKAUF := docs/einkaufsliste.pdf
+ETIKETTEN := docs/etiketten.pdf
+ETIKETTEN_DATEN := docs/etiketten-daten.typ
+LEGENDE := docs/etiketten-legende.pdf
+# Muss zu den Maßen oben in docs/vorlagen/etikett.typ passen
+ETIKETT_SEITE := 57.86x64.21mm
 
-.PHONY: all check kunden einkauf refresh clean
+.PHONY: all check kunden einkauf etiketten etiketten-drucken refresh clean
 
-all: $(BUP) $(VIEWS) $(FIG) $(PDF) $(KUNDE) $(EINKAUF)
+all: $(BUP) $(VIEWS) $(FIG) $(PDF) $(KUNDE) $(EINKAUF) $(ETIKETTEN) $(LEGENDE)
 
 # Rezept aus dem Generator (Kennzahlen stehen in tools/build_model.py)
 $(RECIPE): tools/build_model.py
@@ -84,8 +90,24 @@ $(EINKAUF): docs/einkaufsliste.typ docs/vorlagen/briefkopf.typ
 check: $(BUP)
 	benchup call $(BUP) check_model '{}'
 
+# Etiketten: eine Seite je Bauteil, in der Papiergröße des Thermoking
+$(ETIKETTEN_DATEN): tools/make_etiketten.py tools/make_kundenunterlagen.py tools/build_model.py
+	python3 tools/make_etiketten.py
+
+$(ETIKETTEN): docs/etiketten.typ $(ETIKETTEN_DATEN) docs/vorlagen/etikett.typ
+	typst compile docs/etiketten.typ $@
+
+$(LEGENDE): docs/etiketten-legende.typ $(ETIKETTEN_DATEN) docs/vorlagen/etikett.typ docs/vorlagen/briefkopf.typ
+	typst compile docs/etiketten-legende.typ $@
+
+etiketten: $(ETIKETTEN) $(LEGENDE)
+
+# Direkt auf die Rolle, ohne Skalierung (der Treiber kennt nur 57,86 mm Breite)
+etiketten-drucken: $(ETIKETTEN)
+	lp -d Thermoking -o PageSize=$(ETIKETT_SEITE) -o print-scaling=none $<
+
 refresh:
 	python3 tools/refresh_bauhaus.py --refresh
 
 clean:
-	rm -f $(RECIPE) $(BUP) $(VIEWS) $(FIG) $(PDF) $(KUNDENDATEN) $(RAHMEN_A) $(RAHMEN_B) $(KUNDE) $(EINKAUF) $(KUNDEN_STAMP)
+	rm -f $(RECIPE) $(BUP) $(VIEWS) $(FIG) $(PDF) $(KUNDENDATEN) $(RAHMEN_A) $(RAHMEN_B) $(KUNDE) $(EINKAUF) $(ETIKETTEN) $(ETIKETTEN_DATEN) $(LEGENDE) $(KUNDEN_STAMP)
