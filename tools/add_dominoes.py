@@ -65,7 +65,7 @@ def pairs(ids: dict[str, int]) -> list[tuple[int, int, dict]]:
     for frame in ("A", "B"):
         for side in ("links", "rechts"):
             holm = ids[f"{frame} Holm {side}"]
-            found.append((holm, ids[f"{frame} Riegel oben"], settings(TOP_JOINT)))
+            found.append((holm, ids[f"{frame} Traverse oben"], settings(TOP_JOINT)))
             found.append((ids[f"{frame} Riegel unten"], holm, settings(BOTTOM_JOINT)))
     return found
 

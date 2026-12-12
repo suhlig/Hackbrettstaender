@@ -139,7 +139,7 @@ def main() -> None:
     hw = W / 2
     board("B Holm links", -hw, -bt / 2, 0, bw, bt, H_f - bw + 0.2, "z")
     board("B Holm rechts", hw - bw, -bt / 2, 0, bw, bt, H_f - bw + 0.2, "z")
-    board("B Riegel oben", -hw, -bt / 2, H_f - bw, W, bt, bw, "x")
+    board("B Traverse oben", -hw, -bt / 2, H_f - bw, W, bt, bw, "x")
     board("B Riegel unten", -(hw - bw + UEBERDECKUNG_UNTEN), -bt / 2, RIEGEL_UNTEN_HOEHE,
           W - 2 * bw + 2 * UEBERDECKUNG_UNTEN, bt, bw, "x")
     # Klötze sitzen auf der Innenseite (hinten, +y) direkt hinter den Holmen und
@@ -155,7 +155,7 @@ def main() -> None:
     hw = W / 2
     board("A Holm links", -hw, -bt / 2, 0, bw, bt, H_r - bw + 0.2, "z")
     board("A Holm rechts", hw - bw, -bt / 2, 0, bw, bt, H_r - bw + 0.2, "z")
-    board("A Riegel oben", -hw, -bt / 2, H_r - bw, W, bt, bw, "x")
+    board("A Traverse oben", -hw, -bt / 2, H_r - bw, W, bt, bw, "x")
     board("A Riegel unten", -(hw - bw + UEBERDECKUNG_UNTEN), -bt / 2, RIEGEL_UNTEN_HOEHE,
           W - 2 * bw + 2 * UEBERDECKUNG_UNTEN, bt, bw, "x")
     add("group", ids=["$9.created", "$10.created", "$11.created", "$12.created"],
