@@ -5,3 +5,10 @@ __pycache__/
 # Temporary exports and scratch files; keep the directory itself.
 tmp/*
 !tmp/.gitkeep
+
+# Generated PDFs; rebuild them with make.
+docs/bauanleitung.pdf
+docs/einkaufsliste.pdf
+docs/etiketten.pdf
+docs/etiketten-legende.pdf
+docs/kundenzeichnung.pdf
