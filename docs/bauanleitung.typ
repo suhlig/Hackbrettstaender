@@ -113,7 +113,7 @@ Produktlinks, Preise und Bestand der Beschläge: `docs/beschlaege-bauhaus.md`. J
   [Klötze, aus demselben Stollen], [40 × 40 mm], [40 × 18 mm], [2],
 )
 
-Die Holme reichen vom Boden bis zur oberen Traverse und sind um deren Breite kürzer als die Rahmenhöhe: 865 − 40 = 825 und 823 − 40 = 783 mm. Die unteren Streben sitzen zwischen ihnen: 400 − 80 = 320 und 484 − 80 = 404 mm. Ihre Unterkante liegt hinten 80 mm über dem Fuß; vorn sitzt sie 148 mm über dem Fuß, damit sie im aufgestellten Ständer 120 mm über dem Boden liegt und die Füße darunter Platz haben.
+Die Holme reichen vom Boden bis zur oberen Traverse und sind um deren Breite kürzer als die Rahmenhöhe: 865 − 40 = 825 und 823 − 40 = 783 mm. Die unteren Streben sitzen zwischen ihnen: 400 − 80 = 320 und 484 − 80 = 404 mm. Die Strebe von Rahmen B sitzt 80 mm über dem Fuß. Die Strebe von Rahmen A sitzt 136 mm über dem Fuß; Rahmen A steht unten vorn, deshalb liegt seine Strebe im aufgestellten Ständer 120 mm über dem Boden und die Füße haben darunter Platz.
 
 Aufteilung auf drei Stollen, jeweils erst ein Ende putzen:
 
@@ -134,7 +134,7 @@ Die nächsten beiden Seiten zeigen jeden Rahmen in seiner Ebene (true shape) im 
 #pagebreak()
 #figure(
   image("rahmen-b.svg"),
-  caption: [Rahmen B (vorn) in seiner Ebene, Maßstab 1:6. Die beiden Klötze 40 × 40 mm liegen hinter den Holmen unter der oberen Traverse. Die untere Strebe sitzt hier 148 mm über dem Fuß, im aufgestellten Ständer 120 mm über dem Boden. Rot markiert sind die nach dem Verleimen scharf bleibenden Zonen.],
+  caption: [Rahmen B (vorn) in seiner Ebene, Maßstab 1:6. Die beiden Klötze 40 × 40 mm liegen hinter den Holmen unter der oberen Traverse. Die untere Strebe sitzt hier 80 mm über dem Fuß. Rot markiert sind die nach dem Verleimen scharf bleibenden Zonen.],
 )
 
 = Ecken: Dominos
@@ -144,9 +144,9 @@ Jede der acht Ecken ist ein stumpfer Stoß mit einem Domino 6 × 40 mm, je 20 mm
 - In der *18-mm-Dicke* liegt er mittig: 9 mm von jeder Fläche, 6 mm Fleisch je Seite.
 - In der *40-mm-Richtung* liegt er mittig: Mittellinie 20 mm von jeder Kante, der 20 mm breite Schlitz beginnt 10 mm von der Kante.
 - An den *oberen* Ecken stößt der Holm mit der Stirnfläche gegen die Traverse: Schlitzmitte 20 mm vom Traversenende.
-- An den *unteren* Ecken stößt der Riegel mit der Stirnfläche gegen die Innenfläche des Holms: Schlitzmitte 20 mm über der Riegelunterkante, also hinten 100 mm, vorn 168 mm über dem Fuß.
+- An den *unteren* Ecken stößt der Riegel mit der Stirnfläche gegen die Innenfläche des Holms: Schlitzmitte 20 mm über der Riegelunterkante, also hinten 156 mm, vorn 100 mm über dem Fuß.
 
-+ Die Mittellinien anreißen: an der Holmstirnfläche 20 mm von beiden Kanten, an der Traverse 20 mm vom Ende, am Riegel 20 mm von seiner Unterkante, am Holm hinten 100 mm, vorn 168 mm über dem Fußende.
++ Die Mittellinien anreißen: an der Holmstirnfläche 20 mm von beiden Kanten, an der Traverse 20 mm vom Ende, am Riegel 20 mm von seiner Unterkante, am Holm hinten 156 mm, vorn 100 mm über dem Fußende.
 + DF 500 mit 6-mm-Fräser, Tiefe 20 mm, Anschlag auf 9 mm, Queranschlag auf die angerissene Linie.
 + Je Ecke einen der beiden Schlitze auf „breit“ fräsen, damit die Ecke ohne Zwang zusammenrutscht.
 + Alle acht Ecken trocken stecken und prüfen: Die Rahmen müssen sich ohne Nachdruck schließen, die Kanten bündig stehen.
@@ -159,7 +159,7 @@ Der Rahmen steht dabei auf den Holmenden; erst nach dem Anschrägen (nächster A
 
 = Füße
 
-Die Füße sind die unteren Enden der vier Holme. Eine Strebe am Boden gibt es nicht – die unteren Streben sitzen hinten 80 mm und vorn 120 mm über dem Boden, deshalb steht der Ständer auf vier Punkten wie ein Stuhl und nicht auf einer langen Kante, die auf keinem realen Boden satt aufliegt. Vorn bleibt so auch Platz für die Füße.
+Die Füße sind die unteren Enden der vier Holme. Eine Strebe am Boden gibt es nicht – die untere Strebe von Rahmen A sitzt im aufgestellten Ständer 120 mm über dem Boden, weil Rahmen A unten vorn steht und die Füße darunter Platz haben; die Strebe von Rahmen B sitzt 80 mm über dem Fuß. Deshalb steht der Ständer auf vier Punkten wie ein Stuhl und nicht auf einer langen Kante, die auf keinem realen Boden satt aufliegt.
 
 Weil die Rahmen geneigt stehen, liegt ein rechtwinklig abgesägtes Holmende sonst nur auf einer Kante auf. Jedes untere Holmende wird deshalb mit geneigtem Sägeblatt quer zur 18-mm-Dicke angeschnitten – hinten (Rahmen A) 22°, vorn (Rahmen B) 24°:
 
@@ -322,7 +322,7 @@ Den Haken der Kette aushängen, dann Rahmen A um die beiden Bolzen in die Öffnu
   [Neigung der Rahmen], [vorn 24,3°, hinten 21,8° (Sägeblatt 24°/22°, Öffnung etwa 46°)],
   [Neigung der Auflage], [etwa 15,7°, vorn tiefer],
   [Vordere Auflage], [2 Klötze 40 × 40, innen unter der oberen Traverse],
-  [Untere Streben], [hinten UK 80 mm über dem Fuß, vorn UK 148 mm (im Ständer 120 mm über dem Boden)],
+  [Untere Streben], [Rahmen B UK 80 mm, Rahmen A UK 136 mm über dem Fuß (im Ständer 120 mm über dem Boden)],
   [Füße], [die unteren Holmenden, vorn 24° / hinten 22° gesägt (Rahmenneigung 24,3°/21,8°), etwa 40 × 20 mm Auflage],
   [Standfläche], [rund 370 mm tief, vier Füße],
   [Kanten], [Nach dem Verleimen R3; 12 mm beiderseits der Fugen und 60 mm um die Kreuzung scharf],

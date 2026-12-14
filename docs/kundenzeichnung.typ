@@ -61,7 +61,7 @@ Die nächsten beiden Seiten zeigen jeden Rahmen in seiner Ebene (true shape) mit
   [Auflagen], [vorn 710 mm, hinten 800 mm, 320 mm auseinander],
   [Kreuzung], [353 mm über dem Boden, 2 × Gewindestange M8],
   [Ecken], [8 × Domino 6 × 40 mm, je 20 mm in beiden Teilen],
-  [Untere Streben], [hinten UK #rahmen_a.riegel_uk mm über dem Fuß, vorn UK #rahmen_b.riegel_uk mm (im Ständer 120 mm über dem Boden)],
+  [Untere Streben], [Rahmen A UK #rahmen_a.riegel_uk mm, Rahmen B UK #rahmen_b.riegel_uk mm über dem Fuß (Rahmen A im Ständer 120 mm über dem Boden)],
   [Oberfläche], [geschliffen 120/180/240, 1× Holzöl (matt)],
   [Kanten], [Nach dem Verleimen R3 gerundet; 12 mm beiderseits jeder Fuge und 60 mm um die Kreuzung scharf, dort abkleben],
 )
@@ -81,7 +81,7 @@ Die nächsten beiden Seiten zeigen jeden Rahmen in seiner Ebene (true shape) mit
   caption: [Rahmen A in seiner Ebene, Maßstab 1:6. Gestrichelt die vier Domino-Taschen; oben sitzen sie in Holm und Traverse, unten in Holm und Riegel. Rot markiert: Zonen, die nach dem Verleimen scharf bleiben und vor dem Fräsen abgeklebt werden.],
 )
 
-Rahmen A ist #rahmen_a.breite mm breit und #rahmen_a.hoehe mm hoch. Die Holme laufen vom Fuß bis unter die obere Traverse und sind #(rahmen_a.hoehe - 40) mm lang; die untere Strebe sitzt #rahmen_a.riegel_uk mm über dem Fuß, ist #(rahmen_a.breite - 80) mm lang und 40 mm hoch. Die obere Traverse läuft über die volle Rahmenbreite.
+Rahmen A ist #rahmen_a.breite mm breit und #rahmen_a.hoehe mm hoch. Die Holme laufen vom Fuß bis unter die obere Traverse und sind #(rahmen_a.hoehe - 40) mm lang; die untere Strebe sitzt #rahmen_a.riegel_uk mm über dem Fuß und damit im aufgestellten Ständer 120 mm über dem Boden (Rahmen A steht unten vorn, die Füße haben darunter Platz); sie ist #(rahmen_a.breite - 80) mm lang und 40 mm hoch. Die obere Traverse läuft über die volle Rahmenbreite.
 
 #pagebreak()
 
@@ -92,7 +92,7 @@ Rahmen A ist #rahmen_a.breite mm breit und #rahmen_a.hoehe mm hoch. Die Holme la
   caption: [Rahmen B in seiner Ebene, Maßstab 1:6. Die beiden Klötze 40 × 40 mm liegen hinter den Holmen unter der oberen Traverse; die Domino-Taschen sind gestrichelt. Rot markiert: Zonen, die nach dem Verleimen scharf bleiben und abgeklebt werden.],
 )
 
-Rahmen B ist #rahmen_b.breite mm breit und #rahmen_b.hoehe mm hoch. Die Holme sind #(rahmen_b.hoehe - 40) mm lang, die untere Strebe #(rahmen_b.breite - 80) mm. Sie sitzt #rahmen_b.riegel_uk mm über dem Fuß, im aufgestellten Ständer also 120 mm über dem Boden, damit die Füße darunter Platz haben. Die beiden Klötze 40 × 40 mm sitzen hinter den Holmen unter der oberen Traverse; ihre Oberkante liegt bei 710 mm über dem Boden und bildet die vordere Auflage.
+Rahmen B ist #rahmen_b.breite mm breit und #rahmen_b.hoehe mm hoch. Die Holme sind #(rahmen_b.hoehe - 40) mm lang, die untere Strebe #(rahmen_b.breite - 80) mm. Sie sitzt #rahmen_b.riegel_uk mm über dem Fuß. Die beiden Klötze 40 × 40 mm sitzen hinter den Holmen unter der oberen Traverse; ihre Oberkante liegt bei 710 mm über dem Boden und bildet die vordere Auflage.
 
 #v(0.8em)
 #hinweis[

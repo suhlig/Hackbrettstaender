@@ -4,33 +4,33 @@
   <rect x="34.00" y="30.67" width="6.67" height="137.50" fill="#E8D3C7" stroke="#222222" stroke-width="0.40"/>
   <rect x="94.00" y="30.67" width="6.67" height="137.50" fill="#E8D3C7" stroke="#222222" stroke-width="0.40"/>
   <rect x="34.00" y="24.00" width="66.67" height="6.67" fill="#E8D3C7" stroke="#222222" stroke-width="0.40"/>
-  <rect x="40.67" y="148.17" width="53.33" height="6.67" fill="#E8D3C7" stroke="#222222" stroke-width="0.40"/>
+  <rect x="40.67" y="138.83" width="53.33" height="6.67" fill="#E8D3C7" stroke="#222222" stroke-width="0.40"/>
   <rect x="35.67" y="27.33" width="3.33" height="6.67" fill="none" stroke="#8A5A3A" stroke-width="0.30" stroke-dasharray="1.4 1.1"/>
   <line x1="36.83" y1="30.67" x2="37.83" y2="30.67" stroke="#8A5A3A" stroke-width="0.20" stroke-linecap="round"/>
   <line x1="37.33" y1="31.17" x2="37.33" y2="30.17" stroke="#8A5A3A" stroke-width="0.20" stroke-linecap="round"/>
   <rect x="95.67" y="27.33" width="3.33" height="6.67" fill="none" stroke="#8A5A3A" stroke-width="0.30" stroke-dasharray="1.4 1.1"/>
   <line x1="96.83" y1="30.67" x2="97.83" y2="30.67" stroke="#8A5A3A" stroke-width="0.20" stroke-linecap="round"/>
   <line x1="97.33" y1="31.17" x2="97.33" y2="30.17" stroke="#8A5A3A" stroke-width="0.20" stroke-linecap="round"/>
-  <rect x="37.33" y="149.83" width="6.67" height="3.33" fill="none" stroke="#8A5A3A" stroke-width="0.30" stroke-dasharray="1.4 1.1"/>
-  <line x1="40.17" y1="151.50" x2="41.17" y2="151.50" stroke="#8A5A3A" stroke-width="0.20" stroke-linecap="round"/>
-  <line x1="40.67" y1="152.00" x2="40.67" y2="151.00" stroke="#8A5A3A" stroke-width="0.20" stroke-linecap="round"/>
-  <rect x="90.67" y="149.83" width="6.67" height="3.33" fill="none" stroke="#8A5A3A" stroke-width="0.30" stroke-dasharray="1.4 1.1"/>
-  <line x1="93.50" y1="151.50" x2="94.50" y2="151.50" stroke="#8A5A3A" stroke-width="0.20" stroke-linecap="round"/>
-  <line x1="94.00" y1="152.00" x2="94.00" y2="151.00" stroke="#8A5A3A" stroke-width="0.20" stroke-linecap="round"/>
+  <rect x="37.33" y="140.50" width="6.67" height="3.33" fill="none" stroke="#8A5A3A" stroke-width="0.30" stroke-dasharray="1.4 1.1"/>
+  <line x1="40.17" y1="142.17" x2="41.17" y2="142.17" stroke="#8A5A3A" stroke-width="0.20" stroke-linecap="round"/>
+  <line x1="40.67" y1="142.67" x2="40.67" y2="141.67" stroke="#8A5A3A" stroke-width="0.20" stroke-linecap="round"/>
+  <rect x="90.67" y="140.50" width="6.67" height="3.33" fill="none" stroke="#8A5A3A" stroke-width="0.30" stroke-dasharray="1.4 1.1"/>
+  <line x1="93.50" y1="142.17" x2="94.50" y2="142.17" stroke="#8A5A3A" stroke-width="0.20" stroke-linecap="round"/>
+  <line x1="94.00" y1="142.67" x2="94.00" y2="141.67" stroke="#8A5A3A" stroke-width="0.20" stroke-linecap="round"/>
   <line x1="34.00" y1="32.67" x2="34.00" y2="30.67" stroke="#B23A2B" stroke-width="0.55" stroke-linecap="round"/>
   <line x1="40.67" y1="32.67" x2="40.67" y2="30.67" stroke="#B23A2B" stroke-width="0.55" stroke-linecap="round"/>
   <line x1="94.00" y1="32.67" x2="94.00" y2="30.67" stroke="#B23A2B" stroke-width="0.55" stroke-linecap="round"/>
   <line x1="100.67" y1="32.67" x2="100.67" y2="30.67" stroke="#B23A2B" stroke-width="0.55" stroke-linecap="round"/>
   <line x1="34.00" y1="30.67" x2="42.67" y2="30.67" stroke="#B23A2B" stroke-width="0.55" stroke-linecap="round"/>
   <line x1="92.00" y1="30.67" x2="100.67" y2="30.67" stroke="#B23A2B" stroke-width="0.55" stroke-linecap="round"/>
-  <line x1="40.67" y1="148.17" x2="42.67" y2="148.17" stroke="#B23A2B" stroke-width="0.55" stroke-linecap="round"/>
-  <line x1="92.00" y1="148.17" x2="94.00" y2="148.17" stroke="#B23A2B" stroke-width="0.55" stroke-linecap="round"/>
-  <line x1="40.67" y1="154.83" x2="42.67" y2="154.83" stroke="#B23A2B" stroke-width="0.55" stroke-linecap="round"/>
-  <line x1="92.00" y1="154.83" x2="94.00" y2="154.83" stroke="#B23A2B" stroke-width="0.55" stroke-linecap="round"/>
-  <line x1="40.67" y1="148.17" x2="40.67" y2="146.17" stroke="#B23A2B" stroke-width="0.55" stroke-linecap="round"/>
-  <line x1="40.67" y1="156.83" x2="40.67" y2="154.83" stroke="#B23A2B" stroke-width="0.55" stroke-linecap="round"/>
-  <line x1="94.00" y1="148.17" x2="94.00" y2="146.17" stroke="#B23A2B" stroke-width="0.55" stroke-linecap="round"/>
-  <line x1="94.00" y1="156.83" x2="94.00" y2="154.83" stroke="#B23A2B" stroke-width="0.55" stroke-linecap="round"/>
+  <line x1="40.67" y1="138.83" x2="42.67" y2="138.83" stroke="#B23A2B" stroke-width="0.55" stroke-linecap="round"/>
+  <line x1="92.00" y1="138.83" x2="94.00" y2="138.83" stroke="#B23A2B" stroke-width="0.55" stroke-linecap="round"/>
+  <line x1="40.67" y1="145.50" x2="42.67" y2="145.50" stroke="#B23A2B" stroke-width="0.55" stroke-linecap="round"/>
+  <line x1="92.00" y1="145.50" x2="94.00" y2="145.50" stroke="#B23A2B" stroke-width="0.55" stroke-linecap="round"/>
+  <line x1="40.67" y1="138.83" x2="40.67" y2="136.83" stroke="#B23A2B" stroke-width="0.55" stroke-linecap="round"/>
+  <line x1="40.67" y1="147.50" x2="40.67" y2="145.50" stroke="#B23A2B" stroke-width="0.55" stroke-linecap="round"/>
+  <line x1="94.00" y1="138.83" x2="94.00" y2="136.83" stroke="#B23A2B" stroke-width="0.55" stroke-linecap="round"/>
+  <line x1="94.00" y1="147.50" x2="94.00" y2="145.50" stroke="#B23A2B" stroke-width="0.55" stroke-linecap="round"/>
   <line x1="40.67" y1="109.21" x2="40.67" y2="99.21" stroke="#B23A2B" stroke-width="0.55" stroke-linecap="round"/>
   <line x1="94.00" y1="109.21" x2="94.00" y2="99.21" stroke="#B23A2B" stroke-width="0.55" stroke-linecap="round"/>
   <line x1="34.00" y1="168.17" x2="34.00" y2="187.17" stroke="#555555" stroke-width="0.22" stroke-linecap="round"/>
@@ -58,29 +58,29 @@
   <line x1="22.00" y1="168.17" x2="21.18" y2="169.99" stroke="#222222" stroke-width="0.28" stroke-linecap="round"/>
   <text x="18.00" y="99.42" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif" font-size="3.00" font-weight="normal" fill="#222222" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90.00 18.00 99.42)">825</text>
   <line x1="40.67" y1="168.17" x2="52.67" y2="168.17" stroke="#555555" stroke-width="0.22" stroke-linecap="round"/>
-  <line x1="40.67" y1="154.83" x2="52.67" y2="154.83" stroke="#555555" stroke-width="0.22" stroke-linecap="round"/>
-  <line x1="50.67" y1="168.17" x2="50.67" y2="154.83" stroke="#222222" stroke-width="0.28" stroke-linecap="round"/>
-  <line x1="50.67" y1="154.83" x2="49.85" y2="153.01" stroke="#222222" stroke-width="0.28" stroke-linecap="round"/>
-  <line x1="50.67" y1="154.83" x2="51.48" y2="153.01" stroke="#222222" stroke-width="0.28" stroke-linecap="round"/>
+  <line x1="40.67" y1="145.50" x2="52.67" y2="145.50" stroke="#555555" stroke-width="0.22" stroke-linecap="round"/>
+  <line x1="50.67" y1="168.17" x2="50.67" y2="145.50" stroke="#222222" stroke-width="0.28" stroke-linecap="round"/>
+  <line x1="50.67" y1="145.50" x2="49.85" y2="143.67" stroke="#222222" stroke-width="0.28" stroke-linecap="round"/>
+  <line x1="50.67" y1="145.50" x2="51.48" y2="143.67" stroke="#222222" stroke-width="0.28" stroke-linecap="round"/>
   <line x1="50.67" y1="168.17" x2="51.48" y2="169.99" stroke="#222222" stroke-width="0.28" stroke-linecap="round"/>
   <line x1="50.67" y1="168.17" x2="49.85" y2="169.99" stroke="#222222" stroke-width="0.28" stroke-linecap="round"/>
-  <text x="54.67" y="161.50" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif" font-size="3.00" font-weight="normal" fill="#222222" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90.00 54.67 161.50)">80</text>
-  <line x1="40.67" y1="148.17" x2="40.67" y2="138.17" stroke="#555555" stroke-width="0.22" stroke-linecap="round"/>
-  <line x1="94.00" y1="148.17" x2="94.00" y2="138.17" stroke="#555555" stroke-width="0.22" stroke-linecap="round"/>
-  <line x1="40.67" y1="140.17" x2="94.00" y2="140.17" stroke="#222222" stroke-width="0.28" stroke-linecap="round"/>
-  <line x1="40.67" y1="140.17" x2="38.84" y2="140.98" stroke="#222222" stroke-width="0.28" stroke-linecap="round"/>
-  <line x1="40.67" y1="140.17" x2="38.84" y2="139.35" stroke="#222222" stroke-width="0.28" stroke-linecap="round"/>
-  <line x1="94.00" y1="140.17" x2="95.83" y2="139.35" stroke="#222222" stroke-width="0.28" stroke-linecap="round"/>
-  <line x1="94.00" y1="140.17" x2="95.83" y2="140.98" stroke="#222222" stroke-width="0.28" stroke-linecap="round"/>
-  <text x="67.33" y="136.17" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif" font-size="3.00" font-weight="normal" fill="#222222" text-anchor="middle" dominant-baseline="middle">320</text>
-  <line x1="94.00" y1="154.83" x2="82.00" y2="154.83" stroke="#555555" stroke-width="0.22" stroke-linecap="round"/>
-  <line x1="94.00" y1="148.17" x2="82.00" y2="148.17" stroke="#555555" stroke-width="0.22" stroke-linecap="round"/>
-  <line x1="84.00" y1="154.83" x2="84.00" y2="148.17" stroke="#222222" stroke-width="0.28" stroke-linecap="round"/>
-  <line x1="84.00" y1="148.17" x2="83.18" y2="146.34" stroke="#222222" stroke-width="0.28" stroke-linecap="round"/>
-  <line x1="84.00" y1="148.17" x2="84.82" y2="146.34" stroke="#222222" stroke-width="0.28" stroke-linecap="round"/>
-  <line x1="84.00" y1="154.83" x2="84.82" y2="156.66" stroke="#222222" stroke-width="0.28" stroke-linecap="round"/>
-  <line x1="84.00" y1="154.83" x2="83.18" y2="156.66" stroke="#222222" stroke-width="0.28" stroke-linecap="round"/>
-  <text x="80.00" y="151.50" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif" font-size="3.00" font-weight="normal" fill="#222222" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90.00 80.00 151.50)">40</text>
+  <text x="54.67" y="156.83" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif" font-size="3.00" font-weight="normal" fill="#222222" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90.00 54.67 156.83)">136</text>
+  <line x1="40.67" y1="138.83" x2="40.67" y2="128.83" stroke="#555555" stroke-width="0.22" stroke-linecap="round"/>
+  <line x1="94.00" y1="138.83" x2="94.00" y2="128.83" stroke="#555555" stroke-width="0.22" stroke-linecap="round"/>
+  <line x1="40.67" y1="130.83" x2="94.00" y2="130.83" stroke="#222222" stroke-width="0.28" stroke-linecap="round"/>
+  <line x1="40.67" y1="130.83" x2="38.84" y2="131.65" stroke="#222222" stroke-width="0.28" stroke-linecap="round"/>
+  <line x1="40.67" y1="130.83" x2="38.84" y2="130.02" stroke="#222222" stroke-width="0.28" stroke-linecap="round"/>
+  <line x1="94.00" y1="130.83" x2="95.83" y2="130.02" stroke="#222222" stroke-width="0.28" stroke-linecap="round"/>
+  <line x1="94.00" y1="130.83" x2="95.83" y2="131.65" stroke="#222222" stroke-width="0.28" stroke-linecap="round"/>
+  <text x="67.33" y="126.83" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif" font-size="3.00" font-weight="normal" fill="#222222" text-anchor="middle" dominant-baseline="middle">320</text>
+  <line x1="94.00" y1="145.50" x2="82.00" y2="145.50" stroke="#555555" stroke-width="0.22" stroke-linecap="round"/>
+  <line x1="94.00" y1="138.83" x2="82.00" y2="138.83" stroke="#555555" stroke-width="0.22" stroke-linecap="round"/>
+  <line x1="84.00" y1="145.50" x2="84.00" y2="138.83" stroke="#222222" stroke-width="0.28" stroke-linecap="round"/>
+  <line x1="84.00" y1="138.83" x2="83.18" y2="137.01" stroke="#222222" stroke-width="0.28" stroke-linecap="round"/>
+  <line x1="84.00" y1="138.83" x2="84.82" y2="137.01" stroke="#222222" stroke-width="0.28" stroke-linecap="round"/>
+  <line x1="84.00" y1="145.50" x2="84.82" y2="147.33" stroke="#222222" stroke-width="0.28" stroke-linecap="round"/>
+  <line x1="84.00" y1="145.50" x2="83.18" y2="147.33" stroke="#222222" stroke-width="0.28" stroke-linecap="round"/>
+  <text x="80.00" y="142.17" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif" font-size="3.00" font-weight="normal" fill="#222222" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90.00 80.00 142.17)">40</text>
   <line x1="34.00" y1="96.08" x2="34.00" y2="96.08" stroke="#555555" stroke-width="0.22" stroke-linecap="round"/>
   <line x1="40.67" y1="96.08" x2="40.67" y2="96.08" stroke="#555555" stroke-width="0.22" stroke-linecap="round"/>
   <line x1="34.00" y1="96.08" x2="40.67" y2="96.08" stroke="#222222" stroke-width="0.28" stroke-linecap="round"/>

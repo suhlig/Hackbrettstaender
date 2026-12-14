@@ -155,7 +155,7 @@ def frames() -> list[dict]:
             "breite": int(round(RAHMEN_HINTEN_BREITE)),
             "hoehe": int(round(h_hinten)),
             "klotz": False,
-            "riegel_uk": int(round(RIEGEL_UNTEN_HOEHE)),
+            "riegel_uk": int(round(vordere_riegel_hoehe())),
             "kreuzung_lokal": kreuzung_a,
         },
         {
@@ -164,7 +164,7 @@ def frames() -> list[dict]:
             "breite": int(round(RAHMEN_VORN_BREITE)),
             "hoehe": int(round(h_vorn)),
             "klotz": True,
-            "riegel_uk": int(round(vordere_riegel_hoehe())),
+            "riegel_uk": int(round(RIEGEL_UNTEN_HOEHE)),
             "kreuzung_lokal": kreuzung_b,
         },
     ]
@@ -176,7 +176,7 @@ def parts_for(frame: dict) -> list[dict]:
     board = int(round(MATERIAL_BREITE))
     rail_bottom = frame["riegel_uk"]
     rail_hint = f"zwischen den Holmen, Unterkante {rail_bottom} mm"
-    if frame["key"] == "B":
+    if frame["key"] == "A":
         rail_hint += f" (im Ständer {int(round(RIEGEL_LICHT_VORN))} mm über dem Boden)"
     parts = [
         {

@@ -43,8 +43,8 @@ MATERIAL_STAERKE = 18.0   # aus 19 mm gehobelt
 MATERIAL_BREITE = 40.0    # aus 43 mm gehobelt
 RAHMEN_VORN_BREITE = 484.0
 RAHMEN_HINTEN_BREITE = 400.0
-RIEGEL_UNTEN_HOEHE = 80.0  # lokale Unterkante der hinteren Strebe über dem Fuß
-RIEGEL_LICHT_VORN = 120.0  # lichte Höhe unter der vorderen Strebe über dem Boden
+RIEGEL_UNTEN_HOEHE = 80.0  # lokale Unterkante der Strebe von Rahmen B über dem Fuß
+RIEGEL_LICHT_VORN = 120.0  # lichte Höhe unter der Strebe von Rahmen A (unten vorn) über dem Boden
 UEBERDECKUNG_UNTEN = 0.7  # verdeckte Überdeckung der unteren Strebe je Seite
                           # (fertig bleibt die Strebe 404/320; 0,7 statt 0,2, weil
                           # der Domino-Fräser an der verschobenen vorderen Ecke
@@ -93,18 +93,17 @@ def riegel_licht_z(th: float, tz: float, licht: float) -> float:
     """Lokale Unterkante einer Strebe, die im um `th` gedrehten Rahmen
     `licht` mm über dem Boden liegt.
 
-    Die tiefste Kante ist die vordere (y = -bt/2):
-    z_welt = tz + (-bt/2) * sin(th) + z_lokal * cos(th).
+    Die tiefste Kante liegt je nach Neigung vorn oder hinten:
+    z_welt = tz + min(y * sin(th)) + z_lokal * cos(th), y = ±bt/2.
     """
-    return (licht - tz + (bt / 2) * math.sin(th)) / math.cos(th)
+    return (licht - tz + (bt / 2) * abs(math.sin(th))) / math.cos(th)
 
 
 def vordere_riegel_hoehe() -> float:
-    """Lokale Unterkante der vorderen Strebe für RIEGEL_LICHT_VORN im Ständer."""
-    th_f, _, _, tz_f = rahmen_kennzahlen(
-        0.0, AUFLAGE_VORN, AUFLAGE_ABSTAND + FUSS_UEBERSTAND, KLOTZ)
-    tz_f -= bt * math.sin(th_f)
-    return riegel_licht_z(th_f, tz_f, RIEGEL_LICHT_VORN)
+    """Lokale Unterkante der Strebe von Rahmen A (unten vorn) für RIEGEL_LICHT_VORN."""
+    th_r, _, _, tz_r = rahmen_kennzahlen(
+        AUFLAGE_ABSTAND, AUFLAGE_HINTEN, -FUSS_UEBERSTAND, 0.0)
+    return riegel_licht_z(th_r, tz_r, RIEGEL_LICHT_VORN)
 
 
 def main() -> None:
@@ -160,7 +159,7 @@ def main() -> None:
     board("B Holm rechts", hw - bw, -bt / 2, 0, bw, bt, H_f - bw + 0.2, "z")
     board("B Traverse oben", -hw, -bt / 2, H_f - bw, W, bt, bw, "x")
     board("B Riegel unten", -(hw - bw + UEBERDECKUNG_UNTEN), -bt / 2,
-          riegel_licht_z(th_f, tz_f, RIEGEL_LICHT_VORN),
+          RIEGEL_UNTEN_HOEHE,
           W - 2 * bw + 2 * UEBERDECKUNG_UNTEN, bt, bw, "x")
     # Klötze sitzen auf der Innenseite (hinten, +y) direkt hinter den Holmen und
     # unter der oberen Traverse: 40 x 40, eine Materialbreite unter der Oberkante.
@@ -176,7 +175,7 @@ def main() -> None:
     board("A Holm links", -hw, -bt / 2, 0, bw, bt, H_r - bw + 0.2, "z")
     board("A Holm rechts", hw - bw, -bt / 2, 0, bw, bt, H_r - bw + 0.2, "z")
     board("A Traverse oben", -hw, -bt / 2, H_r - bw, W, bt, bw, "x")
-    board("A Riegel unten", -(hw - bw + UEBERDECKUNG_UNTEN), -bt / 2, RIEGEL_UNTEN_HOEHE,
+    board("A Riegel unten", -(hw - bw + UEBERDECKUNG_UNTEN), -bt / 2, vordere_riegel_hoehe(),
           W - 2 * bw + 2 * UEBERDECKUNG_UNTEN, bt, bw, "x")
     add("group", ids=["$9.created", "$10.created", "$11.created", "$12.created"],
         name="Rahmen A hinten (schmal, hoeher)", component=False)

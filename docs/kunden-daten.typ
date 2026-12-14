@@ -9,7 +9,7 @@
     breite: 400,
     hoehe: 865,
     klotz: false,
-    riegel_uk: 80,
+    riegel_uk: 136,
   ),
   (
     key: "B",
@@ -17,7 +17,7 @@
     breite: 484,
     hoehe: 823,
     klotz: true,
-    riegel_uk: 148,
+    riegel_uk: 80,
   ),
 )
 
@@ -44,7 +44,7 @@
     laenge: "320 mm",
     querschnitt: "40 × 18 mm",
     stueck: 1,
-    hinweis: "zwischen den Holmen, Unterkante 80 mm",
+    hinweis: "zwischen den Holmen, Unterkante 136 mm (im Ständer 120 mm über dem Boden)",
   ),
   (
     rahmen: "B",
@@ -68,7 +68,7 @@
     laenge: "404 mm",
     querschnitt: "40 × 18 mm",
     stueck: 1,
-    hinweis: "zwischen den Holmen, Unterkante 148 mm (im Ständer 120 mm über dem Boden)",
+    hinweis: "zwischen den Holmen, Unterkante 80 mm",
   ),
   (
     rahmen: "B",
