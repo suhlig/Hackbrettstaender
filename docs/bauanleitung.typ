@@ -181,7 +181,7 @@ Kontrolle: Beide Rahmen aufstellen; jeder muss satt und ohne Kippeln auf der Ban
 
 = Verleimen
 
-Vorher alle Teile mit 120er und 180er Papier schleifen; an die Stoßflächen kommt kein Öl, dort muss der Leim auf blankem Holz sitzen.
+Die Teile werden erst nach dem Verleimen geschliffen (Abschnitt 10). Vor dem Fräsen der Domino-Schlitze und dem Leimen nicht vorschleifen: Die gehobelten Flächen sind die Bezugsflächen für den Anschlag, und Schleifpapier verrundet die Kanten. Von den Stoßflächen nur Staub und Bleistiftreste abwischen.
 
 + Rahmen für Rahmen, nicht beide gleichzeitig.
 + Trocken stecken, prüfen, dann D3-Leim in Schlitze und auf die Stirnflächen. Nicht zu viel: Beim Zusammenziehen soll nichts in die Rahmenöffnung laufen.
@@ -247,7 +247,7 @@ Beide Rahmen wie später im Gebrauch zusammenstellen: Rahmen A mit den Holmen 2 
 
 Jetzt ist der Ständer fertig bis auf die Beschläge – und genau jetzt kommt die Oberfläche, nicht nach der Montage.
 
-+ Mit 120, 180 und 240 schleifen; die Rundungen mit Gefühl und ohne Druck, sonst schleift man sie eckig.
++ Eingetrocknete Leimreste vor dem Schleifen entfernen, damit das Papier nicht zusetzt. Mit 120, 180 und 240 schleifen; die Rundungen mit Gefühl und ohne Druck, sonst schleift man sie eckig.
 + Holzöl, einen dünnen Auftrag. Die Bohrlöcher mit einem Wattestäbchen mitnehmen oder abkleben, damit kein Öl hineinläuft.
 + 24 Stunden trocknen lassen.
 
