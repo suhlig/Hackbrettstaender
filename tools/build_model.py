@@ -210,7 +210,7 @@ def main() -> None:
         text=f"Auflagen {z_auflage:.0f} und {z_hinten:.0f} mm, "
              f"{abstand_ist:.0f} mm auseinander, Brett {neigung_txt} Grad schräg")
     add("add_text", point_mm=[0, 0, z_hinten], offset_mm=[0, 0, 55],
-        text="Kanten in der Werkstatt R3 gerundet, an Kreuzung und Fugen scharf")
+        text="Kanten nach dem Verleimen R3 gerundet; 12 mm beiderseits der Fugen, 60 mm um die Kreuzung scharf")
     add("add_text", point_mm=[0, y_vorn, 0], offset_mm=[0, -280, -100],
         text=f"Alles {bw:.0f} x {bt:.0f} mm (aus 43 x 19 gehobelt)")
     add("add_text", point_mm=[0, y_vorn, 0], offset_mm=[0, -280, -200],

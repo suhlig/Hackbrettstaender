@@ -30,6 +30,7 @@ from build_model import (
     AUFLAGE_ABSTAND,
     AUFLAGE_HINTEN,
     AUFLAGE_VORN,
+    FUSS_UEBERSTAND,
     KLOTZ,
     MATERIAL_BREITE,
     MATERIAL_STAERKE,
@@ -38,6 +39,7 @@ from build_model import (
     RIEGEL_LICHT_VORN,
     RIEGEL_UNTEN_HOEHE,
     rahmen_kennzahlen,
+    schnittpunkt,
     vordere_riegel_hoehe,
 )
 
@@ -50,6 +52,7 @@ INK = "#222222"
 GREY = "#555555"
 DIM_FILL = "#8A5A3A"
 BLOCK_STROKE = "#7A5A4A"
+SHARP = "#B23A2B"
 
 # Werkstattverbrauch, der in keiner Bauhaus-Liste steht. Die Pauschale deckt
 # acht Dominos 6 x 40, Kette mit Haken, Leim, Hartöl und Schleifmittel ab.
@@ -129,10 +132,22 @@ def num(value: float) -> str:
 
 
 def frames() -> list[dict]:
-    _, h_vorn, _, _ = rahmen_kennzahlen(0.0, AUFLAGE_VORN, AUFLAGE_ABSTAND, KLOTZ)
-    _, h_hinten, _, _ = rahmen_kennzahlen(
-        AUFLAGE_ABSTAND, AUFLAGE_HINTEN, 0.0, 0.0
+    E = FUSS_UEBERSTAND
+    bt = MATERIAL_STAERKE
+    th_f, h_vorn, ty_f, tz_f = rahmen_kennzahlen(
+        0.0, AUFLAGE_VORN, AUFLAGE_ABSTAND + E, KLOTZ
     )
+    th_r, h_hinten, ty_r, tz_r = rahmen_kennzahlen(
+        AUFLAGE_ABSTAND, AUFLAGE_HINTEN, -E, 0.0
+    )
+    # Kreuzungshöhe wie in tools/build_model.py; daraus die lokale Höhe am Holm
+    ty_f -= bt * math.cos(th_f)
+    tz_f -= bt * math.sin(th_f)
+    uf = (-math.sin(th_f), math.cos(th_f))
+    ur = (-math.sin(th_r), math.cos(th_r))
+    _, cz = schnittpunkt((ty_f, tz_f), uf, (ty_r, tz_r), ur)
+    kreuzung_b = (cz - tz_f) / math.cos(th_f)
+    kreuzung_a = (cz - tz_r) / math.cos(th_r)
     return [
         {
             "key": "A",
@@ -141,6 +156,7 @@ def frames() -> list[dict]:
             "hoehe": int(round(h_hinten)),
             "klotz": False,
             "riegel_uk": int(round(RIEGEL_UNTEN_HOEHE)),
+            "kreuzung_lokal": kreuzung_a,
         },
         {
             "key": "B",
@@ -149,6 +165,7 @@ def frames() -> list[dict]:
             "hoehe": int(round(h_vorn)),
             "klotz": True,
             "riegel_uk": int(round(vordere_riegel_hoehe())),
+            "kreuzung_lokal": kreuzung_b,
         },
     ]
 
@@ -310,7 +327,7 @@ class Sheet:
         self.frame = frame
         self.W = frame["breite"]
         self.H = frame["hoehe"]
-        self.ml, self.mr, self.mt, self.mb = 34.0, 26.0, 24.0, 28.0
+        self.ml, self.mr, self.mt, self.mb = 34.0, 26.0, 24.0, 46.0
         self.ox, self.oy = self.ml, self.mt
         self.w = self.W * SCALE
         self.h = self.H * SCALE
@@ -532,6 +549,35 @@ def render_frame(frame: dict, path: Path) -> None:
         sheet.line(sheet.X(cx), sheet.Y(cy - 3), sheet.X(cx), sheet.Y(cy + 3),
                    stroke=DIM_FILL, width=0.2)
 
+    # Rot markierte Zonen: nach dem Verleimen abkleben und scharf lassen.
+    def sharp(x1, y1, x2, y2):
+        sheet.line(sheet.X(x1), sheet.Y(y1), sheet.X(x2), sheet.Y(y2),
+                   stroke=SHARP, width=0.55)
+
+    t = 12.0
+    ht = holm_top
+    rt = rail_top
+    rb = rail_bottom
+    c = frame["kreuzung_lokal"]
+    # Obere Fuge: 12 mm vor der Fuge an beiden Holm-Laengskanten,
+    # und auf der Traversen-Unterkante die Fuge + 12 mm in die Oeffnung.
+    for x in (0, board, W - board, W):
+        sharp(x, ht - t, x, ht)
+    sharp(0, ht, board + t, ht)
+    sharp(W - board - t, ht, W, ht)
+    # Untere Fuge: 12 mm vor der Fuge am Riegel und beiderseits am Holm.
+    sharp(board, rt, board + t, rt)
+    sharp(W - board - t, rt, W - board, rt)
+    sharp(board, rb, board + t, rb)
+    sharp(W - board - t, rb, W - board, rb)
+    sharp(board, rt, board, rt + t)
+    sharp(board, rb - t, board, rb)
+    sharp(W - board, rt, W - board, rt + t)
+    sharp(W - board, rb - t, W - board, rb)
+    # Kreuzung: 60 mm um den Kreuzungspunkt auf der Holm-Innenkante.
+    sharp(board, c - 30, board, c + 30)
+    sharp(W - board, c - 30, W - board, c + 30)
+
     # Bemaßung: außen Breite/Höhe, links die Holmlänge, innen Riegelmaße.
     sheet.dim_h(0, W, 0, 17, f"{W}")
     sheet.dim_v(0, H, W, 17, f"{H}")
@@ -556,6 +602,22 @@ def render_frame(frame: dict, path: Path) -> None:
                anchor="end", weight="bold")
     sheet.text(sheet.total_w - sheet.mr, 14, "Maße in mm", size=2.6,
                anchor="end", fill=GREY)
+
+    # Legende der Abklebzonen
+    ls = 2.1
+    y1 = sheet.total_h - 16.0
+    y2 = sheet.total_h - 11.5
+    y3 = sheet.total_h - 7.0
+    sheet.line(sheet.ml, y1, sheet.ml + 5, y1, stroke=SHARP, width=0.7)
+    sheet.text(sheet.ml + 7, y1,
+               "Rot: nach dem Verleimen abkleben – scharf lassen.",
+               size=ls, anchor="start")
+    sheet.text(sheet.ml, y2,
+               "12 mm beiderseits jeder Stoßfuge, 60 mm um die Kreuzung.",
+               size=ls, anchor="start")
+    sheet.text(sheet.ml, y3,
+               "Alle übrigen Längskanten R3; Fußgehrung nur entgraten.",
+               size=ls, anchor="start", fill=GREY)
 
     path.write_text(sheet.svg(), encoding="utf-8")
     print(f"{path.relative_to(ROOT)}: {sheet.total_w:.1f} × {sheet.total_h:.1f} mm")

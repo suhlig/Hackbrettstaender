@@ -17,6 +17,7 @@ FRONT   := docs/front.png
 SEITE   := docs/seite.png
 VIEWS   := $(ISO) $(FRONT) $(SEITE)
 FIG     := docs/fussgehrung.png
+KANTEN  := docs/kantenrundung.png
 PDF     := docs/bauanleitung.pdf
 KUNDENDATEN := docs/kunden-daten.typ
 RAHMEN_A := docs/rahmen-a.svg
@@ -29,13 +30,13 @@ ETIKETTEN_DATEN := docs/etiketten-daten.typ
 LEGENDE := docs/etiketten-legende.pdf
 DIST    := dist
 # Was ein Release als Anhang bekommt: fertige Dokumente, Bilder und das Projekt
-ASSETS  := $(BUP) $(VIEWS) $(FIG) $(PDF) $(RAHMEN_A) $(RAHMEN_B) $(KUNDE) $(EINKAUF) $(ETIKETTEN) $(LEGENDE)
+ASSETS  := $(BUP) $(VIEWS) $(FIG) $(KANTEN) $(PDF) $(RAHMEN_A) $(RAHMEN_B) $(KUNDE) $(EINKAUF) $(ETIKETTEN) $(LEGENDE)
 # Muss zu den Maßen oben in docs/vorlagen/etikett.typ passen
 ETIKETT_SEITE := 57.86x64.21mm
 
 .PHONY: all check kunden einkauf etiketten etiketten-drucken refresh clean dist
 
-all: $(BUP) $(VIEWS) $(FIG) $(PDF) $(KUNDE) $(EINKAUF) $(ETIKETTEN) $(LEGENDE)
+all: $(BUP) $(VIEWS) $(FIG) $(KANTEN) $(PDF) $(KUNDE) $(EINKAUF) $(ETIKETTEN) $(LEGENDE)
 
 # Rezept aus dem Generator (Kennzahlen stehen in tools/build_model.py)
 $(RECIPE): tools/build_model.py
@@ -65,8 +66,12 @@ $(SEITE): $(BUP)
 $(FIG): tools/make_fussgehrung.py
 	python3 tools/make_fussgehrung.py $@
 
+# Kantenrundung R3 und Abklebzonen an den Stoßfugen
+$(KANTEN): tools/make_kantenrundung.py
+	python3 tools/make_kantenrundung.py $@
+
 # PDF aus der Typst-Quelle und genau den Bildern, die sie einbindet
-$(PDF): docs/bauanleitung.typ $(ISO) $(SEITE) $(FIG) $(RAHMEN_A) $(RAHMEN_B)
+$(PDF): docs/bauanleitung.typ $(ISO) $(SEITE) $(FIG) $(KANTEN) $(RAHMEN_A) $(RAHMEN_B)
 	typst compile docs/bauanleitung.typ $@
 
 # Kundenunterlagen: zwei bemaßte Rahmenzeichnungen und die Zahlendaten für Typst.
@@ -123,5 +128,5 @@ dist: $(ASSETS)
 	cp $(ASSETS) $(DIST)/
 
 clean:
-	rm -f $(RECIPE) $(BUP) $(VIEWS) $(FIG) $(PDF) $(KUNDENDATEN) $(RAHMEN_A) $(RAHMEN_B) $(KUNDE) $(EINKAUF) $(ETIKETTEN) $(ETIKETTEN_DATEN) $(LEGENDE) $(KUNDEN_STAMP)
+	rm -f $(RECIPE) $(BUP) $(VIEWS) $(FIG) $(KANTEN) $(PDF) $(KUNDENDATEN) $(RAHMEN_A) $(RAHMEN_B) $(KUNDE) $(EINKAUF) $(ETIKETTEN) $(ETIKETTEN_DATEN) $(LEGENDE) $(KUNDEN_STAMP)
 	rm -rf $(DIST)

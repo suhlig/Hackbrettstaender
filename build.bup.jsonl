@@ -23,7 +23,7 @@
 {"tool": "add_text", "arguments": {"point_mm": [0, 0, 800.0], "offset_mm": [0, 0, 250], "text": "Hackbrettständer"}}
 {"tool": "add_text", "arguments": {"point_mm": [0, 0, 800.0], "offset_mm": [0, 0, 185], "text": "Rahmen vorn 484 (breit, tiefer), hinten 400, ineinander klappbar"}}
 {"tool": "add_text", "arguments": {"point_mm": [0, 0, 800.0], "offset_mm": [0, 0, 120], "text": "Auflagen 710 und 800 mm, 320 mm auseinander, Brett 15,7 Grad schräg"}}
-{"tool": "add_text", "arguments": {"point_mm": [0, 0, 800.0], "offset_mm": [0, 0, 55], "text": "Kanten in der Werkstatt R3 gerundet, an Kreuzung und Fugen scharf"}}
+{"tool": "add_text", "arguments": {"point_mm": [0, 0, 800.0], "offset_mm": [0, 0, 55], "text": "Kanten nach dem Verleimen R3 gerundet; 12 mm beiderseits der Fugen, 60 mm um die Kreuzung scharf"}}
 {"tool": "add_text", "arguments": {"point_mm": [0, -141.1800928608245, 0], "offset_mm": [0, -280, -100], "text": "Alles 40 x 18 mm (aus 43 x 19 gehobelt)"}}
 {"tool": "add_text", "arguments": {"point_mm": [0, -141.1800928608245, 0], "offset_mm": [0, -280, -200], "text": "8 x Domino 6 x 40, mittig, 20 mm je Seite"}}
 {"tool": "add_text", "arguments": {"point_mm": [0, 0, 352.95023215206123], "offset_mm": [0, -360, -150], "text": "Kreuzung bei 353 mm, 2 x M8 verschraubt, Kette begrenzt die Öffnung"}}

@@ -53,7 +53,7 @@ Ein faltbarer X-Bock für ein Hackbrett: zwei geschlossene Rahmen aus gehobeltem
   [Querschnitt], [40 × 18 mm, aus 43 × 19 gehobelt],
   [Kreuzung], [353 mm über dem Boden, 2 × Gewindestange M8],
   [Auflagen], [vorn 710, hinten 800 mm, 320 mm auseinander, Brett etwa 15,7° geneigt],
-  [Kanten], [R3 gerundet, an der Kreuzung und den Fugen scharf],
+  [Kanten], [Nach dem Verleimen R3 gerundet; 12 mm beiderseits jeder Fuge und 60 mm um die Kreuzung scharf],
 )
 
 #block(above: 0.9em, below: 0.3em, text(size: 13.5pt, weight: "bold")[Inhalt])
@@ -94,7 +94,7 @@ Produktlinks, Preise und Bestand der Beschläge: `docs/beschlaege-bauhaus.md`. J
 - Oberfräse mit Rundungsfräser *R3*
 - Bohrmaschine, 8,5-mm-Holzbohrer, mindestens 110 mm lang (oder von beiden Seiten bohren)
 - Vier lange Schraubzwingen, Anschlagwinkel, Maßband, Streichmaß, Bleistift
-- Stemmeisen 6–10 mm, Schleifpapier 120/180/240, Öl oder Wachs
+- Feile (halbrund oder fein), Schleifpapier 120/180/240, Öl oder Wachs
 - 13er Schlüssel oder Ratsche für M8
 
 = Zuschnitt
@@ -128,13 +128,13 @@ Die nächsten beiden Seiten zeigen jeden Rahmen in seiner Ebene (true shape) im 
 #pagebreak()
 #figure(
   image("rahmen-a.svg"),
-  caption: [Rahmen A (hinten) in seiner Ebene, Maßstab 1:6. Gestrichelt die vier Domino-Taschen; oben sitzen sie in Holm und Traverse, unten in Holm und Riegel. Gezeigt ist der flache Rahmen vor dem Gehrungsschnitt.],
+  caption: [Rahmen A (hinten) in seiner Ebene, Maßstab 1:6. Gestrichelt die vier Domino-Taschen; oben sitzen sie in Holm und Traverse, unten in Holm und Riegel. Rot markiert sind die Zonen, die nach dem Verleimen scharf bleiben und vor dem Fräsen abgeklebt werden. Gezeigt ist der flache Rahmen vor dem Gehrungsschnitt.],
 )
 
 #pagebreak()
 #figure(
   image("rahmen-b.svg"),
-  caption: [Rahmen B (vorn) in seiner Ebene, Maßstab 1:6. Die beiden Klötze 40 × 40 mm liegen hinter den Holmen unter der oberen Traverse. Die untere Strebe sitzt hier 148 mm über dem Fuß, im aufgestellten Ständer 120 mm über dem Boden.],
+  caption: [Rahmen B (vorn) in seiner Ebene, Maßstab 1:6. Die beiden Klötze 40 × 40 mm liegen hinter den Holmen unter der oberen Traverse. Die untere Strebe sitzt hier 148 mm über dem Fuß, im aufgestellten Ständer 120 mm über dem Boden. Rot markiert sind die nach dem Verleimen scharf bleibenden Zonen.],
 )
 
 = Ecken: Dominos
@@ -179,42 +179,6 @@ Kontrolle: Beide Rahmen aufstellen; jeder muss satt und ohne Kippeln auf der Ban
   Warum die Strebe hochsitzt: Auf einer langen Kante liegt kein Boden satt, irgendwo hebt immer eine Unebenheit den ganzen Rahmen an. Mit vier kurzen Füßen an den Ecken steht der Ständer wie ein Stuhl; ein Restkippeln gleichen vier Filzgleiter aus. Außerdem liegt die Strebe nicht im Wasser und nicht im Schmutz.
 ]
 
-= Kanten runden
-
-Gerundet wird mit *R3* auf allen Längskanten – ein Fräser für alles. Auf der 18-mm-Fläche bleiben 12 mm flach, auf der 40-mm-Fläche 34 mm; für die Auflagefläche des Bretts ist das reichlich, und eine zweite Radiusgröße bringt keinen Gewinn, sondern nur eine zweite Einstellung.
-
-#table(
-  columns: (1.3fr, 1fr),
-  inset: (x: 6pt, y: 3pt),
-  stroke: 0.4pt + luma(180),
-  table.header([*Kante*], [*Behandlung*]),
-  [Alle Längskanten aller acht Teile], [R3, in zwei leichten Durchgängen],
-  [Ausgenommen: die unten abgeklebten Zonen], [scharf lassen, nur entgraten],
-)
-
-#hinweis[
-  *Nicht abrunden – vor dem Fräsen abkleben.* Diese drei Zonen bleiben scharf:
-
-  - *12 mm vor jeder Stoßfuge*, an jedem Bauteil, das dort endet: die Rundung vorher auslaufen lassen. Die Stoßflächen bleiben voll für den Leim, die Fugenlinie messerscharf.
-  - *Je Holm die beiden Längskanten der Innenfläche* (zeigen zur Standmitte), *60 mm um die Kreuzung*, also 30 mm nach jeder Seite: dort liegt später die Kunststoffscheibe im 2-mm-Spalt; eine Rundung würde sie auf die Wölbung setzen.
-  - *Die Gehrungsflächen der Füße*: sie stehen auf dem Boden, nur entgraten.
-
-  Zum Abkleben die Bandkante auf die Anrisslinie kleben: 12 mm vom Bauteilende bzw. 30 mm beiderseits der Kreuzungsmitte. Nach dem Fräsen das Band abziehen und die freigelegte Kante mit 180er Papier nur entgraten.
-]
-
-#figure(
-  image("seite.png", width: 58%),
-  caption: [Der Ständer von der Seite: Kreuzung bei 353 mm, Auflagen 320 mm auseinander. Am Holm bleibt die Innenkante 60 mm um die Kreuzung scharf.],
-)
-
-Warum die Ausnahme an der Kreuzung: Die Kunststoffscheibe ist 17 mm groß, die Flächen im Spalt sind 18 mm breit, und weil die Holme im 46°-Winkel zusammentreffen, muss die Scheibe in die Schnittfläche zweier 18-mm-Bänder passen. Da bleibt 0,5 mm Luft je Seite. Eine 3-mm-Rundung nimmt 6 mm weg; die Scheibe läge dann auf der Wölbung statt auf der Fläche und würde beim Klappen als Keil wirken.
-
-Die Rundung vor dem Verleimen zu fräsen hat einen Grund: An die Innenwinkel der Rahmenöffnung kommt der Fräser nach dem Zusammenbau nicht heran – das Lager erreicht die Ecke nicht, bevor der Fräser in das querstehende Teil schneidet. Außen ließe sich ein verleimter Rahmen zwar abfahren, aber die Fugen sollen scharf bleiben.
-
-#hinweis[
-  Die Bilder in dieser Anleitung zeigen die Teile mit scharfen Kanten. Das Modell enthält die acht Domino-Taschen; an einem so ausgearbeiteten Brett lassen sich keine Fräserprofile mehr auswerten, deshalb ist R3 dort nicht eingezeichnet. Gebaut wird trotzdem gerundet, so wie hier beschrieben.
-]
-
 = Verleimen
 
 Vorher alle Teile mit 120er und 180er Papier schleifen; an die Stoßflächen kommt kein Öl, dort muss der Leim auf blankem Holz sitzen.
@@ -225,9 +189,50 @@ Vorher alle Teile mit 120er und 180er Papier schleifen; an die Stoßflächen kom
 + Diagonalen kontrollieren: A 953 mm, B 955 mm. Einmal verzogen bleibt verzogen – das ist der Moment, in dem es noch zu richten ist.
 + Leimreste mit dem feuchten Lappen abnehmen, Zwingen mindestens 30 Minuten, besser eine Stunde sitzen lassen.
 
-= Ecken nachziehen
+= Kanten runden
 
-An jeder Ecke liegen 12 mm, an denen die Rundung ausgelaufen ist. Mit dem Stemmeisen von der Fuge zur Rundung hin nachschneiden und mit 180er Papier beischleifen, sodass die Rundung ohne Absatz in die Ecke läuft. Das ist Sichtarbeit, kein Maß.
+Gerundet wird *nach dem Verleimen*, mit *R3* auf allen Längskanten – ein Fräser für alles. Der Rahmen liegt flach auf der Werkbank; die Längskanten laufen in einem Zug an der Führung entlang. Auf der 18-mm-Fläche bleiben 12 mm flach (18 − 2 × 3), auf der 40-mm-Fläche 34 mm (40 − 2 × 3); für die Auflagefläche des Bretts ist das reichlich, und eine zweite Radiusgröße bringt keinen Gewinn, sondern nur eine zweite Einstellung.
+
+#table(
+  columns: (1.3fr, 1fr),
+  inset: (x: 6pt, y: 3pt),
+  stroke: 0.4pt + luma(180),
+  table.header([*Kante*], [*Behandlung*]),
+  [Alle Längskanten aller acht Teile], [R3, in zwei leichten Durchgängen],
+  [Ausgenommen: die drei unten abgeklebten Zonen], [scharf lassen, nur entgraten],
+)
+
+#hinweis[
+  *Nicht abrunden – vor dem Fräsen abkleben.* Diese drei Zonen bleiben scharf:
+
+  - *12 mm beiderseits jeder Stoßfuge*, an jeder Kante, die dort endet oder über die Fuge läuft: dort abkleben, damit der Fräser nicht in die Fugenlinie schneidet. Die Fuge bleibt messerscharf und voll.
+  - *Je Holm die beiden Längskanten der Innenfläche* (zeigen zur Standmitte), *60 mm um die Kreuzung*, also 30 mm nach jeder Seite: die Kunststoffscheibe (17 mm) liegt im 2-mm-Spalt auf 18-mm-Flächen; eine 3-mm-Rundung nimmt 6 mm weg, die Scheibe läge auf der Wölbung und wirkte beim Klappen als Keil.
+  - *Die Gehrungsflächen der Füße*: sie stehen auf dem Boden und sollen voll aufliegen, nur entgraten.
+
+  Zum Abkleben die Bandkante auf die Anrisslinie kleben: 12 mm von jeder Stoßfuge (bei einer Kante, die über die Fuge läuft, auf beiden Seiten) bzw. 30 mm beiderseits der Kreuzungsmitte. Nach dem Fräsen das Band abziehen und die freigelegte Kante mit 180er Papier nur entgraten.
+]
+
+#figure(
+  image("kantenrundung.png", width: 100%),
+  caption: [Kantenrundung R3 nach dem Verleimen. Links: An der Stoßfuge sind 12 mm beiderseits abgeklebt und bleiben scharf; die Längskanten davor und danach laufen mit R3 durch. Rechts: In der Ecke erreicht der Fräser nicht den letzten Winkel; dort mit Feile und Schleifpapier nachhelfen. Rot: abkleben und scharf lassen. Dunkel: R3 gerundet.],
+)
+
+#figure(
+  image("seite.png", width: 58%),
+  caption: [Der Ständer von der Seite: Kreuzung bei 353 mm, Auflagen 320 mm auseinander. Am Holm bleibt die Innenkante 60 mm um die Kreuzung scharf.],
+)
+
+Warum die Ausnahme an der Kreuzung: Die Kunststoffscheibe ist 17 mm groß, die Flächen im Spalt sind 18 mm breit, und weil die Holme im 46°-Winkel zusammentreffen, muss die Scheibe in die Schnittfläche zweier 18-mm-Bänder passen. Da bleibt 0,5 mm Luft je Seite. Eine 3-mm-Rundung nimmt 6 mm weg; die Scheibe läge dann auf der Wölbung statt auf der Fläche und würde beim Klappen als Keil wirken.
+
+Die Rundung wird nach dem Verleimen gefräst: Der Rahmen liegt geschlossen auf der Werkbank, die abgeklebten Zonen halten den Fräser von den Fugen, der Kreuzung und den Fußflächen fern. In den Ecken erreicht der Fräser nicht den letzten Winkel; dort wird mit einer Feile und 180er Schleifpapier nachgeholfen (nächster Abschnitt).
+
+#hinweis[
+  Die 3D-Ansichten und das Modell zeigen die Teile mit scharfen Kanten. Das Modell enthält die acht Domino-Taschen; an einem so ausgearbeiteten Brett lassen sich keine Fräserprofile mehr auswerten, deshalb ist R3 dort nicht eingezeichnet. Gebaut wird trotzdem gerundet, wie hier beschrieben und in der Detailzeichnung gezeigt.
+]
+
+= Ecken nacharbeiten
+
+Der Fräser erreicht in den Ecken nicht den letzten Winkel. Dort mit einer Feile und 180er Schleifpapier nacharbeiten, sodass die Rundung ohne Absatz in die Ecke läuft. Das ist Sichtarbeit, kein Maß.
 
 = Kreuzung bohren
 
@@ -320,7 +325,7 @@ Den Haken der Kette aushängen, dann Rahmen A um die beiden Bolzen in die Öffnu
   [Untere Streben], [hinten UK 80 mm über dem Fuß, vorn UK 148 mm (im Ständer 120 mm über dem Boden)],
   [Füße], [die unteren Holmenden, vorn 24° / hinten 22° gesägt (Rahmenneigung 24,3°/21,8°), etwa 40 × 20 mm Auflage],
   [Standfläche], [rund 370 mm tief, vier Füße],
-  [Kanten], [R3, an der Kreuzung und den Fugen scharf],
+  [Kanten], [Nach dem Verleimen R3; 12 mm beiderseits der Fugen und 60 mm um die Kreuzung scharf],
 )
 
 == Quellen

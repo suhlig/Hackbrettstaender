@@ -36,7 +36,7 @@ Die vordere Auflage (Klotz-Oberkante) liegt 710 mm, die hintere 800 mm über dem
 | Füße | die unteren Holmenden, vorn 24° / hinten 22° gesägt (Rahmenneigung 24,3°/21,8°), Auflage etwa 40 × 20 mm |
 | Untere Streben | Unterkante hinten 80 mm über dem Fuß, vorn 148 mm (im Ständer 120 mm über dem Boden) |
 | Standfläche | rund 370 mm tief, vier Füße |
-| Kanten | R3 gerundet, an der Kreuzung und den Fugen scharf |
+| Kanten | Nach dem Verleimen R3 gerundet; 12 mm beiderseits jeder Fuge und 60 mm um die Kreuzung scharf (abkleben) |
 | Öffnung begrenzen | Kette mit Haken, in Gliedern verstellbar |
 
 ## Holzton
@@ -258,6 +258,6 @@ Der Workflow räumt vorher mit `make clean` auf und lässt alles neu entstehen, 
 - Die Maße sind auf das konkrete Instrument ausgelegt (Rahmenbreiten 484/400, Auflagen 710/800, Abstand 320). Passt ein anderes Hackbrett nicht, die Konstanten in `tools/build_model.py` anpassen und neu bauen.
 - Die Ecken sind als stumpfer Stoß mit Domino 6 × 40 mm modelliert. Weil das CLI die Verbindung noch nicht anbietet, trägt `tools/add_dominoes.py` sie ein; nach jedem Neubau aus dem Rezept muss das Skript laufen.
 - Die vordere Auflage sitzt auf zwei Klötzen 40 × 40, die innen (hinten) an den Holmen unter der oberen Traverse leimen. Der obere Riegel bildet dabei eine 40 mm hohe Lippe vor dem Instrument; das Brett liegt auf den Klötzen dahinter auf.
-- Die Kantenrundung ist **nicht** im Modell: Sobald eine Domino-Tasche im Brett sitzt, wertet BenchUp an diesem Brett keine Fräserprofile mehr aus und meldet es als nicht geschlossenen Körper. Das Modell zeigt die Bretter deshalb mit scharfen Kanten; R3 wird in der Werkstatt gefräst und steht in der Anleitung. An der Kreuzung und an den Stoßfugen bleibt es scharf.
+- Die Kantenrundung ist **nicht** im Modell: Sobald eine Domino-Tasche im Brett sitzt, wertet BenchUp an diesem Brett keine Fräserprofile mehr aus und meldet es als nicht geschlossenen Körper. Das Modell zeigt die Bretter deshalb mit scharfen Kanten; R3 wird nach dem Verleimen in der Werkstatt gefräst und steht in der Anleitung. Wie die Abklebzonen liegen, zeigt `docs/kantenrundung.png`; die Rahmenzeichnungen markieren sie rot. An der Kreuzung und an den Stoßfugen bleibt es scharf.
 - Bildtexturen kann BenchUp nicht auf Materialien legen; die Bretter tragen deshalb den aus der Textur entnommenen Farbton statt der Maserung.
 - Die Fußgehrung ist im Modell nicht enthalten: Die Holme enden dort rechtwinklig, ihre Ecken reichen vorn etwa 15 mm, hinten etwa 7 mm unter die Bodenlinie. Auf der Werkbank werden die unteren Holmenden auf Gehrung angeschnitten (Sägeblatt vorn 24°, hinten 22°; rechnerisch 24,3°/21,8°), sodass eine etwa 40 × 20 mm große waagerechte Fläche aufliegt.
