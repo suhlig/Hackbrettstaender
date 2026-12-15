@@ -18,12 +18,16 @@ Kennzahlen (alles mm):
       hinten auf der Oberkante des hinteren Rahmens.
   AUFLAGE_ABSTAND
       Waagerechter Abstand zwischen vorderer und hinterer Auflage.
-  FUSS_UEBERSTAND
-      Wie weit die Füße je Seite ÜBER die Auflagen hinausstehen.
-      0  -> Füße senkrecht unter den Auflagen; die Rahmen sind die
-            Diagonalen des Rechtecks (Kreuzung fast in Stilmitte, ~376 mm).
-      >0 -> Füße weiter außen: flacherer Winkel, breitere/kippsicherere
-            Standfläche, Kreuzung wandert nach oben.
+  STAND_BREITE
+      Äußere Breite der Standfläche auf dem Boden; zugleich die
+      Außenbreite von Rahmen B. Rahmen A bleibt schmaler, damit er beim
+      Klappen in B hineinpasst.
+  SEITENVORGABE / STAND_TIEFE / LOCH_HOEHE / LOCH_ABSTAND_VORN / _HINTEN
+      Seitenansicht: Äußere Standflächentiefe auf dem Boden, Höhe des
+      Bolzenlochs über dem Boden und Abstand des Lochs entlang der Holme
+      ab Mitte Fußgehrung. Diese vier Maße hängen über die Fußstellung
+      zusammen; SEITENVORGABE bestimmt, welches vorgegeben wird.
+      Füße weiter außen (tiefer) -> flachere Rahmen, höhere Kreuzung.
 
 Die Auflagen sind die Stellschraube: sie legen die Rahmenneigung und damit
 auch die Gelenk-(Bolzen-)Höhe fest.
@@ -37,11 +41,25 @@ import json
 AUFLAGE_VORN = 710.0      # Klotz-Oberkante
 AUFLAGE_HINTEN = 800.0    # Oberkante hinterer Rahmen
 AUFLAGE_ABSTAND = 320.0   # waagerecht
-FUSS_UEBERSTAND = 0.0     # 0 = Füße unter den Auflagen (Option B)
+
+# Standfläche auf dem Boden: Breite = Außenbreite Rahmen B, Tiefe = äußere
+# Fußspannweite. Die Tiefe ist mit der Bolzenlage gekoppelt (siehe unten).
+STAND_BREITE = 484.0
+
+# Seitenansicht: genau eine Vorgabe wählen; die übrigen drei Maße folgen.
+#   "stand_tiefe"          STAND_TIEFE (äußere Fußspannweite auf dem Boden)
+#   "loch_hoehe"           LOCH_HOEHE (Bolzenloch waagerecht über dem Boden)
+#   "loch_abstand_vorn"    LOCH_ABSTAND_VORN (Rahmen B, ab Mitte Fußgehrung)
+#   "loch_abstand_hinten"  LOCH_ABSTAND_HINTEN (Rahmen A, ab Mitte Fußgehrung)
+SEITENVORGABE = "stand_tiefe"
+STAND_TIEFE = 319.82      # entspricht dem bisherigen Fußversatz 0
+LOCH_HOEHE = 352.95
+LOCH_ABSTAND_VORN = 387.14
+LOCH_ABSTAND_HINTEN = 380.14
 
 MATERIAL_STAERKE = 18.0   # aus 19 mm gehobelt
 MATERIAL_BREITE = 40.0    # aus 43 mm gehobelt
-RAHMEN_VORN_BREITE = 484.0
+RAHMEN_VORN_BREITE = STAND_BREITE
 RAHMEN_HINTEN_BREITE = 400.0
 RIEGEL_UNTEN_HOEHE = 80.0  # lokale Unterkante der Strebe von Rahmen B über dem Fuß
 RIEGEL_LICHT_VORN = 120.0  # lichte Höhe unter der Strebe von Rahmen A (unten vorn) über dem Boden
@@ -89,30 +107,25 @@ def schnittpunkt(p, u, q, v):
     return (p[0] + t * u[0], p[1] + t * u[1])
 
 
-def riegel_licht_z(th: float, tz: float, licht: float) -> float:
-    """Lokale Unterkante einer Strebe, die im um `th` gedrehten Rahmen
-    `licht` mm über dem Boden liegt.
+def _fuss_intervall(ty: float, tz: float, th: float) -> tuple[float, float]:
+    """Schnitt der Holmflanken mit dem Boden (z = 0) im Seitenriss."""
+    center = ty + tz * math.tan(th)
+    half = (bt / 2) / math.cos(th)
+    return center - half, center + half
 
-    Die tiefste Kante liegt je nach Neigung vorn oder hinten:
-    z_welt = tz + min(y * sin(th)) + z_lokal * cos(th), y = ±bt/2.
+
+def seitenriss(e: float) -> dict[str, float]:
+    """Komplette Seitenansicht für den symmetrischen Fußversatz e.
+
+    Liefert Winkel, Rahmenhöhen und Verschiebungen, die Auflagepunkte, die
+    äußere Standflächentiefe und die Bolzenlage (über dem Boden und entlang
+    beider Holme ab Mitte Fußgehrung).
     """
-    return (licht - tz + (bt / 2) * abs(math.sin(th))) / math.cos(th)
-
-
-def vordere_riegel_hoehe() -> float:
-    """Lokale Unterkante der Strebe von Rahmen A (unten vorn) für RIEGEL_LICHT_VORN."""
-    th_r, _, _, tz_r = rahmen_kennzahlen(
-        AUFLAGE_ABSTAND, AUFLAGE_HINTEN, -FUSS_UEBERSTAND, 0.0)
-    return riegel_licht_z(th_r, tz_r, RIEGEL_LICHT_VORN)
-
-
-def main() -> None:
     D = AUFLAGE_ABSTAND
-    E = FUSS_UEBERSTAND
     # Vorderer Rahmen trägt die vordere Auflage (Klotz), sein Fuß steht hinten;
-    # hinterer Rahmen trägt die Auflage bei x=D, sein Fuß steht vorn.
-    th_f, H_f, ty_f, tz_f = rahmen_kennzahlen(0.0, AUFLAGE_VORN, D + E, KLOTZ)
-    th_r, H_r, ty_r, tz_r = rahmen_kennzahlen(D, AUFLAGE_HINTEN, -E, 0.0)
+    # hinterer Rahmen trägt die Auflage bei x = D, sein Fuß steht vorn.
+    th_f, H_f, ty_f, tz_f = rahmen_kennzahlen(0.0, AUFLAGE_VORN, D + e, KLOTZ)
+    th_r, H_r, ty_r, tz_r = rahmen_kennzahlen(D, AUFLAGE_HINTEN, -e, 0.0)
 
     # Der Klotz sitzt eine halbe Brettdicke hinter der Rahmenmitte (Oberkante
     # bei lokalem y = +bt). Damit die Auflage trotzdem auf dem Sollmaß bleibt,
@@ -123,7 +136,7 @@ def main() -> None:
     uf = (-math.sin(th_f), math.cos(th_f))
     ur = (-math.sin(th_r), math.cos(th_r))
     cx, cz = schnittpunkt((ty_f, tz_f), uf, (ty_r, tz_r), ur)
-    shift = -cx  # Kreuzung auf Y=0 legen
+    shift = -cx  # Kreuzung auf Y = 0 legen
     ty_f += shift
     ty_r += shift
 
@@ -132,6 +145,112 @@ def main() -> None:
     z_auflage = tz_f + bt * math.sin(th_f) + (H_f - bw) * math.cos(th_f)
     y_hinten = ty_r - H_r * math.sin(th_r)
     z_hinten = tz_r + H_r * math.cos(th_r)
+
+    fuss_vorn = _fuss_intervall(ty_f, tz_f, th_f)
+    fuss_hinten = _fuss_intervall(ty_r, tz_r, th_r)
+    stand_tiefe = (
+        max(fuss_vorn[1], fuss_hinten[1])
+        - min(fuss_vorn[0], fuss_hinten[0])
+    )
+
+    return {
+        "e": e,
+        "th_f": th_f, "H_f": H_f, "ty_f": ty_f, "tz_f": tz_f,
+        "th_r": th_r, "H_r": H_r, "ty_r": ty_r, "tz_r": tz_r,
+        "y_auflage": y_auflage, "z_auflage": z_auflage,
+        "y_hinten": y_hinten, "z_hinten": z_hinten,
+        "kreuzung_z": cz,
+        "stand_tiefe": stand_tiefe,
+        "loch_hoehe": cz,
+        "loch_abstand_vorn": cz / math.cos(th_f),
+        "loch_abstand_hinten": cz / math.cos(th_r),
+    }
+
+
+def fussversatz() -> float:
+    """Fußversatz E, der zur gewählten SEITENVORGABE passt."""
+    messungen = {
+        "stand_tiefe": lambda r: r["stand_tiefe"],
+        "loch_hoehe": lambda r: r["loch_hoehe"],
+        "loch_abstand_vorn": lambda r: r["loch_abstand_vorn"],
+        "loch_abstand_hinten": lambda r: r["loch_abstand_hinten"],
+    }
+    ziele = {
+        "stand_tiefe": STAND_TIEFE,
+        "loch_hoehe": LOCH_HOEHE,
+        "loch_abstand_vorn": LOCH_ABSTAND_VORN,
+        "loch_abstand_hinten": LOCH_ABSTAND_HINTEN,
+    }
+    if SEITENVORGABE not in messungen:
+        raise ValueError(f"Unbekannte SEITENVORGABE: {SEITENVORGABE!r}")
+    messwert = messungen[SEITENVORGABE]
+    ziel = ziele[SEITENVORGABE]
+
+    def f(e: float) -> float:
+        return messwert(seitenriss(e)) - ziel
+
+    if abs(f(0.0)) < 0.005:
+        return 0.0
+
+    # Alle vier Maße wachsen monoton mit E.
+    if f(0.0) < 0.0:
+        lo, hi = 0.0, 10.0
+        for _ in range(60):
+            if f(hi) >= 0.0:
+                break
+            lo, hi = hi, hi * 2 + 10.0
+        else:
+            raise ValueError("SEITENVORGABE nicht erreichbar (zu groß)")
+    else:
+        lo, hi = -10.0, 0.0
+        for _ in range(60):
+            if f(lo) <= 0.0:
+                break
+            lo, hi = lo * 2 - 10.0, lo
+        else:
+            raise ValueError("SEITENVORGABE nicht erreichbar (zu klein)")
+
+    for _ in range(80):
+        mid = (lo + hi) / 2
+        if f(mid) < 0.0:
+            lo = mid
+        else:
+            hi = mid
+    return (lo + hi) / 2
+
+
+def riegel_licht_z(th: float, tz: float, licht: float) -> float:
+    """Lokale Unterkante einer Strebe, die im um `th` gedrehten Rahmen
+    `licht` mm über dem Boden liegt.
+
+    Die tiefste Kante liegt je nach Neigung vorn oder hinten:
+    z_welt = tz + min(y * sin(th)) + z_lokal * cos(th), y = ±bt/2.
+    """
+    return (licht - tz + (bt / 2) * abs(math.sin(th))) / math.cos(th)
+
+
+def vordere_riegel_hoehe(e: float | None = None) -> float:
+    """Lokale Unterkante der Strebe von Rahmen A (unten vorn) für RIEGEL_LICHT_VORN."""
+    if e is None:
+        e = fussversatz()
+    th_r, _, _, tz_r = rahmen_kennzahlen(
+        AUFLAGE_ABSTAND, AUFLAGE_HINTEN, -e, 0.0)
+    return riegel_licht_z(th_r, tz_r, RIEGEL_LICHT_VORN)
+
+
+def main() -> None:
+    e = fussversatz()
+    riss = seitenriss(e)
+    th_f, H_f, ty_f, tz_f = (
+        riss["th_f"], riss["H_f"], riss["ty_f"], riss["tz_f"])
+    th_r, H_r, ty_r, tz_r = (
+        riss["th_r"], riss["H_r"], riss["ty_r"], riss["tz_r"])
+    y_auflage = riss["y_auflage"]
+    z_auflage = riss["z_auflage"]
+    y_hinten = riss["y_hinten"]
+    z_hinten = riss["z_hinten"]
+    cz = riss["kreuzung_z"]
+
     y_vorn = y_auflage
     abstand_ist = y_hinten - y_auflage
     neigung = math.degrees(math.atan2(z_hinten - z_auflage, abstand_ist))
@@ -175,7 +294,7 @@ def main() -> None:
     board("A Holm links", -hw, -bt / 2, 0, bw, bt, H_r - bw + 0.2, "z")
     board("A Holm rechts", hw - bw, -bt / 2, 0, bw, bt, H_r - bw + 0.2, "z")
     board("A Traverse oben", -hw, -bt / 2, H_r - bw, W, bt, bw, "x")
-    board("A Riegel unten", -(hw - bw + UEBERDECKUNG_UNTEN), -bt / 2, vordere_riegel_hoehe(),
+    board("A Riegel unten", -(hw - bw + UEBERDECKUNG_UNTEN), -bt / 2, vordere_riegel_hoehe(e),
           W - 2 * bw + 2 * UEBERDECKUNG_UNTEN, bt, bw, "x")
     add("group", ids=["$9.created", "$10.created", "$11.created", "$12.created"],
         name="Rahmen A hinten (schmal, hoeher)", component=False)

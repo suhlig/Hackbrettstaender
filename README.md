@@ -157,11 +157,12 @@ Rahmen A um die beiden Bolzen in die Öffnung von Rahmen B drehen. Es wird nicht
 
 Alle Maße rechnet `tools/build_model.py` aus wenigen Kennzahlen und schreibt daraus das Rezept `build.bup.jsonl`; wer etwas ändern will, ändert die Konstanten oben im Skript und baut die Datei neu (siehe unten). Die wichtigsten Stellschrauben:
 
-- **Auflagen:** `AUFLAGE_VORN`, `AUFLAGE_HINTEN` und `AUFLAGE_ABSTAND` legen die drei Kernmaße fest; Neigung und Kreuzungshöhe folgen daraus.
-- **Neigung/Fußstellung:** `FUSS_UEBERSTAND` verschiebt die Füße nach außen. 0 setzt sie senkrecht unter die Auflagen (kompakt, Kreuzung fast in Holmmitte); größer wird der Ständer flacher, tiefer und standsicherer, die Kreuzung wandert nach oben.
+- **Auflagen:** `AUFLAGE_VORN`, `AUFLAGE_HINTEN` und `AUFLAGE_ABSTAND` legen die drei Kernmaße fest; Neigung, Kreuzungshöhe und Standflächentiefe folgen daraus.
+- **Standfläche:** `STAND_BREITE` ist die äußere Breite der Standfläche und zugleich die Außenbreite von Rahmen B; Rahmen A bleibt schmaler, damit er hineinklappt. `STAND_TIEFE` ist die äußere Fußspannweite auf dem Boden (nicht die 369 mm Gesamttiefe des Stellmaßes).
+- **Seitenansicht koppeln:** `SEITENVORGABE` wählt, welches der vier gekoppelten Maße vorgegeben wird: `"stand_tiefe"` (`STAND_TIEFE`), `"loch_hoehe"` (`LOCH_HOEHE`), `"loch_abstand_vorn"` (`LOCH_ABSTAND_VORN`) oder `"loch_abstand_hinten"` (`LOCH_ABSTAND_HINTEN`). Die anderen drei und der Fußversatz folgen automatisch. Füße weiter außen bedeuten flachere Rahmen, höhere Kreuzung/Bohrung und längere Lochabstände; Rahmenhöhen, Sägeblattwinkel, lokale Riegelunterkanten und die 60-mm-Kreuzungszone ändern sich mit. Die 386/381 mm im Aufriss sind gerundet; das Modell rechnet mit den exakten Winkeln etwa 387/380 mm.
 - **Fußraum:** `RIEGEL_LICHT_VORN` setzt die lichte Höhe unter der unteren Strebe von Rahmen A (unten vorn; Standard 120 mm über dem Boden). Die Strebe von Rahmen B bleibt bei `RIEGEL_UNTEN_HOEHE` (80 mm über dem Fuß).
 - **Brettbreite:** Rahmen B etwa 80–100 mm schmaler wählen als das Instrument, damit es seitlich nicht übersteht.
-- **Material:** `MATERIAL_STAERKE` und `MATERIAL_BREITE` (fertig gehobelt) sowie `RAHMEN_VORN_BREITE` / `RAHMEN_HINTEN_BREITE`.
+- **Material:** `MATERIAL_STAERKE` und `MATERIAL_BREITE` (fertig gehobelt) sowie `RAHMEN_HINTEN_BREITE`.
 
 ## Dateien
 

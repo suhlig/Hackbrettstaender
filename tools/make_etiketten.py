@@ -26,6 +26,7 @@ from build_model import (
     AUFLAGE_HINTEN,
     AUFLAGE_VORN,
     KLOTZ,
+    fussversatz,
     rahmen_kennzahlen,
 )
 from make_kundenunterlagen import frames, parts_for
@@ -40,10 +41,13 @@ def saegeblattwinkel(key: str) -> int:
     Die Neigung des Rahmens gegen die Senkrechte ist zugleich der Winkel, um
     den das Sägeblatt für die Fußgehrung geschwenkt wird: vorn 24°, hinten 22°.
     """
+    e = fussversatz()
     if key == "A":
-        theta, *_ = rahmen_kennzahlen(AUFLAGE_ABSTAND, AUFLAGE_HINTEN, 0.0, 0.0)
+        theta, *_ = rahmen_kennzahlen(
+            AUFLAGE_ABSTAND, AUFLAGE_HINTEN, -e, 0.0)
     else:
-        theta, *_ = rahmen_kennzahlen(0.0, AUFLAGE_VORN, AUFLAGE_ABSTAND, KLOTZ)
+        theta, *_ = rahmen_kennzahlen(
+            0.0, AUFLAGE_VORN, AUFLAGE_ABSTAND + e, KLOTZ)
     return round(abs(math.degrees(theta)))
 
 

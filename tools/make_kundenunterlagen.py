@@ -30,7 +30,6 @@ from build_model import (
     AUFLAGE_ABSTAND,
     AUFLAGE_HINTEN,
     AUFLAGE_VORN,
-    FUSS_UEBERSTAND,
     KLOTZ,
     MATERIAL_BREITE,
     MATERIAL_STAERKE,
@@ -38,6 +37,7 @@ from build_model import (
     RAHMEN_VORN_BREITE,
     RIEGEL_LICHT_VORN,
     RIEGEL_UNTEN_HOEHE,
+    fussversatz,
     rahmen_kennzahlen,
     schnittpunkt,
     vordere_riegel_hoehe,
@@ -132,7 +132,7 @@ def num(value: float) -> str:
 
 
 def frames() -> list[dict]:
-    E = FUSS_UEBERSTAND
+    E = fussversatz()
     bt = MATERIAL_STAERKE
     th_f, h_vorn, ty_f, tz_f = rahmen_kennzahlen(
         0.0, AUFLAGE_VORN, AUFLAGE_ABSTAND + E, KLOTZ
