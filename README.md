@@ -100,6 +100,8 @@ Eine Schlossschraube wäre die naheliegende Alternative, weil ihr Kopf das Verdr
 
 `docs/kundenzeichnung.pdf` enthält die beiden Rahmen in ihrer Ebene, bemaßt im Maßstab 1:6, die Stückliste, die Beschläge und die Materialkosten. Die Zeichnungen sind `docs/rahmen-a.svg` und `docs/rahmen-b.svg`; erzeugt werden sie zusammen mit `docs/kunden-daten.typ` von `tools/make_kundenunterlagen.py` aus denselben Kennzahlen wie das Modell (`tools/build_model.py`) und den vorhandenen Bauhaus-Listen. `make kunden` baut alles neu.
 
+`docs/aufriss-1zu1.pdf` ist der 1:1-Aufriss der Seitenansicht (X-Bock) für die Werkstatt: 16 A4-Kacheln in einem 4 × 4-Raster mit 16 mm Überlappung, Kachelnummern, grünen Passkreuzen und einem 200-mm-Kontrollmaß, dazu ein Übersichtsblatt mit Kachelplan und Hinweisen. Gedruckt wird auf A4 mit 100 % / „Tatsächliche Größe“; die Kacheln werden an der gestrichelten Trimmlinie auf 184 × 256 mm beschnitten und an den Passkreuzen deckungsgleich übereinandergelegt. Die Geometrie entspricht der Vorlage `tmp/hackbrettstaender-seite.svg`; erzeugt wird das PDF von `tools/make_aufriss.py` (SVGs und Typst-Datei) und `typst`. `make aufriss` baut es neu.
+
 | Aufgabe | BenchUp | Wo es für das Kundendokument herkommt |
 |---|---|---|
 | Stückliste | `get_cut_list` gruppiert gleiche Teile und zählt sie; die Längen enthalten die Überdeckung der Verbindungen (A Holm 825,4 statt 825 mm, untere Streben 405,4/321,4 statt 404/320 mm) | Fertigmaße aus `tools/build_model.py` |
@@ -186,6 +188,7 @@ Alle Maße rechnet `tools/build_model.py` aus wenigen Kennzahlen und schreibt da
 | `docs/bauanleitung.pdf` | Bauanleitung für die Werkstatt, für A4 ausgedruckt |
 | `docs/bauanleitung.typ` | Quelle der Anleitung, mit `typst compile docs/bauanleitung.typ` neu gebaut |
 | `docs/kundenzeichnung.pdf` | Zeichnungen, Stückliste und Materialkosten für den Kunden |
+| `docs/aufriss-1zu1.pdf` | 1:1-Aufriss der Seitenansicht als 16 A4-Kacheln mit Passmarken und 200-mm-Kontrollmaß |
 | `docs/kundenzeichnung.typ` | Quelle des Kundendokuments |
 | `docs/vorlagen/briefkopf.typ` | Gemeinsame Kopf-/Fußzeile und Seiteneinrichtung für die PDFs |
 | `docs/rahmen-a.svg`, `docs/rahmen-b.svg` | bemaßte Rahmenzeichnungen 1:6, aus dem Modell erzeugt |

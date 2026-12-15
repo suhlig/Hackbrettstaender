@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="210.0mm" height="297.0mm" viewBox="0 0 210.0 297.0">
+  <rect x="0" y="0" width="210.0" height="297.0" fill="#ffffff"/>
+  <text x="14" y="22" font-family="IBM Plex Sans" font-size="7" font-weight="700" fill="#2b2b2b">Hackbrettständer — Aufriss 1:1 für die Werkstatt</text><text x="14" y="29.5" font-family="IBM Plex Sans" font-size="3.1" fill="#5c5c5c">Seitenansicht (X-Bock) · 16 A4-Kacheln (4 × 4) · Überlappung 16 mm · Blatt 0: Übersicht, nicht Teil des 1:1-Risses</text><line x1="14" y1="33.5" x2="192" y2="33.5" stroke="#bbbbbb" stroke-width="0.3"/>
+  <text x="14.0" y="38.0" font-family="IBM Plex Sans" font-size="3.6" font-weight="700" fill="#2b2b2b">Kachelplan (Reihen von oben, Spalten von links)</text>
+  <rect x="14.0" y="42.0" width="24.0" height="16.0" fill="#f4f1ec" stroke="#2b2b2b" stroke-width="0.35"/><text x="26.0" y="51.2" font-family="IBM Plex Sans" font-size="4" font-weight="700" fill="#2b2b2b" text-anchor="middle">Kachel 1</text><text x="26.0" y="56.0" font-family="IBM Plex Sans" font-size="1.9" fill="#5c5c5c" text-anchor="middle">Reihe 1 · Spalte 1</text>
+  <rect x="40.0" y="42.0" width="24.0" height="16.0" fill="#f4f1ec" stroke="#2b2b2b" stroke-width="0.35"/><text x="52.0" y="51.2" font-family="IBM Plex Sans" font-size="4" font-weight="700" fill="#2b2b2b" text-anchor="middle">Kachel 2</text><text x="52.0" y="56.0" font-family="IBM Plex Sans" font-size="1.9" fill="#5c5c5c" text-anchor="middle">Reihe 1 · Spalte 2</text>
+  <rect x="66.0" y="42.0" width="24.0" height="16.0" fill="#f4f1ec" stroke="#2b2b2b" stroke-width="0.35"/><text x="78.0" y="51.2" font-family="IBM Plex Sans" font-size="4" font-weight="700" fill="#2b2b2b" text-anchor="middle">Kachel 3</text><text x="78.0" y="56.0" font-family="IBM Plex Sans" font-size="1.9" fill="#5c5c5c" text-anchor="middle">Reihe 1 · Spalte 3</text>
+  <rect x="92.0" y="42.0" width="24.0" height="16.0" fill="#f4f1ec" stroke="#2b2b2b" stroke-width="0.35"/><text x="104.0" y="51.2" font-family="IBM Plex Sans" font-size="4" font-weight="700" fill="#2b2b2b" text-anchor="middle">Kachel 4</text><text x="104.0" y="56.0" font-family="IBM Plex Sans" font-size="1.9" fill="#5c5c5c" text-anchor="middle">Reihe 1 · Spalte 4</text>
+  <rect x="14.0" y="60.0" width="24.0" height="16.0" fill="#f4f1ec" stroke="#2b2b2b" stroke-width="0.35"/><text x="26.0" y="69.2" font-family="IBM Plex Sans" font-size="4" font-weight="700" fill="#2b2b2b" text-anchor="middle">Kachel 5</text><text x="26.0" y="74.0" font-family="IBM Plex Sans" font-size="1.9" fill="#5c5c5c" text-anchor="middle">Reihe 2 · Spalte 1</text>
+  <rect x="40.0" y="60.0" width="24.0" height="16.0" fill="#f4f1ec" stroke="#2b2b2b" stroke-width="0.35"/><text x="52.0" y="69.2" font-family="IBM Plex Sans" font-size="4" font-weight="700" fill="#2b2b2b" text-anchor="middle">Kachel 6</text><text x="52.0" y="74.0" font-family="IBM Plex Sans" font-size="1.9" fill="#5c5c5c" text-anchor="middle">Reihe 2 · Spalte 2</text>
+  <rect x="66.0" y="60.0" width="24.0" height="16.0" fill="#f4f1ec" stroke="#2b2b2b" stroke-width="0.35"/><text x="78.0" y="69.2" font-family="IBM Plex Sans" font-size="4" font-weight="700" fill="#2b2b2b" text-anchor="middle">Kachel 7</text><text x="78.0" y="74.0" font-family="IBM Plex Sans" font-size="1.9" fill="#5c5c5c" text-anchor="middle">Reihe 2 · Spalte 3</text>
+  <rect x="92.0" y="60.0" width="24.0" height="16.0" fill="#f4f1ec" stroke="#2b2b2b" stroke-width="0.35"/><text x="104.0" y="69.2" font-family="IBM Plex Sans" font-size="4" font-weight="700" fill="#2b2b2b" text-anchor="middle">Kachel 8</text><text x="104.0" y="74.0" font-family="IBM Plex Sans" font-size="1.9" fill="#5c5c5c" text-anchor="middle">Reihe 2 · Spalte 4</text>
+  <rect x="14.0" y="78.0" width="24.0" height="16.0" fill="#f4f1ec" stroke="#2b2b2b" stroke-width="0.35"/><text x="26.0" y="87.2" font-family="IBM Plex Sans" font-size="4" font-weight="700" fill="#2b2b2b" text-anchor="middle">Kachel 9</text><text x="26.0" y="92.0" font-family="IBM Plex Sans" font-size="1.9" fill="#5c5c5c" text-anchor="middle">Reihe 3 · Spalte 1</text>
+  <rect x="40.0" y="78.0" width="24.0" height="16.0" fill="#f4f1ec" stroke="#2b2b2b" stroke-width="0.35"/><text x="52.0" y="87.2" font-family="IBM Plex Sans" font-size="4" font-weight="700" fill="#2b2b2b" text-anchor="middle">Kachel 10</text><text x="52.0" y="92.0" font-family="IBM Plex Sans" font-size="1.9" fill="#5c5c5c" text-anchor="middle">Reihe 3 · Spalte 2</text>
+  <rect x="66.0" y="78.0" width="24.0" height="16.0" fill="#f4f1ec" stroke="#2b2b2b" stroke-width="0.35"/><text x="78.0" y="87.2" font-family="IBM Plex Sans" font-size="4" font-weight="700" fill="#2b2b2b" text-anchor="middle">Kachel 11</text><text x="78.0" y="92.0" font-family="IBM Plex Sans" font-size="1.9" fill="#5c5c5c" text-anchor="middle">Reihe 3 · Spalte 3</text>
+  <rect x="92.0" y="78.0" width="24.0" height="16.0" fill="#f4f1ec" stroke="#2b2b2b" stroke-width="0.35"/><text x="104.0" y="87.2" font-family="IBM Plex Sans" font-size="4" font-weight="700" fill="#2b2b2b" text-anchor="middle">Kachel 12</text><text x="104.0" y="92.0" font-family="IBM Plex Sans" font-size="1.9" fill="#5c5c5c" text-anchor="middle">Reihe 3 · Spalte 4</text>
+  <rect x="14.0" y="96.0" width="24.0" height="16.0" fill="#f4f1ec" stroke="#2b2b2b" stroke-width="0.35"/><text x="26.0" y="105.2" font-family="IBM Plex Sans" font-size="4" font-weight="700" fill="#2b2b2b" text-anchor="middle">Kachel 13</text><text x="26.0" y="110.0" font-family="IBM Plex Sans" font-size="1.9" fill="#5c5c5c" text-anchor="middle">Reihe 4 · Spalte 1</text>
+  <rect x="40.0" y="96.0" width="24.0" height="16.0" fill="#f4f1ec" stroke="#2b2b2b" stroke-width="0.35"/><text x="52.0" y="105.2" font-family="IBM Plex Sans" font-size="4" font-weight="700" fill="#2b2b2b" text-anchor="middle">Kachel 14</text><text x="52.0" y="110.0" font-family="IBM Plex Sans" font-size="1.9" fill="#5c5c5c" text-anchor="middle">Reihe 4 · Spalte 2</text>
+  <rect x="66.0" y="96.0" width="24.0" height="16.0" fill="#f4f1ec" stroke="#2b2b2b" stroke-width="0.35"/><text x="78.0" y="105.2" font-family="IBM Plex Sans" font-size="4" font-weight="700" fill="#2b2b2b" text-anchor="middle">Kachel 15</text><text x="78.0" y="110.0" font-family="IBM Plex Sans" font-size="1.9" fill="#5c5c5c" text-anchor="middle">Reihe 4 · Spalte 3</text>
+  <rect x="92.0" y="96.0" width="24.0" height="16.0" fill="#f4f1ec" stroke="#2b2b2b" stroke-width="0.35"/><text x="104.0" y="105.2" font-family="IBM Plex Sans" font-size="4" font-weight="700" fill="#2b2b2b" text-anchor="middle">Kachel 16</text><text x="104.0" y="110.0" font-family="IBM Plex Sans" font-size="1.9" fill="#5c5c5c" text-anchor="middle">Reihe 4 · Spalte 4</text>
+  <text x="128.0" y="38.5" font-family="IBM Plex Sans" font-size="3.0" font-weight="700" fill="#2b2b2b">1. Drucken</text>
+  <text x="128.0" y="42.6" font-family="IBM Plex Sans" font-size="2.65" fill="#333333">Alle 16 Kachelseiten auf A4 mit 100 % /</text>
+  <text x="128.0" y="46.7" font-family="IBM Plex Sans" font-size="2.65" fill="#333333">„Tatsächliche Größe“ drucken. Kein „Fit</text>
+  <text x="128.0" y="50.800000000000004" font-family="IBM Plex Sans" font-size="2.65" fill="#333333">to page“, keine Randeinstellung</text>
+  <text x="128.0" y="54.900000000000006" font-family="IBM Plex Sans" font-size="2.65" fill="#333333">„Anpassen“.</text>
+  <text x="128.0" y="61.900000000000006" font-family="IBM Plex Sans" font-size="3.0" font-weight="700" fill="#2b2b2b">2. Kontrollmaß</text>
+  <text x="128.0" y="66.0" font-family="IBM Plex Sans" font-size="2.65" fill="#333333">Auf jeder Seite rechts die</text>
+  <text x="128.0" y="70.1" font-family="IBM Plex Sans" font-size="2.65" fill="#333333">200-mm-Strecke mit dem Lineal prüfen.</text>
+  <text x="128.0" y="74.19999999999999" font-family="IBM Plex Sans" font-size="2.65" fill="#333333">Misst sie nicht genau 200 mm, den</text>
+  <text x="128.0" y="78.29999999999998" font-family="IBM Plex Sans" font-size="2.65" fill="#333333">Drucker auf 100 % stellen.</text>
+  <text x="128.0" y="85.29999999999998" font-family="IBM Plex Sans" font-size="3.0" font-weight="700" fill="#2b2b2b">3. Zusammenlegen</text>
+  <text x="128.0" y="89.39999999999998" font-family="IBM Plex Sans" font-size="2.65" fill="#333333">Jede Kachel zuerst an der grauen</text>
+  <text x="128.0" y="93.49999999999997" font-family="IBM Plex Sans" font-size="2.65" fill="#333333">gestrichelten Trimmlinie auf 184 × 256</text>
+  <text x="128.0" y="97.59999999999997" font-family="IBM Plex Sans" font-size="2.65" fill="#333333">mm beschneiden. Dann so</text>
+  <text x="128.0" y="101.69999999999996" font-family="IBM Plex Sans" font-size="2.65" fill="#333333">übereinanderlegen, dass die grünen</text>
+  <text x="128.0" y="105.79999999999995" font-family="IBM Plex Sans" font-size="2.65" fill="#333333">Passkreuze (Kreuz mit Kreis) der</text>
+  <text x="128.0" y="109.89999999999995" font-family="IBM Plex Sans" font-size="2.65" fill="#333333">Nachbarseiten deckungsgleich liegen. Die</text>
+  <text x="128.0" y="113.99999999999994" font-family="IBM Plex Sans" font-size="2.65" fill="#333333">Kacheln überlappen 16 mm.</text>
+  <text x="128.0" y="120.99999999999994" font-family="IBM Plex Sans" font-size="3.0" font-weight="700" fill="#2b2b2b">4. Verbinden</text>
+  <text x="128.0" y="125.09999999999994" font-family="IBM Plex Sans" font-size="2.65" fill="#333333">Von links nach rechts, dann von oben</text>
+  <text x="128.0" y="129.19999999999993" font-family="IBM Plex Sans" font-size="2.65" fill="#333333">nach unten zusammenkleben. Anschluss und</text>
+  <text x="128.0" y="133.29999999999993" font-family="IBM Plex Sans" font-size="2.65" fill="#333333">Nummer der Nachbarkacheln stehen in der</text>
+  <text x="128.0" y="137.39999999999992" font-family="IBM Plex Sans" font-size="2.65" fill="#333333">Fußzeile jeder Seite.</text>
+  <text x="128.0" y="144.39999999999992" font-family="IBM Plex Sans" font-size="3.0" font-weight="700" fill="#2b2b2b">5. Prüfen</text>
+  <text x="128.0" y="148.49999999999991" font-family="IBM Plex Sans" font-size="2.65" fill="#333333">Die durchgehenden Linien der Rahmen und</text>
+  <text x="128.0" y="152.5999999999999" font-family="IBM Plex Sans" font-size="2.65" fill="#333333">der Maße kontrollieren; die Kacheln</text>
+  <text x="128.0" y="156.6999999999999" font-family="IBM Plex Sans" font-size="2.65" fill="#333333">nennen dieselben Maße wie die Vorlage.</text>
+  <text x="14" y="124.0" font-family="IBM Plex Sans" font-size="3.8" font-weight="700" fill="#2b2b2b">Maße und Hinweise (Seitenansicht)</text>
+  <text x="14" y="132.0" font-family="IBM Plex Sans" font-size="3.1" font-weight="700" fill="#2A5DA8">RAHMEN</text>
+  <text x="18" y="137.0" font-family="IBM Plex Sans" font-size="2.65" fill="#333333">• A hinten: 400 × 865 mm · Holm 825 mm · Neigung 21,8° (Säge 22°)</text>
+  <text x="18" y="141.0" font-family="IBM Plex Sans" font-size="2.65" fill="#333333">• B vorn: 484 × 823 mm · Holm 783 mm · Neigung 24,3° (Säge 24°)</text>
+  <text x="14" y="148.0" font-family="IBM Plex Sans" font-size="3.1" font-weight="700" fill="#2A5DA8">STELLUNG</text>
+  <text x="18" y="153.0" font-family="IBM Plex Sans" font-size="2.65" fill="#333333">• Auflagen: hinten 800 mm (Oberkante A) · vorn 710 mm (Klötze 40 × 40) ·</text>
+  <text x="18" y="157.0" font-family="IBM Plex Sans" font-size="2.65" fill="#333333">• 320 mm auseinander</text>
+  <text x="18" y="161.0" font-family="IBM Plex Sans" font-size="2.65" fill="#333333">• Brettauflage 15,7° · Öffnung ≈ 46° · Kreuzung/Bolzen 353 mm über Boden ·</text>
+  <text x="18" y="165.0" font-family="IBM Plex Sans" font-size="2.65" fill="#333333">• Kette begrenzt die Öffnung</text>
+  <text x="18" y="169.0" font-family="IBM Plex Sans" font-size="2.65" fill="#333333">• Stellmaß 484 × 369 × 803 mm (B × T × H) · Fußspannweite außen 319 mm</text>
+  <text x="18" y="173.0" font-family="IBM Plex Sans" font-size="2.65" fill="#333333">• (167 + 152), Fußmitten 300 mm</text>
+  <text x="18" y="177.0" font-family="IBM Plex Sans" font-size="2.65" fill="#333333">• Untere Riegel: A UK 136 mm ab Fuß (120 mm über Boden) · B UK 80 mm ab</text>
+  <text x="18" y="181.0" font-family="IBM Plex Sans" font-size="2.65" fill="#333333">• Fuß</text>
+  <text x="14" y="188.0" font-family="IBM Plex Sans" font-size="3.1" font-weight="700" fill="#2A5DA8">BOHREN / BESCHLÄGE</text>
+  <text x="18" y="193.0" font-family="IBM Plex Sans" font-size="2.65" fill="#333333">• 2 × M8-Gewindestange 110 mm · Loch Ø 8,5 waagerecht durch 40 + 2 + 40 =</text>
+  <text x="18" y="197.0" font-family="IBM Plex Sans" font-size="2.65" fill="#333333">• 82 mm Holz</text>
+  <text x="18" y="201.0" font-family="IBM Plex Sans" font-size="2.65" fill="#333333">• 2 mm Spalt mit Kunststoffscheibe 17 × 8,4 · außen Scheiben 25 × 8,4 +</text>
+  <text x="18" y="205.0" font-family="IBM Plex Sans" font-size="2.65" fill="#333333">• Stoppmuttern</text>
+  <text x="14" y="212.0" font-family="IBM Plex Sans" font-size="3.1" font-weight="700" fill="#2A5DA8">UMRECHNUNG / ACHTUNG</text>
+  <text x="18" y="217.0" font-family="IBM Plex Sans" font-size="2.65" fill="#333333">• Flachmaß = 353 / cos(Neigung) ab Mitte Fußgehrung: A 381 mm · B 386 mm</text>
+  <text x="18" y="221.0" font-family="IBM Plex Sans" font-size="2.65" fill="#333333">• Achtung: rote 60-mm-Kreuzungszone der Rahmenzeichnungen (Mitte 384 /</text>
+  <text x="18" y="225.0" font-family="IBM Plex Sans" font-size="2.65" fill="#333333">• 399) ist das Modell ohne Fußgehrung</text>
+  <text x="18" y="229.0" font-family="IBM Plex Sans" font-size="2.65" fill="#333333">• und mit 18-mm-Klotzversatz bei B – nicht als Bohrmittel für B verwenden.</text>
+  <text x="14" y="277.0" font-family="IBM Plex Sans" font-size="2.5" fill="#5c5c5c">Erzeugt mit tools/make_aufriss.py · Vorlage: tmp/hackbrettstaender-seite.svg · 1:1 (1 mm auf dem Papier = 1 mm am Werkstück)</text>
+  <line x1="199.0" y1="45.0" x2="199.0" y2="245.0" stroke="#2b2b2b" stroke-width="0.45"/>
+  <line x1="196.5" y1="45.0" x2="201.5" y2="45.0" stroke="#2b2b2b" stroke-width="0.45"/>
+  <line x1="196.5" y1="245.0" x2="201.5" y2="245.0" stroke="#2b2b2b" stroke-width="0.45"/>
+  <line x1="197.5" y1="55" x2="199.0" y2="55" stroke="#2b2b2b" stroke-width="0.3"/>
+  <line x1="197.5" y1="65" x2="199.0" y2="65" stroke="#2b2b2b" stroke-width="0.3"/>
+  <line x1="197.5" y1="75" x2="199.0" y2="75" stroke="#2b2b2b" stroke-width="0.3"/>
+  <line x1="197.5" y1="85" x2="199.0" y2="85" stroke="#2b2b2b" stroke-width="0.3"/>
+  <line x1="196.5" y1="95" x2="199.0" y2="95" stroke="#2b2b2b" stroke-width="0.3"/>
+  <line x1="197.5" y1="105" x2="199.0" y2="105" stroke="#2b2b2b" stroke-width="0.3"/>
+  <line x1="197.5" y1="115" x2="199.0" y2="115" stroke="#2b2b2b" stroke-width="0.3"/>
+  <line x1="197.5" y1="125" x2="199.0" y2="125" stroke="#2b2b2b" stroke-width="0.3"/>
+  <line x1="197.5" y1="135" x2="199.0" y2="135" stroke="#2b2b2b" stroke-width="0.3"/>
+  <line x1="196.5" y1="145" x2="199.0" y2="145" stroke="#2b2b2b" stroke-width="0.3"/>
+  <line x1="197.5" y1="155" x2="199.0" y2="155" stroke="#2b2b2b" stroke-width="0.3"/>
+  <line x1="197.5" y1="165" x2="199.0" y2="165" stroke="#2b2b2b" stroke-width="0.3"/>
+  <line x1="197.5" y1="175" x2="199.0" y2="175" stroke="#2b2b2b" stroke-width="0.3"/>
+  <line x1="197.5" y1="185" x2="199.0" y2="185" stroke="#2b2b2b" stroke-width="0.3"/>
+  <line x1="196.5" y1="195" x2="199.0" y2="195" stroke="#2b2b2b" stroke-width="0.3"/>
+  <line x1="197.5" y1="205" x2="199.0" y2="205" stroke="#2b2b2b" stroke-width="0.3"/>
+  <line x1="197.5" y1="215" x2="199.0" y2="215" stroke="#2b2b2b" stroke-width="0.3"/>
+  <line x1="197.5" y1="225" x2="199.0" y2="225" stroke="#2b2b2b" stroke-width="0.3"/>
+  <line x1="197.5" y1="235" x2="199.0" y2="235" stroke="#2b2b2b" stroke-width="0.3"/>
+  <text x="199" y="40.5" font-family="IBM Plex Sans" font-size="2.2" fill="#2b2b2b" text-anchor="middle">0</text><text x="199" y="251" font-family="IBM Plex Sans" font-size="2.2" fill="#2b2b2b" text-anchor="middle">200</text><text x="194.6" y="145" font-family="IBM Plex Sans" font-size="2.5" font-weight="700" fill="#2b2b2b" text-anchor="middle" transform="rotate(-90 194.6 145)">Kontrollmaß 200 mm</text>
+</svg>

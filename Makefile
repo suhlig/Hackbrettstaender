@@ -5,6 +5,7 @@
 #   make dist       dieselben Dateien gesammelt in dist/ (das hängt der Release an)
 #   make check      Modell prüfen (check_model)
 #   make kunden     Rahmenzeichnungen, Stückliste und Materialkosten neu bauen
+#   make aufriss    1:1-Aufriss für die Werkstatt als A4-Kacheln (PDF) neu bauen
 #   make einkauf    Einkaufsliste für den Baumarkt neu bauen
 #   make etiketten  Werkstatt-Etiketten für die 58-mm-Rolle bauen
 #   make refresh    Holz- und Beschlagslisten online neu holen
@@ -23,6 +24,8 @@ KUNDENDATEN := docs/kunden-daten.typ
 RAHMEN_A := docs/rahmen-a.svg
 RAHMEN_B := docs/rahmen-b.svg
 KUNDE   := docs/kundenzeichnung.pdf
+AUFRISS := docs/aufriss-1zu1.pdf
+AUFRISS_TYP := docs/aufriss-1zu1.typ
 KUNDEN_STAMP := .cache/kundenunterlagen.stamp
 EINKAUF := docs/einkaufsliste.pdf
 ETIKETTEN := docs/etiketten.pdf
@@ -30,13 +33,13 @@ ETIKETTEN_DATEN := docs/etiketten-daten.typ
 LEGENDE := docs/etiketten-legende.pdf
 DIST    := dist
 # Was ein Release als Anhang bekommt: fertige Dokumente, Bilder und das Projekt
-ASSETS  := $(BUP) $(VIEWS) $(FIG) $(KANTEN) $(PDF) $(RAHMEN_A) $(RAHMEN_B) $(KUNDE) $(EINKAUF) $(ETIKETTEN) $(LEGENDE)
+ASSETS  := $(BUP) $(VIEWS) $(FIG) $(KANTEN) $(PDF) $(RAHMEN_A) $(RAHMEN_B) $(KUNDE) $(AUFRISS) $(EINKAUF) $(ETIKETTEN) $(LEGENDE)
 # Muss zu den Maßen oben in docs/vorlagen/etikett.typ passen
 ETIKETT_SEITE := 57.86x64.21mm
 
-.PHONY: all check kunden einkauf etiketten etiketten-drucken refresh clean dist
+.PHONY: all check kunden aufriss einkauf etiketten etiketten-drucken refresh clean dist
 
-all: $(BUP) $(VIEWS) $(FIG) $(KANTEN) $(PDF) $(KUNDE) $(EINKAUF) $(ETIKETTEN) $(LEGENDE)
+all: $(BUP) $(VIEWS) $(FIG) $(KANTEN) $(PDF) $(KUNDE) $(AUFRISS) $(EINKAUF) $(ETIKETTEN) $(LEGENDE)
 
 # Rezept aus dem Generator (Kennzahlen stehen in tools/build_model.py)
 $(RECIPE): tools/build_model.py
@@ -92,6 +95,13 @@ kunden: $(ISO) $(SEITE)
 	python3 tools/make_kundenunterlagen.py
 	typst compile docs/kundenzeichnung.typ docs/kundenzeichnung.pdf
 
+# 1:1-Aufriss (Seitenansicht X-Bock): 16 A4-Kacheln plus Übersichtsblatt.
+aufriss: $(AUFRISS)
+
+$(AUFRISS): tools/make_aufriss.py
+	python3 tools/make_aufriss.py
+	typst compile docs/aufriss-1zu1.typ $@
+
 # Einkaufsliste: eine Seite, Mengen und Artikelnummern aus dem Projekt
 einkauf: $(EINKAUF)
 
@@ -128,5 +138,6 @@ dist: $(ASSETS)
 	cp $(ASSETS) $(DIST)/
 
 clean:
-	rm -f $(RECIPE) $(BUP) $(VIEWS) $(FIG) $(KANTEN) $(PDF) $(KUNDENDATEN) $(RAHMEN_A) $(RAHMEN_B) $(KUNDE) $(EINKAUF) $(ETIKETTEN) $(ETIKETTEN_DATEN) $(LEGENDE) $(KUNDEN_STAMP)
+	rm -f $(RECIPE) $(BUP) $(VIEWS) $(FIG) $(KANTEN) $(PDF) $(KUNDENDATEN) $(RAHMEN_A) $(RAHMEN_B) $(KUNDE) $(AUFRISS) $(AUFRISS_TYP) $(EINKAUF) $(ETIKETTEN) $(ETIKETTEN_DATEN) $(LEGENDE) $(KUNDEN_STAMP)
+	rm -rf docs/aufriss-kacheln
 	rm -rf $(DIST)
