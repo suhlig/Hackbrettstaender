@@ -37,7 +37,7 @@
 
 = Holz
 
-Drei Regalstollen Buche, alle 2,5 m lang. Vor dem Zuschnitt werden sie auf 40 × 18 mm gehobelt.
+Zwei Regalstollen Buche, alle 2,5 m lang. Vor dem Zuschnitt werden sie auf 40 × 18 mm gehobelt.
 
 #liste(
   [ #kasten ],
@@ -46,8 +46,8 @@ Drei Regalstollen Buche, alle 2,5 m lang. Vor dem Zuschnitt werden sie auf 40 ×
     #linebreak()
     #nummer[Art. 14089371] · 5,60 € je Stück
   ],
-  [ 3 Stück ],
-  [ 16,80 € ],
+  [ 2 Stück ],
+  [ 11,20 € ],
 )
 
 #hinweis[75 Stück im Markt. Gerade Stollen aussuchen: Ein krummer oder verdrehter wird aussortiert, nicht gerichtet.]
@@ -135,7 +135,7 @@ Nur kaufen, was fehlt:
 #line(length: 100%, stroke: 0.7pt + luma(140))
 #v(0.4em)
 
-#text(size: 11.5pt)[*Holz und Beschläge zusammen 28,75 €*] – mit den Stoppmuttern 49,70 €, Kette, Haken und Ösen zum Marktpreis dazu. Alles andere kommt aus dem Werkstattbestand.
+#text(size: 11.5pt)[*Holz und Beschläge zusammen 23,15 €*] – mit den Stoppmuttern 44,10 €, Kette, Haken und Ösen zum Marktpreis dazu. Alles andere kommt aus dem Werkstattbestand.
 
 #v(0.3em)
 #text(size: 8.5pt, fill: luma(85))[Preise inkl. MwSt. und Marktbestand: Online-Abruf bei bauhaus.info vom 12.12.2026. Der Bestand ändert sich täglich – vor der Fahrt noch einmal nachsehen.]

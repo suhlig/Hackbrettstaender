@@ -64,7 +64,7 @@ Ein faltbarer X-Bock für ein Hackbrett: zwei geschlossene Rahmen aus gehobeltem
 
 == Holz
 
-Drei Regalstollen Buche, 2500 × 43 × 19 mm, zusammen 16,80 €. Vor dem Zuschnitt werden sie auf 40 × 18 mm gehobelt. Preise, Gewichte und Bestand der Märkte stehen in `docs/regalstollen-bauhaus.md`.
+Zwei Regalstollen Buche, 2500 × 43 × 19 mm, zusammen 11,20 €. Vor dem Zuschnitt werden sie auf 40 × 18 mm gehobelt. Nach dem Zuschnitt blieben im gebauten Ständer rund 30 cm übrig. Preise, Gewichte und Bestand der Märkte stehen in `docs/regalstollen-bauhaus.md`.
 
 Alle Maße und Fräsungen rechnen mit dem *gehobelten* Querschnitt von 40 × 18 mm. Ein krummer oder verdrehter Stollen wird aussortiert, nicht gerichtet.
 
@@ -115,11 +115,10 @@ Produktlinks, Preise und Bestand der Beschläge: `docs/beschlaege-bauhaus.md`. J
 
 Die Holme reichen vom Boden bis zur oberen Traverse und sind um deren Breite kürzer als die Rahmenhöhe: 865 − 40 = 825 und 823 − 40 = 783 mm. Die unteren Streben sitzen zwischen ihnen: 400 − 80 = 320 und 484 − 80 = 404 mm. Die Strebe von Rahmen B sitzt 80 mm über dem Fuß. Die Strebe von Rahmen A sitzt 136 mm über dem Fuß; Rahmen A steht unten vorn, deshalb liegt seine Strebe im aufgestellten Ständer 120 mm über dem Boden und die Füße haben darunter Platz.
 
-Aufteilung auf drei Stollen, jeweils erst ein Ende putzen:
+Aufteilung auf zwei Stollen, jeweils erst ein Ende putzen:
 
-- Stollen 1: 484 + 404 + 791 (Holm B, 783 + 8 mm Gehrung) = 1679 mm
-- Stollen 2: 400 + 320 + 791 (Holm B, 783 + 8 mm Gehrung) = 1511 mm
-- Stollen 3: 832 + 832 (Holme A, 825 + 7 mm Gehrung) + 2 × 40 (Klötze) = 1744 mm
+- Stollen 1: 832 (Holm A, 825 + 7 mm Gehrung) + 791 (Holm B, 783 + 8 mm Gehrung) + 484 (Traverse B) + 320 (Riegel A) + 40 (Klotz)
+- Stollen 2: 832 (Holm A) + 791 (Holm B) + 404 (Riegel B) + 400 (Traverse A) + 40 (Klotz)
 
 Die Schnittenden müssen winklig sein, weil die Teile satt aufeinander stoßen. Teile beschriften: A oder B, und an den Holmen das Fußende und die Neigung markieren (A hinten 22°, B vorn 24°). Die Gehrung wird direkt auf das Fertigmaß geschnitten (Abschnitt 5); bis zur langen Gehrungskante braucht ein Holmende deshalb 8 bzw. 7 mm mehr, das sind die 791 und 832 in der Aufteilung. Die Längen in der Tabelle sind die fertigen Maße.
 

@@ -118,8 +118,8 @@ def estimate_step(value: float) -> int:
 def round_estimate(value: float) -> float:
     """Auf den nächsten Schritt der Treppe aufrunden, nie abrunden.
 
-    Ein Voranschlag darf nicht unter den Einzelposten liegen; 31,27 € ergibt
-    deshalb 35 € und nicht 30 €. Der winzige Abzug fängt ein, dass eine Summe,
+    Ein Voranschlag darf nicht unter den Einzelposten liegen; 25,67 € ergibt
+    deshalb 30 € und nicht 25 €. Der winzige Abzug fängt ein, dass eine Summe,
     die genau auf einem Schritt liegt, durch Gleitkomma knapp darüber fällt.
     """
     step = estimate_step(value)
@@ -227,7 +227,7 @@ def costs() -> dict:
         and float(row["width_mm"]) == 19.0
         and float(row["thickness_mm"]) == 43.0
     )
-    wood_pieces = 3
+    wood_pieces = 2
     wood_total = float(wood["price_eur"]) * wood_pieces
 
     hardware_rows = [
