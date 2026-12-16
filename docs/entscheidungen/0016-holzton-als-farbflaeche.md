@@ -1,4 +1,4 @@
-# ADR 0016: Holzton als einfarbiger Ersatz für die Textur
+# Entscheidung 0016: Holzton als einfarbiger Ersatz für die Textur
 
 - **Status:** Angenommen
 

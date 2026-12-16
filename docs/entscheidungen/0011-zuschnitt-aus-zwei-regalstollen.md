@@ -1,4 +1,4 @@
-# ADR 0011: Zuschnitt aus zwei Regalstollen
+# Entscheidung 0011: Zuschnitt aus zwei Regalstollen
 
 - **Status:** Angenommen
 
@@ -19,7 +19,7 @@ Das BenchUp-Panel rechnet ebenfalls zwei Stollen (11,20 €). Die fehlende Rohma
 
 ## Konsequenzen
 
-Die Stückliste trägt die Gehrungszugabe für die Holme (791 und 832 mm), während die Fertigmaße in der Tabelle an der kurzen Gehrungskante gemessen sind. Die App-Anzeige stimmt in der Stollenzahl mit der Werkstatt überein; für den Rohzuschlag bleibt sie ungenau (ADR 0017 und ADR 0020). Die Holzmenge und der Preis stammen aus dem Zuschnittplan und den Bauhaus-Preisen (ADR 0026).
+Die Stückliste trägt die Gehrungszugabe für die Holme (791 und 832 mm), während die Fertigmaße in der Tabelle an der kurzen Gehrungskante gemessen sind. Die App-Anzeige stimmt in der Stollenzahl mit der Werkstatt überein; für den Rohzuschlag bleibt sie ungenau (Entscheidung 0017 und Entscheidung 0020). Die Holzmenge und der Preis stammen aus dem Zuschnittplan und den Bauhaus-Preisen (Entscheidung 0026).
 
 ## Quelle
 

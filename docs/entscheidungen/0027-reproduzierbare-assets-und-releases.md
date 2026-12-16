@@ -1,4 +1,4 @@
-# ADR 0027: Reproduzierbare Assets und Releases über GitHub Actions
+# Entscheidung 0027: Reproduzierbare Assets und Releases über GitHub Actions
 
 - **Status:** Angenommen
 

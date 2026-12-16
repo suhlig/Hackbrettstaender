@@ -1,10 +1,10 @@
-# Architecture Decision Records
+# Entwurfsentscheidungen
 
-Diese Sammlung hält die Entscheidungen zum Hackbrettständer fest. Sie wurde aus der `README.md` extrahiert; auch Entscheidungen, die dort nur implizit steckten, sind aufgenommen und in den jeweiligen ADRs als solche gekennzeichnet.
+Diese Sammlung hält die Entscheidungen zum Hackbrettständer fest. Sie wurde aus der `README.md` extrahiert; auch Entscheidungen, die dort nur implizit steckten, sind aufgenommen und in den jeweiligen Entscheidungen als solche gekennzeichnet.
 
-Jedes ADR folgt dem einfachen Schema **Status / Kontext / Entscheidung / Konsequenzen / Quelle**. Die Nummern sind fortlaufend und werden nicht wiederverwendet. Neue Entscheidungen kommen als nächste Nummer dazu; bestehende ADRs werden bei Bedarf ergänzt oder mit einem neuen Status versehen, nicht rückwirkend umgeschrieben.
+Jede Entscheidung folgt dem einfachen Schema **Status / Kontext / Entscheidung / Konsequenzen / Quelle**. Die Nummern sind fortlaufend und werden nicht wiederverwendet. Neue Entscheidungen kommen als nächste Nummer dazu; bestehende Entscheidungen werden bei Bedarf ergänzt oder mit einem neuen Status versehen, nicht rückwirkend umgeschrieben.
 
-| ADR | Entscheidung |
+| Nr. | Entscheidung |
 |---|---|
 | [0001](0001-faltbarer-x-bock-aus-zwei-rahmen.md) | Faltbarer X-Bock aus zwei geschlossenen Rechteckrahmen |
 | [0002](0002-material-gehobelte-bauhaus-regalstollen.md) | Material: gehobelte Bauhaus-Regalstollen aus Buchen-Leimholz |

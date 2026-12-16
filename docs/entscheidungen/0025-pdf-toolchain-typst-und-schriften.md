@@ -1,4 +1,4 @@
-# ADR 0025: PDF-Toolchain: Typst, IBM Plex und gemeinsame Vorlagen
+# Entscheidung 0025: PDF-Toolchain: Typst, IBM Plex und gemeinsame Vorlagen
 
 - **Status:** Angenommen
 
@@ -16,7 +16,7 @@ Implizit ist entschieden, Typst als Satzwerkzeug zu verwenden, Schriften nicht e
 
 ## Konsequenzen
 
-Ohne IBM Plex weichen die PDFs auf Ersatzschriften aus; der CI-Workflow installiert die Schriften deshalb mit (ADR 0027). Änderungen an Kopf- und Fußzeile wirken über die gemeinsame Vorlage auf mehrere PDFs. Die Typst-Quellen und die Python-Generatoren sind Teil des Repositorys, die PDFs selbst nur Build-Produkte.
+Ohne IBM Plex weichen die PDFs auf Ersatzschriften aus; der CI-Workflow installiert die Schriften deshalb mit (Entscheidung 0027). Änderungen an Kopf- und Fußzeile wirken über die gemeinsame Vorlage auf mehrere PDFs. Die Typst-Quellen und die Python-Generatoren sind Teil des Repositorys, die PDFs selbst nur Build-Produkte.
 
 ## Quelle
 

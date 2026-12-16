@@ -1,12 +1,12 @@
 # Hackbrettständer
 
-Faltbarer X-Bock für ein Hackbrett, gebaut aus zwei geschlossenen Rechteckrahmen aus Buchen-Leimholz. Die Entscheidungen zu Material, Konstruktion, Werkzeugen, Kalkulation und Tool-Workarounds stehen in den [ADRs](docs/adr/README.md).
+Faltbarer X-Bock für ein Hackbrett, gebaut aus zwei geschlossenen Rechteckrahmen aus Buchen-Leimholz. Die Entscheidungen zu Material, Konstruktion, Werkzeugen, Kalkulation und Tool-Workarounds stehen in den [Entscheidungen](docs/entscheidungen/README.md).
 
 ![Isometrie](docs/iso.png)
 
 ## Maße
 
-Herleitung und Kopplung der Maße: [ADR 0003](docs/adr/0003-rahmenmasse-und-klappbarkeit.md), [ADR 0004](docs/adr/0004-auflagen-neigung-und-gekoppelte-geometrie.md), [ADR 0005](docs/adr/0005-saegeblattwinkel-und-fussgehrung.md).
+Herleitung und Kopplung der Maße: [Entscheidung 0003](docs/entscheidungen/0003-rahmenmasse-und-klappbarkeit.md), [Entscheidung 0004](docs/entscheidungen/0004-auflagen-neigung-und-gekoppelte-geometrie.md), [Entscheidung 0005](docs/entscheidungen/0005-saegeblattwinkel-und-fussgehrung.md).
 
 | Größe | Wert |
 |---|---|
@@ -28,11 +28,11 @@ Herleitung und Kopplung der Maße: [ADR 0003](docs/adr/0003-rahmenmasse-und-klap
 
 ## Holzton
 
-Die Bretter sind im Modell im warmen Buchenton RGB 208/168/150 eingefärbt; die Texturvorlage liegt als `docs/buche-textur.jpg` im Repo. BenchUp kann keine Bildtexturen auf Materialien legen, deshalb steht der Farbton stellvertretend für die Maserung. Warum die Flächendarstellung auf **Shaded** stehen muss und wie `tools/set_display.py` das nach einem Neuaufbau setzt: [ADR 0016](docs/adr/0016-holzton-als-farbflaeche.md).
+Die Bretter sind im Modell im warmen Buchenton RGB 208/168/150 eingefärbt; die Texturvorlage liegt als `docs/buche-textur.jpg` im Repo. BenchUp kann keine Bildtexturen auf Materialien legen, deshalb steht der Farbton stellvertretend für die Maserung. Warum die Flächendarstellung auf **Shaded** stehen muss und wie `tools/set_display.py` das nach einem Neuaufbau setzt: [Entscheidung 0016](docs/entscheidungen/0016-holzton-als-farbflaeche.md).
 
 ## Zuschnitt
 
-Fertigmaße, gemessen an der kurzen Seite der Gehrung; geschnitten wird mit geneigtem Sägeblatt direkt auf dieses Maß. Winkel, Gehrungszugabe und Überdeckung im Modell: [ADR 0005](docs/adr/0005-saegeblattwinkel-und-fussgehrung.md) und [ADR 0017](docs/adr/0017-modell-ueberdeckungen-als-workaround.md). Aufteilung auf zwei Stollen (rund 30 cm Rest): [ADR 0011](docs/adr/0011-zuschnitt-aus-zwei-regalstollen.md).
+Fertigmaße, gemessen an der kurzen Seite der Gehrung; geschnitten wird mit geneigtem Sägeblatt direkt auf dieses Maß. Winkel, Gehrungszugabe und Überdeckung im Modell: [Entscheidung 0005](docs/entscheidungen/0005-saegeblattwinkel-und-fussgehrung.md) und [Entscheidung 0017](docs/entscheidungen/0017-modell-ueberdeckungen-als-workaround.md). Aufteilung auf zwei Stollen (rund 30 cm Rest): [Entscheidung 0011](docs/entscheidungen/0011-zuschnitt-aus-zwei-regalstollen.md).
 
 | Teil | Länge | Stück |
 |---|---|---|
@@ -46,7 +46,7 @@ Fertigmaße, gemessen an der kurzen Seite der Gehrung; geschnitten wird mit gene
 
 ## Beschläge
 
-Die beiden Bolzen werden einmal über die Stoppmuttern eingestellt; beim Falten bleibt alles fest. Längen, Scheiben, Meterware und die geprüfte, aber verworfene Schlossschraube: [ADR 0006](docs/adr/0006-kreuzung-mit-gewindestangen-und-stoppmuttern.md) und [ADR 0007](docs/adr/0007-schlossschrauben-verworfen.md).
+Die beiden Bolzen werden einmal über die Stoppmuttern eingestellt; beim Falten bleibt alles fest. Längen, Scheiben, Meterware und die geprüfte, aber verworfene Schlossschraube: [Entscheidung 0006](docs/entscheidungen/0006-kreuzung-mit-gewindestangen-und-stoppmuttern.md) und [Entscheidung 0007](docs/entscheidungen/0007-schlossschrauben-verworfen.md).
 
 | Teil | Größe | Stück je Ständer |
 |---|---|---|
@@ -57,22 +57,22 @@ Die beiden Bolzen werden einmal über die Stoppmuttern eingestellt; beim Falten 
 
 ## Dokumente und Werkstatt
 
-- **`docs/bauanleitung.pdf`** (Quelle `docs/bauanleitung.typ`): Werkstattanleitung. Verbindungen, Oberfläche und Kantenrundung: [ADR 0008](docs/adr/0008-rahmenecken-mit-domino.md), [ADR 0009](docs/adr/0009-domino-verbindungen-per-nachbereitungsskript.md), [ADR 0014](docs/adr/0014-oberflaeche-schleifen-und-oel.md), [ADR 0015](docs/adr/0015-kantenrundung-nur-in-der-werkstatt.md).
-- **`docs/kundenzeichnung.pdf`**: bemaßte Rahmen 1:6, Stückliste, Beschläge und Materialkosten; baut `make kunden`. Aufbau und Kalkulation: [ADR 0021](docs/adr/0021-kundenunterlagen-aus-modellkennzahlen.md), [ADR 0022](docs/adr/0022-kalkulation-rundung-und-zeitangaben.md).
-- **`docs/aufriss-1zu1.pdf`**: Seitenansicht 1:1 als 16 A4-Kacheln; baut `make aufriss`. Details: [ADR 0024](docs/adr/0024-aufriss-als-a4-kacheln.md).
-- **`docs/einkaufsliste.pdf`**: Seite für den Marktbesuch; baut `make einkauf`. Details: [ADR 0026](docs/adr/0026-baumarktdaten-und-einkaufsliste-generiert.md).
-- **`docs/etiketten.pdf`**, **`docs/etiketten-legende.pdf`**: Werkstatt-Etiketten für den Thermoking und Legende; baut `make etiketten`, druckt `make etiketten-drucken`. Details: [ADR 0023](docs/adr/0023-werkstatt-etiketten-fuer-thermoking.md).
-- **PDF-Satz:** Typst, IBM Plex Sans/Mono und gemeinsame Vorlagen; Details: [ADR 0025](docs/adr/0025-pdf-toolchain-typst-und-schriften.md).
+- **`docs/bauanleitung.pdf`** (Quelle `docs/bauanleitung.typ`): Werkstattanleitung. Verbindungen, Oberfläche und Kantenrundung: [Entscheidung 0008](docs/entscheidungen/0008-rahmenecken-mit-domino.md), [Entscheidung 0009](docs/entscheidungen/0009-domino-verbindungen-per-nachbereitungsskript.md), [Entscheidung 0014](docs/entscheidungen/0014-oberflaeche-schleifen-und-oel.md), [Entscheidung 0015](docs/entscheidungen/0015-kantenrundung-nur-in-der-werkstatt.md).
+- **`docs/kundenzeichnung.pdf`**: bemaßte Rahmen 1:6, Stückliste, Beschläge und Materialkosten; baut `make kunden`. Aufbau und Kalkulation: [Entscheidung 0021](docs/entscheidungen/0021-kundenunterlagen-aus-modellkennzahlen.md), [Entscheidung 0022](docs/entscheidungen/0022-kalkulation-rundung-und-zeitangaben.md).
+- **`docs/aufriss-1zu1.pdf`**: Seitenansicht 1:1 als 16 A4-Kacheln; baut `make aufriss`. Details: [Entscheidung 0024](docs/entscheidungen/0024-aufriss-als-a4-kacheln.md).
+- **`docs/einkaufsliste.pdf`**: Seite für den Marktbesuch; baut `make einkauf`. Details: [Entscheidung 0026](docs/entscheidungen/0026-baumarktdaten-und-einkaufsliste-generiert.md).
+- **`docs/etiketten.pdf`**, **`docs/etiketten-legende.pdf`**: Werkstatt-Etiketten für den Thermoking und Legende; baut `make etiketten`, druckt `make etiketten-drucken`. Details: [Entscheidung 0023](docs/entscheidungen/0023-werkstatt-etiketten-fuer-thermoking.md).
+- **PDF-Satz:** Typst, IBM Plex Sans/Mono und gemeinsame Vorlagen; Details: [Entscheidung 0025](docs/entscheidungen/0025-pdf-toolchain-typst-und-schriften.md).
 
-Die BenchUp-App-Einstellungen für Materialkatalog, Preise und Leim sind Geräte-Einstellungen und nicht Teil des Builds; siehe [ADR 0020](docs/adr/0020-benchup-app-einstellungen-nicht-im-build.md).
+Die BenchUp-App-Einstellungen für Materialkatalog, Preise und Leim sind Geräte-Einstellungen und nicht Teil des Builds; siehe [Entscheidung 0020](docs/entscheidungen/0020-benchup-app-einstellungen-nicht-im-build.md).
 
 ## Klappen
 
-Rahmen A um die beiden Bolzen in die Öffnung von Rahmen B drehen. Es wird nichts gelöst; das Paket ist etwa 38 mm dick. Siehe [ADR 0001](docs/adr/0001-faltbarer-x-bock-aus-zwei-rahmen.md) und [ADR 0003](docs/adr/0003-rahmenmasse-und-klappbarkeit.md).
+Rahmen A um die beiden Bolzen in die Öffnung von Rahmen B drehen. Es wird nichts gelöst; das Paket ist etwa 38 mm dick. Siehe [Entscheidung 0001](docs/entscheidungen/0001-faltbarer-x-bock-aus-zwei-rahmen.md) und [Entscheidung 0003](docs/entscheidungen/0003-rahmenmasse-und-klappbarkeit.md).
 
 ## Anpassen
 
-Alle Maße rechnet `tools/build_model.py` aus den Konstanten oben im Skript und schreibt daraus das Rezept `build.bup.jsonl`; ändern und neu bauen. Welche Stellschrauben es gibt und wie sie sich koppeln, steht in [ADR 0004](docs/adr/0004-auflagen-neigung-und-gekoppelte-geometrie.md); der parametrische Workflow in [ADR 0018](docs/adr/0018-parametrisches-modell-und-rezept-als-quelle.md). Für ein anderes Instrument die Konstanten anpassen und neu bauen.
+Alle Maße rechnet `tools/build_model.py` aus den Konstanten oben im Skript und schreibt daraus das Rezept `build.bup.jsonl`; ändern und neu bauen. Welche Stellschrauben es gibt und wie sie sich koppeln, steht in [Entscheidung 0004](docs/entscheidungen/0004-auflagen-neigung-und-gekoppelte-geometrie.md); der parametrische Workflow in [Entscheidung 0018](docs/entscheidungen/0018-parametrisches-modell-und-rezept-als-quelle.md). Für ein anderes Instrument die Konstanten anpassen und neu bauen.
 
 ## Dateien
 
@@ -137,10 +137,10 @@ python3 tools/set_finish.py hackbrettstaender.bup
 
 ## Build-Produkt und Veröffentlichung
 
-`hackbrettstaender.bup` ist ein Build-Produkt aus `build.bup.jsonl` und den Skripten; `make` baut und überschreibt sie, App-Zustand geht dabei verloren. Details: [ADR 0019](docs/adr/0019-bup-ist-build-produkt.md).
+`hackbrettstaender.bup` ist ein Build-Produkt aus `build.bup.jsonl` und den Skripten; `make` baut und überschreibt sie, App-Zustand geht dabei verloren. Details: [Entscheidung 0019](docs/entscheidungen/0019-bup-ist-build-produkt.md).
 
-`make dist` sammelt die fertigen Dateien in `dist/`; `.github/workflows/assets.yml` baut dieselbe Sammlung und hängt sie an Releases. Details: [ADR 0027](docs/adr/0027-reproduzierbare-assets-und-releases.md).
+`make dist` sammelt die fertigen Dateien in `dist/`; `.github/workflows/assets.yml` baut dieselbe Sammlung und hängt sie an Releases. Details: [Entscheidung 0027](docs/entscheidungen/0027-reproduzierbare-assets-und-releases.md).
 
 ## Annahmen und offene Punkte
 
-Die bekannten Modellgrenzen und offenen Punkte stehen in den ADRs: Instrumentenmaße ([ADR 0003](docs/adr/0003-rahmenmasse-und-klappbarkeit.md), [ADR 0018](docs/adr/0018-parametrisches-modell-und-rezept-als-quelle.md)), Domino-Nachbereitung ([ADR 0009](docs/adr/0009-domino-verbindungen-per-nachbereitungsskript.md)), vordere Auflage ([ADR 0012](docs/adr/0012-vordere-auflage-auf-zwei-kloetzen.md)), Kantenrundung ([ADR 0015](docs/adr/0015-kantenrundung-nur-in-der-werkstatt.md)), Holzton ([ADR 0016](docs/adr/0016-holzton-als-farbflaeche.md)) und Fußgehrung ([ADR 0005](docs/adr/0005-saegeblattwinkel-und-fussgehrung.md)). Offene BenchUp-Feature-Requests: siehe [ADR 0020](docs/adr/0020-benchup-app-einstellungen-nicht-im-build.md). Alle Entscheidungen im Überblick: [ADR-Index](docs/adr/README.md).
+Die bekannten Modellgrenzen und offenen Punkte stehen in den Entscheidungen: Instrumentenmaße ([Entscheidung 0003](docs/entscheidungen/0003-rahmenmasse-und-klappbarkeit.md), [Entscheidung 0018](docs/entscheidungen/0018-parametrisches-modell-und-rezept-als-quelle.md)), Domino-Nachbereitung ([Entscheidung 0009](docs/entscheidungen/0009-domino-verbindungen-per-nachbereitungsskript.md)), vordere Auflage ([Entscheidung 0012](docs/entscheidungen/0012-vordere-auflage-auf-zwei-kloetzen.md)), Kantenrundung ([Entscheidung 0015](docs/entscheidungen/0015-kantenrundung-nur-in-der-werkstatt.md)), Holzton ([Entscheidung 0016](docs/entscheidungen/0016-holzton-als-farbflaeche.md)) und Fußgehrung ([Entscheidung 0005](docs/entscheidungen/0005-saegeblattwinkel-und-fussgehrung.md)). Offene BenchUp-Feature-Requests: siehe [Entscheidung 0020](docs/entscheidungen/0020-benchup-app-einstellungen-nicht-im-build.md). Alle Entscheidungen im Überblick: [Entscheidungsindex](docs/entscheidungen/README.md).

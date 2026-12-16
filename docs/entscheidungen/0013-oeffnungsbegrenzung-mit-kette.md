@@ -1,4 +1,4 @@
-# ADR 0013: Öffnungsbegrenzung mit verstellbarer Kette
+# Entscheidung 0013: Öffnungsbegrenzung mit verstellbarer Kette
 
 - **Status:** Angenommen
 
@@ -14,7 +14,7 @@ Implizit ist damit entschieden, eine einfache mechanische Glieder-Kette statt ei
 
 ## Konsequenzen
 
-Kette, Haken und Ösen stehen auf der Einkaufsliste (ADR 0026). Die Einstellung kann ohne Werkzeug über die Kettenglieder angepasst werden. Die Kette ist nicht Teil des modellierten Rahmens.
+Kette, Haken und Ösen stehen auf der Einkaufsliste (Entscheidung 0026). Die Einstellung kann ohne Werkzeug über die Kettenglieder angepasst werden. Die Kette ist nicht Teil des modellierten Rahmens.
 
 ## Quelle
 

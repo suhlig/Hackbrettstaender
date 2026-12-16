@@ -1,4 +1,4 @@
-# ADR 0023: Werkstatt-Etiketten im eigenen Layout für den Thermoking
+# Entscheidung 0023: Werkstatt-Etiketten im eigenen Layout für den Thermoking
 
 - **Status:** Angenommen
 

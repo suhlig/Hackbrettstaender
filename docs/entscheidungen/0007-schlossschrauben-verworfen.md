@@ -1,4 +1,4 @@
-# ADR 0007: Schlossschrauben verworfen
+# Entscheidung 0007: Schlossschrauben verworfen
 
 - **Status:** Angenommen
 

@@ -1,4 +1,4 @@
-# ADR 0009: Domino-Verbindungen per Nachbereitungsskript ins Modell schreiben
+# Entscheidung 0009: Domino-Verbindungen per Nachbereitungsskript ins Modell schreiben
 
 - **Status:** Angenommen
 
@@ -14,7 +14,7 @@ Implizit ist damit entschieden, für eine Modellfunktion, die das CLI nicht abbi
 
 ## Konsequenzen
 
-Der Build in `Makefile` enthält den Schritt `python3 tools/add_dominoes.py` nach dem Batch-Aufbau. Wer die `.bup` neu aus dem Rezept baut, muss das Skript mitlaufen lassen, sonst fehlen die Dominos. Durch die Domino-Taschen greifen weitere BenchUp-Einschränkungen, insbesondere bei der Kantenrundung (ADR 0015).
+Der Build in `Makefile` enthält den Schritt `python3 tools/add_dominoes.py` nach dem Batch-Aufbau. Wer die `.bup` neu aus dem Rezept baut, muss das Skript mitlaufen lassen, sonst fehlen die Dominos. Durch die Domino-Taschen greifen weitere BenchUp-Einschränkungen, insbesondere bei der Kantenrundung (Entscheidung 0015).
 
 ## Quelle
 
@@ -23,4 +23,4 @@ Der Build in `Makefile` enthält den Schritt `python3 tools/add_dominoes.py` nac
 ## Referenzen
 
 - BenchUp [#37: add_joint/set_joint reject Domino, Biscuit, Groove and LooseTongue, which the core and the app already have](https://github.com/zerobuck3d/benchup/issues/37) — genau die Lücke, für die `tools/add_dominoes.py` als Workaround existiert.
-- BenchUp [#38: Router profiles fail on a board with a domino/biscuit pocket: “Each body must be a closed solid”](https://github.com/zerobuck3d/benchup/issues/38) — Folge der Domino-Taschen für die Kantenrundung, ausgeführt in [ADR 0015](0015-kantenrundung-nur-in-der-werkstatt.md).
+- BenchUp [#38: Router profiles fail on a board with a domino/biscuit pocket: “Each body must be a closed solid”](https://github.com/zerobuck3d/benchup/issues/38) — Folge der Domino-Taschen für die Kantenrundung, ausgeführt in [Entscheidung 0015](0015-kantenrundung-nur-in-der-werkstatt.md).

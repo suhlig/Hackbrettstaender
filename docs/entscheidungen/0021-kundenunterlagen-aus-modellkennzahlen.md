@@ -1,4 +1,4 @@
-# ADR 0021: Kundenunterlagen aus Modellkennzahlen statt BenchUp-Ausgaben
+# Entscheidung 0021: Kundenunterlagen aus Modellkennzahlen statt BenchUp-Ausgaben
 
 - **Status:** Angenommen
 
@@ -20,7 +20,7 @@ Implizit ist entschieden, für das Kundendokument einen eigenen Generator auf de
 
 ## Konsequenzen
 
-`tools/make_kundenunterlagen.py` und `tools/build_model.py` müssen bei Geometrieänderungen gemeinsam gepflegt werden, damit Zeichnung und Modell nicht auseinanderlaufen. Die Kundenunterlagen sind unabhängig von den App-Preisen und vom App-Zustand. Die Zeit steht getrennt im Dokument und wird nicht in Geld umgerechnet (ADR 0022).
+`tools/make_kundenunterlagen.py` und `tools/build_model.py` müssen bei Geometrieänderungen gemeinsam gepflegt werden, damit Zeichnung und Modell nicht auseinanderlaufen. Die Kundenunterlagen sind unabhängig von den App-Preisen und vom App-Zustand. Die Zeit steht getrennt im Dokument und wird nicht in Geld umgerechnet (Entscheidung 0022).
 
 ## Quelle
 

@@ -1,4 +1,4 @@
-# ADR 0019: Die `.bup` ist Build-Produkt, nicht bearbeitete Quelldatei
+# Entscheidung 0019: Die `.bup` ist Build-Produkt, nicht bearbeitete Quelldatei
 
 - **Status:** Angenommen
 

@@ -1,4 +1,4 @@
-# ADR 0022: Kalkulation, Rundung und getrennte Zeitangaben
+# Entscheidung 0022: Kalkulation, Rundung und getrennte Zeitangaben
 
 - **Status:** Angenommen
 

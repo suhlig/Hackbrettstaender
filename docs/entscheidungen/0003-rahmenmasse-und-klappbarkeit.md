@@ -1,4 +1,4 @@
-# ADR 0003: Rahmenmaße und Klappbarkeit
+# Entscheidung 0003: Rahmenmaße und Klappbarkeit
 
 - **Status:** Angenommen
 
@@ -19,7 +19,7 @@ Die Maße sind auf das konkrete Instrument ausgelegt. Die implizite Entscheidung
 
 ## Konsequenzen
 
-Rahmen A kann nicht breiter als die Öffnung von B werden. Änderungen an Instrument, Rahmentiefe oder Klappmechanik wirken auf beide Rahmen und die gekoppelte Geometrie (ADR 0004). Ein anderes Hackbrett erfordert das Anpassen der Konstanten in `tools/build_model.py` und einen Neubau.
+Rahmen A kann nicht breiter als die Öffnung von B werden. Änderungen an Instrument, Rahmentiefe oder Klappmechanik wirken auf beide Rahmen und die gekoppelte Geometrie (Entscheidung 0004). Ein anderes Hackbrett erfordert das Anpassen der Konstanten in `tools/build_model.py` und einen Neubau.
 
 ## Quelle
 

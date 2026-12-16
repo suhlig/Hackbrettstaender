@@ -1,4 +1,4 @@
-# ADR 0020: BenchUp-App-Einstellungen sind kein Teil des Builds
+# Entscheidung 0020: BenchUp-App-Einstellungen sind kein Teil des Builds
 
 - **Status:** Angenommen
 

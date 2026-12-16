@@ -1,4 +1,4 @@
-# ADR 0014: Oberfläche: Schleifen 120/180/240 und eine Ölschicht
+# Entscheidung 0014: Oberfläche: Schleifen 120/180/240 und eine Ölschicht
 
 - **Status:** Angenommen
 
@@ -14,7 +14,7 @@ Implizit ist entschieden, nur eine Ölschicht vorzusehen und die drei Schleifgä
 
 ## Konsequenzen
 
-Die Zeit- und Trocknungswerte des Modells beruhen auf dieser Vorgabe (8 Dominos, drei Schleifgänge, eine Ölschicht: 1,2 h Arbeit plus 24 h Trocknung). Nach jedem Neubau aus dem Rezept muss `set_finish.py` laufen; das Skript ist Teil des Builds. Das fertige geölte Holz wird kräftiger und röter als der Render (ADR 0016).
+Die Zeit- und Trocknungswerte des Modells beruhen auf dieser Vorgabe (8 Dominos, drei Schleifgänge, eine Ölschicht: 1,2 h Arbeit plus 24 h Trocknung). Nach jedem Neubau aus dem Rezept muss `set_finish.py` laufen; das Skript ist Teil des Builds. Das fertige geölte Holz wird kräftiger und röter als der Render (Entscheidung 0016).
 
 ## Quelle
 

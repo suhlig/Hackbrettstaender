@@ -1,4 +1,4 @@
-# ADR 0004: Auflagen, Neigung und gekoppelte Geometrie
+# Entscheidung 0004: Auflagen, Neigung und gekoppelte Geometrie
 
 - **Status:** Angenommen
 
@@ -23,7 +23,7 @@ Die implizite Entscheidung ist, die Geometrie nicht im Modell oder in der App zu
 
 ## Konsequenzen
 
-Eine Änderung an einer Kennzahl zieht Winkel, Längen, Kreuzungshöhe und Zuschnitt mit. Modell, Kundenunterlagen und Etiketten bleiben nur dann konsistent, wenn sie alle aus denselben Konstanten in `tools/build_model.py` erzeugt werden (ADR 0018 und ADR 0021).
+Eine Änderung an einer Kennzahl zieht Winkel, Längen, Kreuzungshöhe und Zuschnitt mit. Modell, Kundenunterlagen und Etiketten bleiben nur dann konsistent, wenn sie alle aus denselben Konstanten in `tools/build_model.py` erzeugt werden (Entscheidung 0018 und Entscheidung 0021).
 
 ## Quelle
 

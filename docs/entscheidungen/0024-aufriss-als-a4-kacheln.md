@@ -1,4 +1,4 @@
-# ADR 0024: 1:1-Aufriss als gekachelte A4-Seiten
+# Entscheidung 0024: 1:1-Aufriss als gekachelte A4-Seiten
 
 - **Status:** Angenommen
 

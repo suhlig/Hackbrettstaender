@@ -1,4 +1,4 @@
-# ADR 0026: Baumarktdaten und Einkaufsliste generiert und aktualisiert
+# Entscheidung 0026: Baumarktdaten und Einkaufsliste generiert und aktualisiert
 
 - **Status:** Angenommen
 

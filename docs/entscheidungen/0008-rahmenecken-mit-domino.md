@@ -1,4 +1,4 @@
-# ADR 0008: Rahmenecken als stumpfer Stoß mit Domino 6 × 40 mm
+# Entscheidung 0008: Rahmenecken als stumpfer Stoß mit Domino 6 × 40 mm
 
 - **Status:** Angenommen
 
@@ -16,7 +16,7 @@ An der Kreuzung bleibt es bei den zwei M8-Bolzen: Dort würde ein Domino das Fal
 
 ## Konsequenzen
 
-Es gibt acht Domino-Verbindungen, die im Modell als echte Holzerbindung enthalten sind (ADR 0009). Die Platzierung ist an allen Ecken identisch und aus den Rahmenmaßen ableitbar. Die Kreuzung bleibt ausschließlich geschraubt.
+Es gibt acht Domino-Verbindungen, die im Modell als echte Holzerbindung enthalten sind (Entscheidung 0009). Die Platzierung ist an allen Ecken identisch und aus den Rahmenmaßen ableitbar. Die Kreuzung bleibt ausschließlich geschraubt.
 
 ## Quelle
 

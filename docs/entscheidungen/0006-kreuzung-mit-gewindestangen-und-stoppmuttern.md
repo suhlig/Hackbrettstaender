@@ -1,4 +1,4 @@
-# ADR 0006: Kreuzung mit zwei M8-Gewindestangen und Stoppmuttern
+# Entscheidung 0006: Kreuzung mit zwei M8-Gewindestangen und Stoppmuttern
 
 - **Status:** Angenommen
 
@@ -25,7 +25,7 @@ Implizit enthalten ist die Entscheidung, Meterware und Gebinde zu kaufen und auf
 
 ## Konsequenzen
 
-Die Kosten je Ständer liegen bei rund 2,50 € Beschlägen; bei einem einzelnen Ständer kosten die Gebinde zusammen mehr. Der 2-mm-Spalt ist konstruktiv und muss erhalten bleiben. Die Stoppmuttern sind nicht in jedem Markt vorrätig (siehe ADR 0026).
+Die Kosten je Ständer liegen bei rund 2,50 € Beschlägen; bei einem einzelnen Ständer kosten die Gebinde zusammen mehr. Der 2-mm-Spalt ist konstruktiv und muss erhalten bleiben. Die Stoppmuttern sind nicht in jedem Markt vorrätig (siehe Entscheidung 0026).
 
 ## Quelle
 

@@ -1,4 +1,4 @@
-# ADR 0017: Modell-Überdeckungen als BenchUp-Workaround
+# Entscheidung 0017: Modell-Überdeckungen als BenchUp-Workaround
 
 - **Status:** Angenommen
 
@@ -14,7 +14,7 @@ Die implizite Entscheidung ist, die Überdeckung nur als Modellierungs-Workaroun
 
 ## Konsequenzen
 
-Die Stückliste der App weicht leicht von der Werkstatt-Tabelle ab. Zuschnitt, Kundenzeichnung und Etiketten müssen ihre Maße aus den Kennzahlen in `tools/build_model.py` nehmen, nicht aus `get_cut_list` (ADR 0021 und ADR 0023). Die Überdeckung ist bewusst klein und wird in der Fuge verdeckt.
+Die Stückliste der App weicht leicht von der Werkstatt-Tabelle ab. Zuschnitt, Kundenzeichnung und Etiketten müssen ihre Maße aus den Kennzahlen in `tools/build_model.py` nehmen, nicht aus `get_cut_list` (Entscheidung 0021 und Entscheidung 0023). Die Überdeckung ist bewusst klein und wird in der Fuge verdeckt.
 
 ## Quelle
 

@@ -1,4 +1,4 @@
-# ADR 0015: Kantenrundung R3 nur in der Werkstatt, nicht im Modell
+# Entscheidung 0015: Kantenrundung R3 nur in der Werkstatt, nicht im Modell
 
 - **Status:** Angenommen
 

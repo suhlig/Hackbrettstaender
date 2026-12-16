@@ -1,4 +1,4 @@
-# ADR 0005: Sägeblattwinkel und Fußgehrung in der Werkstatt
+# Entscheidung 0005: Sägeblattwinkel und Fußgehrung in der Werkstatt
 
 - **Status:** Angenommen
 

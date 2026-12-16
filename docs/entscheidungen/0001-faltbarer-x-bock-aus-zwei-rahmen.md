@@ -1,4 +1,4 @@
-# ADR 0001: Faltbarer X-Bock aus zwei geschlossenen Rechteckrahmen
+# Entscheidung 0001: Faltbarer X-Bock aus zwei geschlossenen Rechteckrahmen
 
 - **Status:** Angenommen
 
@@ -14,7 +14,7 @@ Beim Auf- und Abbau wird nichts gelöst: Die Rahmen drehen sich um die Bolzen, d
 
 ## Konsequenzen
 
-Die Geometrie beider Rahmen ist stark gekoppelt, weil der eine Rahmen in den anderen hineinklappen muss. Es gibt zwei Kreuzungspunkte und damit zwei Bolzen. Die Faltmechanik bestimmt die Breitenverhältnisse und die 2-mm-Fuge zwischen den Holmen (siehe ADR 0003 und ADR 0006).
+Die Geometrie beider Rahmen ist stark gekoppelt, weil der eine Rahmen in den anderen hineinklappen muss. Es gibt zwei Kreuzungspunkte und damit zwei Bolzen. Die Faltmechanik bestimmt die Breitenverhältnisse und die 2-mm-Fuge zwischen den Holmen (siehe Entscheidung 0003 und Entscheidung 0006).
 
 ## Quelle
 
