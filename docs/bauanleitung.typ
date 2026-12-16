@@ -41,7 +41,8 @@ Ein faltbarer X-Bock für ein Hackbrett: zwei geschlossene Rahmen aus gehobeltem
 
 #figure(
   image("iso.png", width: 62%),
-  caption: [Rahmen A (#(masse.rahmen_a_b) × #(masse.rahmen_a_h) mm) steht hinten, Rahmen B (#(masse.rahmen_b_b) × #(masse.rahmen_b_h) mm) liegt vorn und klappt zum Transport in B hinein.],
+  caption: [Abbildung 1: Rahmen A (#(masse.rahmen_a_b) × #(masse.rahmen_a_h) mm) steht hinten, Rahmen B (#(masse.rahmen_b_b) × #(masse.rahmen_b_h) mm) liegt vorn und klappt zum Transport in B hinein.],
+  numbering: none,
 )
 
 #table(
@@ -123,19 +124,7 @@ Aufteilung auf zwei Stollen, jeweils erst ein Ende putzen:
 
 Die Schnittenden müssen winklig sein, weil die Teile satt aufeinander stoßen. Teile beschriften: A oder B, und an den Holmen das Fußende und die Neigung markieren (A hinten #(masse.saege_a)°, B vorn #(masse.saege_b)°). Die Gehrung wird direkt auf das Fertigmaß geschnitten (Abschnitt 5); bis zur langen Gehrungskante braucht ein Holmende deshalb #(masse.gehrung_zugabe_b) bzw. #(masse.gehrung_zugabe_a) mm mehr, das sind die #(masse.holm_b_roh) und #(masse.holm_a_roh) in der Aufteilung. Die Längen in der Tabelle sind die fertigen Maße.
 
-Die nächsten beiden Seiten zeigen jeden Rahmen in seiner Ebene (true shape) im Maßstab 1:5, so wie er flach auf der Werkbank liegt. Die gestrichelten Rechtecke sind die Domino-Taschen; die Maße sind die Fertigmaße, gemessen an der kurzen Gehrungsseite.
-
-#pagebreak()
-#figure(
-  image("rahmen-a.svg"),
-  caption: [Rahmen A (hinten) in seiner Ebene, Maßstab 1:5, nach DIN 919-1 bemaßt. Gestrichelt die vier Domino-Taschen; oben sitzen sie in Holm und Traverse, unten in Holm und Riegel. Die #(masse.kreuzung_scharf) mm um die Kreuzung an der Holm-Innenkante sind bemaßt und bleiben nach dem Verleimen scharf (vor dem Fräsen abkleben). Gezeigt ist der flache Rahmen vor dem Gehrungsschnitt.],
-)
-
-#pagebreak()
-#figure(
-  image("rahmen-b.svg"),
-  caption: [Rahmen B (vorn) in seiner Ebene, Maßstab 1:5, nach DIN 919-1 bemaßt. Die beiden Klötze #(masse.klotz) × #(masse.klotz) mm liegen hinter den Holmen unter der oberen Traverse. Die untere Strebe sitzt hier #(masse.riegel_b_uk) mm über dem Fuß. Die #(masse.kreuzung_scharf) mm um die Kreuzung an der Holm-Innenkante sind bemaßt und bleiben nach dem Verleimen scharf (abkleben).],
-)
+Die beiden Rahmenzeichnungen stehen am Ende der Anleitung im Anhang: jeder Rahmen in seiner Ebene (true shape) im Maßstab 1:5, so wie er flach auf der Werkbank liegt. Die gestrichelten Rechtecke sind die Domino-Taschen; die Maße sind die Fertigmaße, gemessen an der kurzen Gehrungsseite.
 
 = Ecken: Dominos
 
@@ -168,10 +157,7 @@ Weil die Rahmen geneigt stehen, liegt ein rechtwinklig abgesägtes Holmende sons
 - Welche Seite tief liegt, zeigt der Probelauf: In der geneigten Lage berührt nur eine Kante den Boden; der Schnitt nimmt sie weg.
 - Nach dem Schnitt liegt die Gehrungsfläche im aufgestellten Ständer waagerecht auf.
 
-#figure(
-  image("fussgehrung.png", width: 80%),
-  caption: [Holmende isometrisch. Das Sägeblatt steht auf #(masse.saege_b)° (vorn) bzw. #(masse.saege_a)° (hinten); die Rahmenneigung rechnet sich zu #(masse.neigung_b)° bzw. #(masse.neigung_a)°, die Rundung liegt unter #(masse.saege_fehler) mm. Gestrichelt die ursprüngliche Stirnfläche, an der der Winkel gemessen wird. Die Länge folgt aus dem Zuschnitt.],
-)
+Die isometrische Darstellung der Fußgehrung steht im Anhang als Abbildung 4.
 
 Kontrolle: Beide Rahmen aufstellen; jeder muss satt und ohne Kippeln auf der Bank stehen. Ein Lineal unter der Strebe muss Luft haben.
 
@@ -213,12 +199,14 @@ Gerundet wird *nach dem Verleimen*, mit *#(masse.kanten_r_text)* auf allen Läng
 
 #figure(
   image("kantenrundung.png", width: 100%),
-  caption: [Kantenrundung #(masse.kanten_r_text) nach dem Verleimen. Links: Die Längskanten laufen mit #(masse.kanten_r_text) durch die Stoßfuge. Rechts: In der Ecke erreicht der Fräser nicht den letzten Winkel; dort mit Feile und Schleifpapier nachhelfen. Dunkel: #(masse.kanten_r_text) gerundet.],
+  caption: [Abbildung 5: Kantenrundung #(masse.kanten_r_text) nach dem Verleimen. Links: Die Längskanten laufen mit #(masse.kanten_r_text) durch die Stoßfuge. Rechts: In der Ecke erreicht der Fräser nicht den letzten Winkel; dort mit Feile und Schleifpapier nachhelfen. Dunkel: #(masse.kanten_r_text) gerundet.],
+  numbering: none,
 )
 
 #figure(
   image("seite.svg"),
-  caption: [Der Ständer von der Seite, nach DIN 919-1 bemaßt (Maßstab 1:5): Kreuzung bei #(masse.kreuzung) mm, Auflagen #(masse.auflage_abstand) mm auseinander. Am Holm bleibt die Innenkante #(masse.kreuzung_scharf) mm um die Kreuzung scharf.],
+  caption: [Abbildung 6: Der Ständer von der Seite, nach DIN 919-1 bemaßt (Maßstab 1:5): Kreuzung bei #(masse.kreuzung) mm, Auflagen #(masse.auflage_abstand) mm auseinander. Am Holm bleibt die Innenkante #(masse.kreuzung_scharf) mm um die Kreuzung scharf.],
+  numbering: none,
 )
 
 Warum die Ausnahme an der Kreuzung: Die Kunststoffscheibe ist #(masse.scheibe_kunststoff_d) mm groß, die Flächen im Spalt sind #(masse.staerke) mm breit, und weil die Holme im #(masse.oeffnung)°-Winkel zusammentreffen, muss die Scheibe in die Schnittfläche zweier #(masse.staerke)-mm-Bänder passen. Da bleibt #(masse.scheibe_luft) mm Luft je Seite. Eine #(masse.kanten_radius)-mm-Rundung nimmt #(masse.kanten_abtrag) mm weg; die Scheibe läge dann auf der Wölbung statt auf der Fläche und würde beim Klappen als Keil wirken.
@@ -333,3 +321,20 @@ Den Haken der Kette aushängen, dann Rahmen A um die beiden Bolzen in die Öffnu
 - Beschläge mit Produktlinks und Bestand je Markt – `docs/beschlaege-bauhaus.md`
 - Modell und Ansichten – `hackbrettstaender.bup`, `docs/iso.png`, `docs/seite.svg`, `docs/front.png`
 - Aufbau von Null – `tools/build_model.py` erzeugt `build.bup.jsonl`, danach `tools/add_dominoes.py` für die acht Dominos
+
+Die Zeichnungen folgen am Ende des Anhangs als eigene Blätter.
+
+#page(width: 150mm, height: 238mm, margin: 0pt, header: none, footer: none, numbering: none)[
+  #image("rahmen-a.svg", width: 150mm, height: 238mm)
+]
+
+#page(width: 150mm, height: 238mm, margin: 0pt, header: none, footer: none, numbering: none)[
+  #image("rahmen-b.svg", width: 150mm, height: 238mm)
+]
+
+#pagebreak()
+#figure(
+  image("fussgehrung.png", width: 80%),
+  caption: [Abbildung 4: Holmende isometrisch. Das Sägeblatt steht auf #(masse.saege_b)° (vorn) bzw. #(masse.saege_a)° (hinten); die Rahmenneigung rechnet sich zu #(masse.neigung_b)° bzw. #(masse.neigung_a)°, die Rundung liegt unter #(masse.saege_fehler) mm. Gestrichelt die ursprüngliche Stirnfläche, an der der Winkel gemessen wird. Die Länge folgt aus dem Zuschnitt.],
+  numbering: none,
+)

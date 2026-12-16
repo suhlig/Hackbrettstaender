@@ -36,7 +36,7 @@
 
 Für ein Hackbrett: ein faltbarer X-Bock aus zwei geschlossenen Rechteckrahmen aus Buchenleimholz. Rahmen A steht hinten, ist schmaler und höher; Rahmen B steht vorn, ist breiter und trägt die vordere Auflage auf zwei Klötzen. An den Kreuzungspunkten halten zwei M8-Bolzen die Rahmen zusammen; zum Transport liegt A in der Öffnung von B.
 
-Die nächsten Seiten zeigen die Seitenansicht und jeden Rahmen in seiner Ebene (true shape) mit den Fertigmaßen im Maßstab 1:5, nach DIN 919-1 bemaßt. Danach folgen die Stückliste, die Beschläge, die Materialkosten und die erfasste Arbeitszeit.
+Die bemaßten Zeichnungen von der Seitenansicht und den beiden Rahmen stehen am Ende des Dokuments im Anhang. Danach folgen die Erläuterungen zu den Rahmen, die Stückliste, die Beschläge, die Materialkosten und die erfasste Arbeitszeit.
 
 #figure(
   image("iso.png", width: 70%),
@@ -67,30 +67,13 @@ Die nächsten Seiten zeigen die Seitenansicht und jeden Rahmen in seiner Ebene (
 
 #pagebreak()
 
-#figure(
-  image("seite.svg"),
-  caption: [Seitenansicht nach DIN 919-1 (Maßstab 1:5): die Rahmen kreuzen sich bei #(masse.kreuzung) mm; die Auflagen liegen #(masse.auflage_vorn) und #(masse.auflage_hinten) mm hoch.],
-)
-
-#pagebreak()
-
 = Rahmen A (hinten)
-
-#figure(
-  image("rahmen-a.svg"),
-  caption: [Rahmen A in seiner Ebene, nach DIN 919-1 bemaßt (Maßstab 1:5).],
-)
 
 Rahmen A ist #rahmen_a.breite mm breit und #rahmen_a.hoehe mm hoch. Die Holme laufen vom Fuß bis unter die obere Traverse und sind #(masse.holm_a) mm lang; die untere Strebe sitzt #rahmen_a.riegel_uk mm über dem Fuß und damit im aufgestellten Ständer #(masse.riegel_a_licht) mm über dem Boden (Rahmen A steht unten vorn, die Füße haben darunter Platz); sie ist #(masse.riegel_a_len) mm lang und #(masse.breite) mm hoch. Die obere Traverse läuft über die volle Rahmenbreite.
 
 #pagebreak()
 
 = Rahmen B (vorn)
-
-#figure(
-  image("rahmen-b.svg"),
-  caption: [Rahmen B in seiner Ebene, nach DIN 919-1 bemaßt (Maßstab 1:5).],
-)
 
 Rahmen B ist #rahmen_b.breite mm breit und #rahmen_b.hoehe mm hoch. Die Holme sind #(masse.holm_b) mm lang, die untere Strebe #(masse.riegel_b_len) mm. Sie sitzt #rahmen_b.riegel_uk mm über dem Fuß. Die beiden Klötze #(masse.klotz) × #(masse.klotz) mm sitzen hinter den Holmen unter der oberen Traverse; ihre Oberkante liegt bei #(masse.auflage_vorn) mm über dem Boden und bildet die vordere Auflage.
 
@@ -164,3 +147,19 @@ Die Modellschätzung rechnet #modell_detail. Dazu kommen #modell_trocknung Trock
 - Zeit: erfasste Projektzeit; Fertigung als Erfahrungswert, Modellschätzung für Dominos, Schleifen und Ölen.
 
 Für die Werkstatt gilt die Bauanleitung; diese Zeichnungen dienen der Übersicht und der Maßkontrolle.
+
+= Anhang
+
+Die bemaßten Zeichnungen folgen auf den nächsten Seiten als eigene Blätter.
+
+#page(width: 150mm, height: 238mm, margin: 0pt, header: none, footer: none, numbering: none)[
+  #image("seite.svg", width: 150mm, height: 238mm)
+]
+
+#page(width: 150mm, height: 238mm, margin: 0pt, header: none, footer: none, numbering: none)[
+  #image("rahmen-a.svg", width: 150mm, height: 238mm)
+]
+
+#page(width: 150mm, height: 238mm, margin: 0pt, header: none, footer: none, numbering: none)[
+  #image("rahmen-b.svg", width: 150mm, height: 238mm)
+]
