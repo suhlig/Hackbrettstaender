@@ -1,6 +1,8 @@
 # Entscheidung 0011: Zuschnitt aus zwei Regalstollen
 
-- **Status:** Angenommen
+- **Status:** Abgelöst durch [Entscheidung 0030](0030-zuschnitt-aus-drei-regalstollen.md)
+
+In der Werkstatt reichten zwei Stollen nicht; der tatsächliche Zuschnitt brauchte einen dritten, von dem rund 2 m übrig bleiben. Siehe [Entscheidung 0030](0030-zuschnitt-aus-drei-regalstollen.md).
 
 ## Kontext
 

@@ -14,7 +14,7 @@ Die Entscheidung schließt implizit ein, keilgezinkte Regalstollen als Werkstoff
 
 ## Konsequenzen
 
-Das fertige Querschnittsmaß ist 40 × 18 mm; die Differenz zum Rohprofil ist die Hobelzugabe. Preise, Gewichte und Marktbestand werden aus den produzierten Bauhaus-Listen genommen (siehe Entscheidung 0026). Der Zuschnitt ist auf zwei Stollen ausgelegt (siehe Entscheidung 0011).
+Das fertige Querschnittsmaß ist 40 × 18 mm; die Differenz zum Rohprofil ist die Hobelzugabe. Preise, Gewichte und Marktbestand werden aus den produzierten Bauhaus-Listen genommen (siehe Entscheidung 0026). Der Zuschnitt ist auf drei Stollen ausgelegt (siehe Entscheidung 0030).
 
 ## Quelle
 

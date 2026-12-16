@@ -32,7 +32,7 @@ Die Bretter sind im Modell im warmen Buchenton RGB 208/168/150 eingefärbt; die 
 
 ## Zuschnitt
 
-Fertigmaße, gemessen an der kurzen Seite der Gehrung; geschnitten wird mit geneigtem Sägeblatt direkt auf dieses Maß. Winkel, Gehrungszugabe und Überdeckung im Modell: [Entscheidung 0005](docs/entscheidungen/0005-saegeblattwinkel-und-fussgehrung.md) und [Entscheidung 0017](docs/entscheidungen/0017-modell-ueberdeckungen-als-workaround.md). Aufteilung auf zwei Stollen (rund 30 cm Rest): [Entscheidung 0011](docs/entscheidungen/0011-zuschnitt-aus-zwei-regalstollen.md).
+Fertigmaße, gemessen an der kurzen Seite der Gehrung; geschnitten wird mit geneigtem Sägeblatt direkt auf dieses Maß. Winkel, Gehrungszugabe und Überdeckung im Modell: [Entscheidung 0005](docs/entscheidungen/0005-saegeblattwinkel-und-fussgehrung.md) und [Entscheidung 0017](docs/entscheidungen/0017-modell-ueberdeckungen-als-workaround.md). Aufteilung auf drei Stollen (rund 2 m Rest): [Entscheidung 0030](docs/entscheidungen/0030-zuschnitt-aus-drei-regalstollen.md).
 
 | Teil | Länge | Stück |
 |---|---|---|

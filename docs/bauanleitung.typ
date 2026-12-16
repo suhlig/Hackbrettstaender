@@ -37,7 +37,7 @@
 #line(length: 100%, stroke: 0.8pt)
 #v(0.8em)
 
-Ein faltbarer X-Bock für ein Hackbrett: zwei geschlossene Rahmen aus gehobeltem Buchenleimholz #(masse.breite) × #(masse.staerke) mm, #(masse.domino_anzahl) Dominos, zwei Bolzen, zwei Auflageklötze. Etwa ein Tag in der Werkstatt, rund 20 € Material.
+Ein faltbarer X-Bock für ein Hackbrett: zwei geschlossene Rahmen aus gehobeltem Buchenleimholz #(masse.breite) × #(masse.staerke) mm, #(masse.domino_anzahl) Dominos, zwei Bolzen, zwei Auflageklötze. Etwa ein Tag in der Werkstatt, rund 35 € Material.
 
 #figure(
   image("iso.png", width: 62%),
@@ -66,7 +66,7 @@ Ein faltbarer X-Bock für ein Hackbrett: zwei geschlossene Rahmen aus gehobeltem
 
 == Holz
 
-Zwei Regalstollen Buche, #(masse.stock_lang) × #(masse.rohbreite) × #(masse.rohstaerke) mm, zusammen 11,20 €. Vor dem Zuschnitt werden sie auf #(masse.breite) × #(masse.staerke) mm gehobelt. Nach dem Zuschnitt blieben im gebauten Ständer rund 30 cm übrig. Preise, Gewichte und Bestand der Märkte stehen in `docs/regalstollen-bauhaus.md`.
+#(masse.stollen_anzahl) Regalstollen Buche, #(masse.stock_lang) × #(masse.rohbreite) × #(masse.rohstaerke) mm, zusammen 16,80 €. Vor dem Zuschnitt werden sie auf #(masse.breite) × #(masse.staerke) mm gehobelt. Vom letzten Stollen bleiben nach dem Zuschnitt rund #(masse.stollen_rest_m) m übrig. Preise, Gewichte und Bestand der Märkte stehen in `docs/regalstollen-bauhaus.md`.
 
 Alle Maße und Fräsungen rechnen mit dem *gehobelten* Querschnitt von #(masse.breite) × #(masse.staerke) mm. Ein krummer oder verdrehter Stollen wird aussortiert, nicht gerichtet.
 
@@ -117,10 +117,13 @@ Produktlinks, Preise und Bestand der Beschläge: `docs/beschlaege-bauhaus.md`. J
 
 Die Holme reichen vom Boden bis zur oberen Traverse und sind um deren Breite kürzer als die Rahmenhöhe: #(masse.rahmen_a_h) − #(masse.breite) = #(masse.holm_a) und #(masse.rahmen_b_h) − #(masse.breite) = #(masse.holm_b) mm. Die unteren Streben sitzen zwischen ihnen: #(masse.rahmen_a_b) − 2 × #(masse.breite) = #(masse.riegel_a_len) und #(masse.rahmen_b_b) − 2 × #(masse.breite) = #(masse.riegel_b_len) mm. Die Strebe von Rahmen B sitzt #(masse.riegel_b_uk) mm über dem Fuß. Die Strebe von Rahmen A sitzt #(masse.riegel_a_uk) mm über dem Fuß; Rahmen A steht unten vorn, deshalb liegt seine Strebe im aufgestellten Ständer #(masse.riegel_a_licht) mm über dem Boden und die Füße haben darunter Platz.
 
-Aufteilung auf zwei Stollen, jeweils erst ein Ende putzen:
+Aufteilung auf #(masse.stollen_anzahl) Stollen, jeweils erst ein Ende putzen:
 
 - Stollen 1: #(masse.holm_a_roh) (Holm A, #(masse.holm_a) + #(masse.gehrung_zugabe_a) mm Gehrung) + #(masse.holm_b_roh) (Holm B, #(masse.holm_b) + #(masse.gehrung_zugabe_b) mm Gehrung) + #(masse.rahmen_b_b) (Traverse B) + #(masse.riegel_a_len) (Riegel A) + #(masse.klotz) (Klotz)
-- Stollen 2: #(masse.holm_a_roh) (Holm A) + #(masse.holm_b_roh) (Holm B) + #(masse.riegel_b_len) (Riegel B) + #(masse.rahmen_a_b) (Traverse A) + #(masse.klotz) (Klotz)
+- Stollen 2: #(masse.holm_a_roh) (Holm A) + #(masse.holm_b_roh) (Holm B) + #(masse.riegel_b_len) (Riegel B)
+- Stollen 3: #(masse.rahmen_a_b) (Traverse A) + #(masse.klotz) (Klotz)
+
+Vom letzten Stollen bleiben nach dem Zuschnitt rund #(masse.stollen_rest_m) m übrig.
 
 Die Schnittenden müssen winklig sein, weil die Teile satt aufeinander stoßen. Teile beschriften: A oder B, und an den Holmen das Fußende und die Neigung markieren (A hinten #(masse.saege_a)°, B vorn #(masse.saege_b)°). Die Gehrung wird direkt auf das Fertigmaß geschnitten (Abschnitt 5); bis zur langen Gehrungskante braucht ein Holmende deshalb #(masse.gehrung_zugabe_b) bzw. #(masse.gehrung_zugabe_a) mm mehr, das sind die #(masse.holm_b_roh) und #(masse.holm_a_roh) in der Aufteilung. Die Längen in der Tabelle sind die fertigen Maße.
 

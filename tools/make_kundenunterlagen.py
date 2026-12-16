@@ -46,6 +46,8 @@ from build_model import (
     RIEGEL_UNTEN_HOEHE,
     ROH_BREITE,
     ROH_STAERKE,
+    STOCK_LANG,
+    STOLLEN_ANZAHL,
     fussversatz,
     massdaten,
     rahmen_daten,
@@ -132,8 +134,8 @@ def estimate_step(value: float) -> int:
 def round_estimate(value: float) -> float:
     """Auf den nächsten Schritt der Treppe aufrunden, nie abrunden.
 
-    Ein Voranschlag darf nicht unter den Einzelposten liegen; 25,67 € ergibt
-    deshalb 30 € und nicht 25 €. Der winzige Abzug fängt ein, dass eine Summe,
+    Ein Voranschlag darf nicht unter den Einzelposten liegen; 31,27 € ergibt
+    deshalb 35 € und nicht 30 €. Der winzige Abzug fängt ein, dass eine Summe,
     die genau auf einem Schritt liegt, durch Gleitkomma knapp darüber fällt.
     """
     step = estimate_step(value)
@@ -223,7 +225,7 @@ def costs() -> dict:
         and float(row["width_mm"]) == ROH_STAERKE
         and float(row["thickness_mm"]) == ROH_BREITE
     )
-    wood_pieces = 2
+    wood_pieces = STOLLEN_ANZAHL
     wood_total = float(wood["price_eur"]) * wood_pieces
 
     hardware_rows = [
@@ -507,7 +509,7 @@ def write_data(frames_data: list[dict], parts: list[dict], cost: dict,
     cost_rows = [
         (
             "Holz",
-            f"{cost['wood_pieces']} × Buchen-Regelstollen 2,5 m, "
+            f"{cost['wood_pieces']} × Buchen-Regalstollen {num(STOCK_LANG / 1000)} m, "
             f"{ROH_STAERKE:.0f} × {ROH_BREITE:.0f} mm, auf "
             f"{MATERIAL_BREITE:.0f} × {MATERIAL_STAERKE:.0f} mm gehobelt (inkl. Verschnitt)",
             eur(cost["wood_total"]),

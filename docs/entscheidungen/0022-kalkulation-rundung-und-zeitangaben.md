@@ -8,9 +8,9 @@ Der Kunde bekommt eine Materialkostenschätzung und eine Zeitangabe. Preise soll
 
 ## Entscheidung
 
-Die Materialkosten sind 11,20 € Holz, 2,47 € Beschläge und 12,00 € Verbrauchspauschale, zusammen 25,67 € (Preisstand 12.12.2026; der Verbrauch ist eine Annahme, kein belegter Preis). Die Beschläge sind anteilig aus den Gebinden gerechnet; bei einem einzelnen Ständer kosten die Gebinde zusammen mehr.
+Die Materialkosten sind 16,80 € Holz (drei Stollen), 2,47 € Beschläge und 12,00 € Verbrauchspauschale, zusammen 31,27 € (Preisstand 12.12.2026; der Verbrauch ist eine Annahme, kein belegter Preis). Die Beschläge sind anteilig aus den Gebinden gerechnet; bei einem einzelnen Ständer kosten die Gebinde zusammen mehr.
 
-Die Kundenschätzung ist nach der Rundungsregel auf **30 €** aufgerundet: immer nach oben, damit der Voranschlag die Einzelposten nicht unterschreitet; die Einzelposten bleiben die belegten Preise. Aufgerundet wird unter 50 € auf 5 €, unter 100 € auf 10 €, unter 500 € auf 50 €, darüber auf 100 € usw.
+Die Kundenschätzung ist nach der Rundungsregel auf **35 €** aufgerundet: immer nach oben, damit der Voranschlag die Einzelposten nicht unterschreitet; die Einzelposten bleiben die belegten Preise. Aufgerundet wird unter 50 € auf 5 €, unter 100 € auf 10 €, unter 500 € auf 50 €, darüber auf 100 € usw.
 
 Die Zeit steht getrennt im Dokument: 10,5 h bisher erfasst, ca. 8 h Fertigung als Erfahrungswert und eine Modellschätzung von 1,2 h Arbeit plus 24 h Trocknung für acht Dominos, drei Schleifgänge (120/180/240) und eine Ölschicht. Sie wird nicht in Geld umgerechnet.
 
@@ -18,7 +18,7 @@ Implizit ist entschieden, Verbrauchsmaterial als Annahme zu kennzeichnen und nic
 
 ## Konsequenzen
 
-Der Kunde sieht 25,67 € als Einzelposten-Summe und 30 € als gerundete Schätzung. Die 12,00 € Verbrauchspauschale muss durch echte Belege ersetzt oder bestätigt werden, wenn belastbare Kosten gebraucht werden. Die Zeitangaben stammen aus `docs/zeiterfassung.csv` und der Modellschätzung; ein Stundensatz ist bewusst nicht Teil des Dokuments.
+Der Kunde sieht 31,27 € als Einzelposten-Summe und 35 € als gerundete Schätzung. Die 12,00 € Verbrauchspauschale muss durch echte Belege ersetzt oder bestätigt werden, wenn belastbare Kosten gebraucht werden. Die Zeitangaben stammen aus `docs/zeiterfassung.csv` und der Modellschätzung; ein Stundensatz ist bewusst nicht Teil des Dokuments.
 
 ## Quelle
 

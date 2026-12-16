@@ -16,7 +16,7 @@ Jede Entscheidung folgt dem einfachen Schema **Status / Kontext / Entscheidung /
 | [0008](0008-rahmenecken-mit-domino.md) | Rahmenecken als stumpfer Stoß mit Domino 6 × 40 mm |
 | [0009](0009-domino-verbindungen-per-nachbereitungsskript.md) | Domino-Verbindungen per Nachbereitungsskript ins Modell schreiben |
 | [0010](0010-rahmenaufbau-und-asymmetrische-strebenhoehen.md) | Rahmenaufbau und asymmetrische Strebenhöhen |
-| [0011](0011-zuschnitt-aus-zwei-regalstollen.md) | Zuschnitt aus zwei Regalstollen |
+| [0011](0011-zuschnitt-aus-zwei-regalstollen.md) | Zuschnitt aus zwei Regalstollen (abgelöst durch 0030) |
 | [0012](0012-vordere-auflage-auf-zwei-kloetzen.md) | Vordere Auflage auf zwei Klötzen |
 | [0013](0013-oeffnungsbegrenzung-mit-kette.md) | Öffnungsbegrenzung mit verstellbarer Kette |
 | [0014](0014-oberflaeche-schleifen-und-oel.md) | Oberfläche: Schleifen 120/180/240 und eine Ölschicht |
@@ -35,3 +35,4 @@ Jede Entscheidung folgt dem einfachen Schema **Status / Kontext / Entscheidung /
 | [0027](0027-reproduzierbare-assets-und-releases.md) | Reproduzierbare Assets und Releases über GitHub Actions |
 | [0028](0028-stossfugen-mitrunden.md) | Stoßfugen werden mitgerundet |
 | [0029](0029-din-gerechte-zeichnungen.md) | DIN-gerechte Zeichnungen nach DIN 919-1 |
+| [0030](0030-zuschnitt-aus-drei-regalstollen.md) | Zuschnitt aus drei Regalstollen |

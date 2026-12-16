@@ -71,6 +71,8 @@ UEBERDECKUNG_UNTEN = 0.7  # verdeckte Überdeckung der unteren Strebe je Seite
                           # sonst in eine numerische Degeneration läuft)
 KLOTZ = 40.0              # Klötze 40 x 40, eine Materialbreite unter der Traverse
 STOCK_LANG = 2500.0
+STOLLEN_ANZAHL = 3        # Regalstollen, aus denen der Zuschnitt entsteht
+STOLLEN_REST = 2000.0     # bleiben vom letzten Stollen nach dem Zuschnitt (rund 2 m)
 
 # Ecken, Kreuzung und Oberfläche: dieselben Werte für Modell, Zeichnungen
 # und Dokumente.
@@ -440,6 +442,9 @@ def massdaten() -> dict[str, str]:
         "rohbreite": zahl(ROH_BREITE),
         "rohstaerke": zahl(ROH_STAERKE),
         "stock_lang": zahl(STOCK_LANG),
+        "stollen_anzahl": zahl(STOLLEN_ANZAHL),
+        "stollen_rest": zahl(STOLLEN_REST),
+        "stollen_rest_m": zahl(STOLLEN_REST / 1000.0),
         "auflage_vorn": zahl(AUFLAGE_VORN),
         "auflage_hinten": zahl(AUFLAGE_HINTEN),
         "auflage_abstand": zahl(AUFLAGE_ABSTAND),

@@ -1,6 +1,6 @@
 # Regalstollen bei Bauhaus
 
-Preis-, Gewichts- und Bestandsliste der keilgezinkten Regalstollen, alle 2,5 m lang. Die Tabellen holt `tools/refresh_bauhaus.py` direkt von bauhaus.info – nach einer Preisänderung oder wenn der Bestand interessiert, genügt ein Lauf mit `--refresh`. Aus diesem Sortiment kommen die zwei Stollen, aus denen der Ständer gebaut wird.
+Preis-, Gewichts- und Bestandsliste der keilgezinkten Regalstollen, alle 2,5 m lang. Die Tabellen holt `tools/refresh_bauhaus.py` direkt von bauhaus.info – nach einer Preisänderung oder wenn der Bestand interessiert, genügt ein Lauf mit `--refresh`. Aus diesem Sortiment kommen die drei Stollen, aus denen der Ständer gebaut wird.
 
 <!-- generated:start -->
 Stand: 2026-12-12
@@ -23,7 +23,7 @@ Stand: 2026-12-12
 
 ## Was das für den Ständer heißt
 
-Der Ständer braucht zwei Stollen à 2,5 m im Querschnitt 19 × 43 mm, also **11,20 €** Holz und rund **2,7 kg** – das ist der kleinste Posten am Bau. Die Beschläge der Kreuzung stehen mit Preisen und Produktlinks in `docs/beschlaege-bauhaus.md`; Dominos, Kette und Oberfläche kommen dazu und stehen in keiner der beiden Listen.
+Der Ständer braucht drei Stollen à 2,5 m im Querschnitt 19 × 43 mm, also **16,80 €** Holz und rund **4,1 kg** – das ist der kleinste Posten am Bau. Die Beschläge der Kreuzung stehen mit Preisen und Produktlinks in `docs/beschlaege-bauhaus.md`; Dominos, Kette und Oberfläche kommen dazu und stehen in keiner der beiden Listen.
 
 ## Muster
 
@@ -36,7 +36,7 @@ Der Ständer braucht zwei Stollen à 2,5 m im Querschnitt 19 × 43 mm, also **11
 
 ## Verfügbarkeit
 
-Der Bestand hängt am Markt und ändert sich täglich; die Tabellen sind eine Momentaufnahme vom Abruf. Für den Ständer braucht es zwei Stollen à 19 × 43 mm: ein Markt mit weniger als zwei Stück taugt nur als zweite Adresse, und online ist dieser Querschnitt nicht immer lieferbar (dann steht dort „Benachrichtigen sobald verfügbar“). Die anderen Querschnitte, auch die Eiche, sind meist online zu haben.
+Der Bestand hängt am Markt und ändert sich täglich; die Tabellen sind eine Momentaufnahme vom Abruf. Für den Ständer braucht es drei Stollen à 19 × 43 mm: ein Markt mit weniger als drei Stück taugt nur als zweite Adresse, und online ist dieser Querschnitt nicht immer lieferbar (dann steht dort „Benachrichtigen sobald verfügbar“). Die anderen Querschnitte, auch die Eiche, sind meist online zu haben.
 
 <!-- availability:start -->
 Stand: 2026-12-12. Entfernungen ab 71149 Bondorf, höchstens 50 km.

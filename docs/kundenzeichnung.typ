@@ -96,7 +96,7 @@ Fertigmaße, ohne Gehrungszugabe. Die Holme werden am Fuß auf Gehrung geschnitt
   ..teile.map(t => (t.rahmen, t.teil, t.laenge, t.querschnitt, str(t.stueck), t.hinweis)).flatten(),
 )
 
-Zusammen zehn Holzteile aus zwei Stollen à #(masse.stock_lang) mm; der Verschnitt ist in den zwei Stollen enthalten. Rahmen A ist der hintere, schmalere (#(masse.rahmen_a_b) × #(masse.rahmen_a_h) mm), Rahmen B der vordere, breitere (#(masse.rahmen_b_b) × #(masse.rahmen_b_h) mm).
+Zusammen zehn Holzteile aus #(masse.stollen_anzahl) Stollen à #(masse.stock_lang) mm; vom letzten Stollen bleiben rund #(masse.stollen_rest_m) m übrig. Rahmen A ist der hintere, schmalere (#(masse.rahmen_a_b) × #(masse.rahmen_a_h) mm), Rahmen B der vordere, breitere (#(masse.rahmen_b_b) × #(masse.rahmen_b_h) mm).
 
 == Beschläge
 

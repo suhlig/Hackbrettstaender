@@ -83,8 +83,8 @@
 #let kosten = (
   (
     posten: "Holz",
-    detail: "2 × Buchen-Regelstollen 2,5 m, 19 × 43 mm, auf 40 × 18 mm gehobelt (inkl. Verschnitt)",
-    summe: "11,20 €",
+    detail: "3 × Buchen-Regalstollen 2,5 m, 19 × 43 mm, auf 40 × 18 mm gehobelt (inkl. Verschnitt)",
+    summe: "16,80 €",
     belegt: true,
   ),
   (
@@ -101,10 +101,10 @@
   ),
 )
 
-#let kosten_summe = "30 €"
-#let kosten_exakt = "25,67 €"
+#let kosten_summe = "35 €"
+#let kosten_exakt = "31,27 €"
 #let kosten_rundung = "5 €"
-#let kosten_belegt = "13,67 €"
+#let kosten_belegt = "19,27 €"
 
 #let beschlaege = (
   (
