@@ -133,7 +133,7 @@
   ),
 )
 
-#let stunden_bisher = "10,5"
+#let stunden_bisher = "11,5"
 #let stunden_fertigung = "8"
 #let modell_arbeit = "1,2 h"
 #let modell_trocknung = "24 h"
