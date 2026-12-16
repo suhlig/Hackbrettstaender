@@ -22,12 +22,20 @@ import sys
 import uuid
 from pathlib import Path
 
+from build_model import (
+    DOMINO_BREITE,
+    DOMINO_CLEARANCE,
+    DOMINO_DICKE,
+    DOMINO_SCHLITZ_TIEFE,
+)
+
 # A Domino 6 x 40 leaves 20 mm in each board; the pockets are 6 mm thick and
-# 20 mm wide, with 0.1 mm clearance for the glue.
-POCKET_WIDTH = 0.020
-POCKET_THICKNESS = 0.006
-POCKET_DEPTH = 0.020
-CLEARANCE = 0.0001
+# 20 mm wide, with 0.1 mm clearance for the glue. Die Maße stehen einmal in
+# tools/build_model.py (Millimeter, hier in Meter umgerechnet).
+POCKET_WIDTH = DOMINO_BREITE / 1000.0
+POCKET_THICKNESS = DOMINO_DICKE / 1000.0
+POCKET_DEPTH = DOMINO_SCHLITZ_TIEFE / 1000.0
+CLEARANCE = DOMINO_CLEARANCE / 1000.0
 
 # depth_axis: the direction the first board goes into the second; width_axis:
 # the axis the 20 mm pocket width is spread across; the third axis takes the

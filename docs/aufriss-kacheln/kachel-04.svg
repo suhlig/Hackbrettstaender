@@ -3,116 +3,116 @@
   <defs><clipPath id="content"><rect x="8.0" y="21.0" width="184.0" height="256.0"/></clipPath></defs>
   <rect x="0" y="0" width="210.0" height="297.0" fill="#ffffff"/>
   <g clip-path="url(#content)">
-  <line x1="-453" y1="905" x2="129" y2="905" stroke="#2b2b2b" stroke-width="0.6" stroke-linecap="butt"/>
-  <line x1="-444" y1="906.2" x2="-452.4" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
-  <line x1="-427.2" y1="906.2" x2="-435.6" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
-  <line x1="-410.4" y1="906.2" x2="-418.8" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
-  <line x1="-393.6" y1="906.2" x2="-402" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
-  <line x1="-376.8" y1="906.2" x2="-385.2" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
-  <line x1="-360" y1="906.2" x2="-368.4" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
-  <line x1="-343.2" y1="906.2" x2="-351.6" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
-  <line x1="-326.4" y1="906.2" x2="-334.8" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
-  <line x1="-309.6" y1="906.2" x2="-318" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
-  <line x1="-292.8" y1="906.2" x2="-301.2" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
-  <line x1="-276" y1="906.2" x2="-284.4" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
-  <line x1="-259.2" y1="906.2" x2="-267.6" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
-  <line x1="-242.4" y1="906.2" x2="-250.8" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
-  <line x1="-225.6" y1="906.2" x2="-234" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
-  <line x1="-208.8" y1="906.2" x2="-217.2" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
-  <line x1="-192" y1="906.2" x2="-200.4" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
-  <line x1="-175.2" y1="906.2" x2="-183.6" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
-  <line x1="-158.4" y1="906.2" x2="-166.8" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
-  <line x1="-141.6" y1="906.2" x2="-150" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
-  <line x1="-124.8" y1="906.2" x2="-133.2" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
-  <line x1="-108" y1="906.2" x2="-116.4" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
-  <line x1="-91.2" y1="906.2" x2="-99.6" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
-  <line x1="-74.4" y1="906.2" x2="-82.8" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
-  <line x1="-57.6" y1="906.2" x2="-66" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
-  <line x1="-40.8" y1="906.2" x2="-49.2" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
-  <line x1="-24" y1="906.2" x2="-32.4" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
-  <line x1="-7.2" y1="906.2" x2="-15.6" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
-  <line x1="9.6" y1="906.2" x2="1.2" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
-  <line x1="26.4" y1="906.2" x2="18" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
-  <line x1="43.2" y1="906.2" x2="34.8" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
-  <line x1="60" y1="906.2" x2="51.6" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
-  <line x1="76.8" y1="906.2" x2="68.4" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
-  <line x1="93.6" y1="906.2" x2="85.2" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
-  <line x1="110.4" y1="906.2" x2="102" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
-  <line x1="-379.85" y1="92.04" x2="36.44" y2="209.07" stroke="#7a6a5c" stroke-width="0.5" stroke-dasharray="8 6" stroke-linecap="butt"/>
-  <polygon points="-319.94,905 -300.22,905 27.28,169.44 10.89,162.13" fill="#EEDACE" stroke="#3a2f28" stroke-width="0.75" stroke-linejoin="round"/>
-  <polygon points="-20.13,905 -0.69,905 -325.31,101.67 -341.98,108.33" fill="#E3C8B5" stroke="#3a2f28" stroke-width="0.75" stroke-linejoin="round"/>
-  <polygon points="-5.41,198.7 -21.89,191.3 -38.19,227.87 -21.7,235.19" fill="#D8BCA9" stroke="#3a2f28" stroke-width="0.7" stroke-linejoin="round"/>
-  <circle cx="-333.65" cy="105" r="4.26" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.55"/>
-  <circle cx="-13.65" cy="195" r="4.26" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.55"/>
-  <circle cx="-10.41" cy="905" r="3.33" fill="#ffffff" stroke="#C2185B" stroke-width="0.5"/>
-  <circle cx="-310.04" cy="905" r="3.33" fill="#ffffff" stroke="#C2185B" stroke-width="0.5"/>
-  <line x1="-333.65" y1="105" x2="-432.63" y2="105" stroke="#2A5DA8" stroke-width="0.3" stroke-linecap="butt"/>
-  <line x1="-425.69" y1="905" x2="-425.69" y2="105" stroke="#2A5DA8" stroke-width="0.45" stroke-linecap="butt"/>
-  <polygon points="-425.69,905 -423.79,899.4 -427.59,899.4" fill="#2A5DA8" stroke="#2A5DA8" stroke-width="0.1" stroke-linejoin="round"/>
-  <polygon points="-425.69,105 -427.59,110.6 -423.79,110.6" fill="#2A5DA8" stroke="#2A5DA8" stroke-width="0.1" stroke-linejoin="round"/>
-  <text x="-434" y="505" font-family="IBM Plex Sans" font-size="12" font-weight="700" fill="#2A5DA8" text-anchor="middle" transform="rotate(-90 -434 505)">800</text>
-  <text x="-448.8" y="505" font-family="IBM Plex Sans" font-size="7" font-weight="400" fill="#2A5DA8" text-anchor="middle" transform="rotate(-90 -448.8 505)">hinten</text>
-  <line x1="-13.65" y1="195" x2="78.39" y2="195" stroke="#2A5DA8" stroke-width="0.3" stroke-linecap="butt"/>
-  <line x1="71.35" y1="905" x2="71.35" y2="195" stroke="#2A5DA8" stroke-width="0.45" stroke-linecap="butt"/>
-  <polygon points="71.35,905 73.25,899.4 69.45,899.4" fill="#2A5DA8" stroke="#2A5DA8" stroke-width="0.1" stroke-linejoin="round"/>
-  <polygon points="71.35,195 69.45,200.6 73.25,200.6" fill="#2A5DA8" stroke="#2A5DA8" stroke-width="0.1" stroke-linejoin="round"/>
-  <text x="82.5" y="550" font-family="IBM Plex Sans" font-size="12" font-weight="700" fill="#2A5DA8" text-anchor="middle" transform="rotate(-90 82.5 550)">710</text>
-  <text x="97.3" y="550" font-family="IBM Plex Sans" font-size="7" font-weight="400" fill="#2A5DA8" text-anchor="middle" transform="rotate(-90 97.3 550)">vorn</text>
-  <line x1="-333.65" y1="105" x2="-333.65" y2="65" stroke="#2A5DA8" stroke-width="0.3" stroke-linecap="butt"/>
-  <line x1="-13.65" y1="195" x2="-13.65" y2="65" stroke="#2A5DA8" stroke-width="0.3" stroke-linecap="butt"/>
-  <line x1="-333.65" y1="73" x2="-13.65" y2="73" stroke="#2A5DA8" stroke-width="0.45" stroke-linecap="butt"/>
-  <polygon points="-333.65,73 -328.05,74.9 -328.05,71.1" fill="#2A5DA8" stroke="#2A5DA8" stroke-width="0.1" stroke-linejoin="round"/>
-  <polygon points="-13.65,73 -19.25,71.1 -19.25,74.9" fill="#2A5DA8" stroke="#2A5DA8" stroke-width="0.1" stroke-linejoin="round"/>
-  <text x="-173.65" y="63" font-family="IBM Plex Sans" font-size="12" font-weight="700" fill="#2A5DA8" text-anchor="middle">320</text>
-  <line x1="-153" y1="905" x2="-153" y2="552.22" stroke="#2A5DA8" stroke-width="0.45" stroke-linecap="butt"/>
+  <line x1="-450.18" y1="905" x2="129.23" y2="905" stroke="#2b2b2b" stroke-width="0.6" stroke-linecap="butt"/>
+  <line x1="-440.18" y1="906.2" x2="-448.58" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
+  <line x1="-423.38" y1="906.2" x2="-431.78" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
+  <line x1="-406.58" y1="906.2" x2="-414.98" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
+  <line x1="-389.78" y1="906.2" x2="-398.18" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
+  <line x1="-372.98" y1="906.2" x2="-381.38" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
+  <line x1="-356.18" y1="906.2" x2="-364.58" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
+  <line x1="-339.38" y1="906.2" x2="-347.78" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
+  <line x1="-322.58" y1="906.2" x2="-330.98" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
+  <line x1="-305.78" y1="906.2" x2="-314.18" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
+  <line x1="-288.98" y1="906.2" x2="-297.38" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
+  <line x1="-272.18" y1="906.2" x2="-280.58" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
+  <line x1="-255.38" y1="906.2" x2="-263.78" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
+  <line x1="-238.58" y1="906.2" x2="-246.98" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
+  <line x1="-221.78" y1="906.2" x2="-230.18" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
+  <line x1="-204.98" y1="906.2" x2="-213.38" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
+  <line x1="-188.18" y1="906.2" x2="-196.58" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
+  <line x1="-171.38" y1="906.2" x2="-179.78" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
+  <line x1="-154.58" y1="906.2" x2="-162.98" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
+  <line x1="-137.78" y1="906.2" x2="-146.18" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
+  <line x1="-120.98" y1="906.2" x2="-129.38" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
+  <line x1="-104.18" y1="906.2" x2="-112.58" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
+  <line x1="-87.38" y1="906.2" x2="-95.78" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
+  <line x1="-70.58" y1="906.2" x2="-78.98" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
+  <line x1="-53.78" y1="906.2" x2="-62.18" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
+  <line x1="-36.98" y1="906.2" x2="-45.38" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
+  <line x1="-20.18" y1="906.2" x2="-28.58" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
+  <line x1="-3.38" y1="906.2" x2="-11.78" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
+  <line x1="13.42" y1="906.2" x2="5.02" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
+  <line x1="30.22" y1="906.2" x2="21.82" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
+  <line x1="47.02" y1="906.2" x2="38.62" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
+  <line x1="63.82" y1="906.2" x2="55.42" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
+  <line x1="80.62" y1="906.2" x2="72.22" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
+  <line x1="97.42" y1="906.2" x2="89.02" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
+  <line x1="114.22" y1="906.2" x2="105.82" y2="915.2" stroke="#2b2b2b" stroke-width="0.3" stroke-linecap="butt"/>
+  <line x1="-376.1" y1="92.55" x2="32.46" y2="207.45" stroke="#7a6a5c" stroke-width="0.5" stroke-dasharray="8 6" stroke-linecap="butt"/>
+  <polygon points="-302.2,905 -321.95,905 12.82,162.23 29.23,169.63" fill="#EEDACE" stroke="#3a2f28" stroke-width="0.75" stroke-linejoin="round"/>
+  <polygon points="-2.13,905 -21.51,905 -340.18,108.34 -323.46,101.66" fill="#E3C8B5" stroke="#3a2f28" stroke-width="0.75" stroke-linejoin="round"/>
+  <polygon points="-20.05,235.17 -56.52,218.73 -40.08,182.26 -3.61,198.7" fill="#D8BCA9" stroke="#3a2f28" stroke-width="0.7" stroke-linejoin="round"/>
+  <circle cx="-331.82" cy="105" r="4.26" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.55"/>
+  <circle cx="-11.82" cy="195" r="4.26" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.55"/>
+  <circle cx="-11.82" cy="905" r="3.33" fill="#ffffff" stroke="#C2185B" stroke-width="0.5"/>
+  <circle cx="-312.08" cy="905" r="3.33" fill="#ffffff" stroke="#C2185B" stroke-width="0.5"/>
+  <line x1="-331.82" y1="105" x2="-424.18" y2="105" stroke="#2A5DA8" stroke-width="0.3" stroke-linecap="butt"/>
+  <line x1="-424.18" y1="905" x2="-424.18" y2="105" stroke="#2A5DA8" stroke-width="0.45" stroke-linecap="butt"/>
+  <polygon points="-424.18,905 -422.28,899.4 -426.08,899.4" fill="#2A5DA8" stroke="#2A5DA8" stroke-width="0.1" stroke-linejoin="round"/>
+  <polygon points="-424.18,105 -426.08,110.6 -422.28,110.6" fill="#2A5DA8" stroke="#2A5DA8" stroke-width="0.1" stroke-linejoin="round"/>
+  <text x="-432.48" y="505" font-family="IBM Plex Sans" font-size="12" font-weight="700" fill="#2A5DA8" text-anchor="middle" transform="rotate(-90 -432.48 505)">800</text>
+  <text x="-447.18" y="505" font-family="IBM Plex Sans" font-size="7" font-weight="400" fill="#2A5DA8" text-anchor="middle" transform="rotate(-90 -447.18 505)">hinten</text>
+  <line x1="-11.82" y1="195" x2="73.23" y2="195" stroke="#2A5DA8" stroke-width="0.3" stroke-linecap="butt"/>
+  <line x1="73.23" y1="905" x2="73.23" y2="195" stroke="#2A5DA8" stroke-width="0.45" stroke-linecap="butt"/>
+  <polygon points="73.23,905 75.13,899.4 71.33,899.4" fill="#2A5DA8" stroke="#2A5DA8" stroke-width="0.1" stroke-linejoin="round"/>
+  <polygon points="73.23,195 71.33,200.6 75.13,200.6" fill="#2A5DA8" stroke="#2A5DA8" stroke-width="0.1" stroke-linejoin="round"/>
+  <text x="84.43" y="550" font-family="IBM Plex Sans" font-size="12" font-weight="700" fill="#2A5DA8" text-anchor="middle" transform="rotate(-90 84.43 550)">710</text>
+  <text x="99.13" y="550" font-family="IBM Plex Sans" font-size="7" font-weight="400" fill="#2A5DA8" text-anchor="middle" transform="rotate(-90 99.13 550)">vorn</text>
+  <line x1="-331.82" y1="105" x2="-331.82" y2="65" stroke="#2A5DA8" stroke-width="0.3" stroke-linecap="butt"/>
+  <line x1="-11.82" y1="195" x2="-11.82" y2="65" stroke="#2A5DA8" stroke-width="0.3" stroke-linecap="butt"/>
+  <line x1="-331.82" y1="73" x2="-11.82" y2="73" stroke="#2A5DA8" stroke-width="0.45" stroke-linecap="butt"/>
+  <polygon points="-331.82,73 -326.22,74.9 -326.22,71.1" fill="#2A5DA8" stroke="#2A5DA8" stroke-width="0.1" stroke-linejoin="round"/>
+  <polygon points="-11.82,73 -17.42,71.1 -17.42,74.9" fill="#2A5DA8" stroke="#2A5DA8" stroke-width="0.1" stroke-linejoin="round"/>
+  <text x="-171.82" y="63" font-family="IBM Plex Sans" font-size="12" font-weight="700" fill="#2A5DA8" text-anchor="middle">320</text>
+  <line x1="-153" y1="905" x2="-153" y2="552.05" stroke="#2A5DA8" stroke-width="0.45" stroke-linecap="butt"/>
   <polygon points="-153,905 -151.1,899.4 -154.9,899.4" fill="#2A5DA8" stroke="#2A5DA8" stroke-width="0.1" stroke-linejoin="round"/>
-  <polygon points="-153,552.22 -154.9,557.82 -151.1,557.82" fill="#2A5DA8" stroke="#2A5DA8" stroke-width="0.1" stroke-linejoin="round"/>
-  <text x="-161.3" y="728.6" font-family="IBM Plex Sans" font-size="12" font-weight="700" fill="#2A5DA8" text-anchor="middle" transform="rotate(-90 -161.3 728.6)">353</text>
-  <line x1="-333.65" y1="105" x2="-255.69" y2="105" stroke="#7a6a5c" stroke-width="0.28" stroke-dasharray="4 4" stroke-linecap="butt"/>
-  <polyline points="-272.04,122.32 -271.75,121.26 -271.48,120.2 -271.23,119.13 -271,118.06 -270.78,116.99 -270.59,115.91 -270.41,114.83 -270.25,113.74 -270.11,112.65 -269.99,111.56 -269.88,110.47 -269.8,109.38 -269.73,108.29 -269.69,107.19 -269.66,106.1 -269.65,105" fill="none" stroke="#2b2b2b" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
-  <text x="-267.5" y="131.6" font-family="IBM Plex Sans" font-size="9" font-weight="600" fill="#2b2b2b" text-anchor="start">15,7°</text>
-  <polyline points="-132.66,506.54 -134.98,505.58 -137.34,504.74 -139.74,504.01 -142.18,503.41 -144.64,502.92 -147.12,502.57 -149.62,502.33 -152.13,502.23 -154.64,502.25 -157.14,502.39 -159.63,502.66 -162.11,503.06 -164.57,503.58 -166.99,504.22 -169.38,504.98 -171.73,505.86" fill="none" stroke="#2b2b2b" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
-  <text x="-153" y="494.8" font-family="IBM Plex Sans" font-size="9" font-weight="600" fill="#2b2b2b" text-anchor="middle">≈ 46°</text>
-  <line x1="-307.3" y1="906.22" x2="-338.36" y2="892.39" stroke="#C2185B" stroke-width="0.25" stroke-linecap="butt"/>
-  <line x1="-150.26" y1="553.44" x2="-181.32" y2="539.61" stroke="#C2185B" stroke-width="0.25" stroke-linecap="butt"/>
-  <line x1="-335.62" y1="893.61" x2="-178.58" y2="540.83" stroke="#C2185B" stroke-width="0.55" stroke-linecap="butt"/>
-  <polygon points="-335.62,893.61 -332.03,889.74 -335.14,888.35" fill="#C2185B" stroke="#C2185B" stroke-width="0.1" stroke-linejoin="round"/>
-  <polygon points="-178.58,540.83 -182.17,544.71 -179.06,546.09" fill="#C2185B" stroke="#C2185B" stroke-width="0.1" stroke-linejoin="round"/>
-  <text x="-268.06" y="712.34" font-family="IBM Plex Sans" font-size="10.5" font-weight="700" fill="#C2185B" text-anchor="middle" transform="rotate(-66 -268.06 712.34)">B (vorn): 386 mm</text>
-  <text x="-276.29" y="708.68" font-family="IBM Plex Sans" font-size="5.6" font-weight="500" fill="#C2185B" text-anchor="middle" transform="rotate(-66 -276.29 708.68)">ab Mitte Fußgehrung</text>
-  <line x1="-13.19" y1="906.12" x2="18.33" y2="893.38" stroke="#C2185B" stroke-width="0.25" stroke-linecap="butt"/>
-  <line x1="-155.78" y1="553.34" x2="-124.26" y2="540.6" stroke="#C2185B" stroke-width="0.25" stroke-linecap="butt"/>
-  <line x1="15.55" y1="894.51" x2="-127.04" y2="541.73" stroke="#C2185B" stroke-width="0.55" stroke-linecap="butt"/>
-  <polygon points="15.55,894.51 15.85,899.78 19,898.51" fill="#C2185B" stroke="#C2185B" stroke-width="0.1" stroke-linejoin="round"/>
-  <polygon points="-127.04,541.73 -127.34,536.45 -130.49,537.73" fill="#C2185B" stroke="#C2185B" stroke-width="0.1" stroke-linejoin="round"/>
-  <text x="-44.62" y="713.62" font-family="IBM Plex Sans" font-size="10.5" font-weight="700" fill="#C2185B" text-anchor="middle" transform="rotate(68 -44.62 713.62)">A (hinten): 381 mm</text>
-  <text x="-36.28" y="710.25" font-family="IBM Plex Sans" font-size="5.6" font-weight="500" fill="#C2185B" text-anchor="middle" transform="rotate(68 -36.28 710.25)">ab Mitte Fußgehrung</text>
-  <line x1="-319.94" y1="905" x2="-319.94" y2="964" stroke="#C2185B" stroke-width="0.28" stroke-linecap="butt"/>
-  <line x1="-0.69" y1="905" x2="-0.69" y2="964" stroke="#C2185B" stroke-width="0.28" stroke-linecap="butt"/>
+  <polygon points="-153,552.05 -154.9,557.65 -151.1,557.65" fill="#2A5DA8" stroke="#2A5DA8" stroke-width="0.1" stroke-linejoin="round"/>
+  <text x="-161.3" y="728.52" font-family="IBM Plex Sans" font-size="12" font-weight="700" fill="#2A5DA8" text-anchor="middle" transform="rotate(-90 -161.3 728.52)">353</text>
+  <line x1="-331.82" y1="105" x2="-253.82" y2="105" stroke="#7a6a5c" stroke-width="0.28" stroke-dasharray="4 4" stroke-linecap="butt"/>
+  <polyline points="-270.21,122.33 -269.92,121.27 -269.65,120.21 -269.4,119.14 -269.17,118.07 -268.95,116.99 -268.76,115.91 -268.58,114.83 -268.42,113.75 -268.28,112.66 -268.16,111.57 -268.05,110.48 -267.97,109.38 -267.9,108.29 -267.86,107.19 -267.83,106.1 -267.82,105" fill="none" stroke="#2b2b2b" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="-265.62" y="131.6" font-family="IBM Plex Sans" font-size="9" font-weight="600" fill="#2b2b2b" text-anchor="start">15,7°</text>
+  <polyline points="-132.46,506.47 -134.77,505.49 -137.13,504.63 -139.53,503.9 -141.97,503.28 -144.43,502.79 -146.92,502.42 -149.42,502.18 -151.93,502.06 -154.44,502.07 -156.95,502.21 -159.45,502.47 -161.93,502.85 -164.39,503.36 -166.82,504 -169.21,504.75 -171.57,505.63" fill="none" stroke="#2b2b2b" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="-153" y="495.05" font-family="IBM Plex Sans" font-size="9" font-weight="600" fill="#2b2b2b" text-anchor="middle">≈ 46°</text>
+  <line x1="-309.34" y1="906.23" x2="-340.34" y2="892.26" stroke="#C2185B" stroke-width="0.25" stroke-linecap="butt"/>
+  <line x1="-150.26" y1="553.28" x2="-181.26" y2="539.31" stroke="#C2185B" stroke-width="0.25" stroke-linecap="butt"/>
+  <line x1="-337.6" y1="893.49" x2="-178.53" y2="540.54" stroke="#C2185B" stroke-width="0.55" stroke-linecap="butt"/>
+  <polygon points="-337.6,893.49 -334,889.63 -337.1,888.24" fill="#C2185B" stroke="#C2185B" stroke-width="0.1" stroke-linejoin="round"/>
+  <polygon points="-178.53,540.54 -182.13,544.4 -179.03,545.8" fill="#C2185B" stroke="#C2185B" stroke-width="0.1" stroke-linejoin="round"/>
+  <text x="-269.01" y="712.09" font-family="IBM Plex Sans" font-size="10.5" font-weight="700" fill="#C2185B" text-anchor="middle" transform="rotate(-65.74 -269.01 712.09)">B (vorn): 387 mm</text>
+  <text x="-277.21" y="708.39" font-family="IBM Plex Sans" font-size="5.6" font-weight="500" fill="#C2185B" text-anchor="middle" transform="rotate(-65.74 -277.21 708.39)">ab Mitte Fußgehrung</text>
+  <line x1="-14.61" y1="906.11" x2="16.96" y2="893.49" stroke="#C2185B" stroke-width="0.25" stroke-linecap="butt"/>
+  <line x1="-155.79" y1="553.16" x2="-124.22" y2="540.54" stroke="#C2185B" stroke-width="0.25" stroke-linecap="butt"/>
+  <line x1="14.18" y1="894.6" x2="-127" y2="541.65" stroke="#C2185B" stroke-width="0.55" stroke-linecap="butt"/>
+  <polygon points="14.18,894.6 14.46,899.87 17.61,898.61" fill="#C2185B" stroke="#C2185B" stroke-width="0.1" stroke-linejoin="round"/>
+  <polygon points="-127,541.65 -127.28,536.38 -130.44,537.64" fill="#C2185B" stroke="#C2185B" stroke-width="0.1" stroke-linejoin="round"/>
+  <text x="-45.27" y="713.67" font-family="IBM Plex Sans" font-size="10.5" font-weight="700" fill="#C2185B" text-anchor="middle" transform="rotate(68.2 -45.27 713.67)">A (hinten): 380 mm</text>
+  <text x="-36.91" y="710.33" font-family="IBM Plex Sans" font-size="5.6" font-weight="500" fill="#C2185B" text-anchor="middle" transform="rotate(68.2 -36.91 710.33)">ab Mitte Fußgehrung</text>
+  <line x1="-321.95" y1="905" x2="-321.95" y2="964" stroke="#C2185B" stroke-width="0.28" stroke-linecap="butt"/>
+  <line x1="-2.13" y1="905" x2="-2.13" y2="964" stroke="#C2185B" stroke-width="0.28" stroke-linecap="butt"/>
   <line x1="-153" y1="905" x2="-153" y2="964" stroke="#C2185B" stroke-width="0.28" stroke-dasharray="4 3" stroke-linecap="butt"/>
-  <line x1="-319.94" y1="959" x2="-153" y2="959" stroke="#C2185B" stroke-width="0.55" stroke-linecap="butt"/>
-  <line x1="-153" y1="959" x2="-0.69" y2="959" stroke="#C2185B" stroke-width="0.55" stroke-linecap="butt"/>
-  <polygon points="-319.94,959 -314.94,960.7 -314.94,957.3" fill="#C2185B" stroke="#C2185B" stroke-width="0.1" stroke-linejoin="round"/>
+  <line x1="-321.95" y1="959" x2="-153" y2="959" stroke="#C2185B" stroke-width="0.55" stroke-linecap="butt"/>
+  <line x1="-153" y1="959" x2="-2.13" y2="959" stroke="#C2185B" stroke-width="0.55" stroke-linecap="butt"/>
+  <polygon points="-321.95,959 -316.95,960.7 -316.95,957.3" fill="#C2185B" stroke="#C2185B" stroke-width="0.1" stroke-linejoin="round"/>
   <polygon points="-153,959 -158,957.3 -158,960.7" fill="#C2185B" stroke="#C2185B" stroke-width="0.1" stroke-linejoin="round"/>
   <polygon points="-153,959 -148,960.7 -148,957.3" fill="#C2185B" stroke="#C2185B" stroke-width="0.1" stroke-linejoin="round"/>
-  <polygon points="-0.69,959 -5.69,957.3 -5.69,960.7" fill="#C2185B" stroke="#C2185B" stroke-width="0.1" stroke-linejoin="round"/>
-  <text x="-236.47" y="950" font-family="IBM Plex Sans" font-size="11" font-weight="700" fill="#C2185B" text-anchor="middle">167</text>
-  <text x="-76.84" y="950" font-family="IBM Plex Sans" font-size="11" font-weight="700" fill="#C2185B" text-anchor="middle">152</text>
-  <text x="-160.3" y="982" font-family="IBM Plex Sans" font-size="9.2" font-weight="700" fill="#C2185B" text-anchor="middle">319 mm außen  (Fußmitten 300 = 157 + 143)</text>
-  <text x="-349" y="63" font-family="IBM Plex Sans" font-size="9.5" font-weight="700" fill="#2b2b2b" text-anchor="end">A (hinten) · 400 × 865</text>
-  <text x="-349" y="77" font-family="IBM Plex Sans" font-size="5.3" font-weight="400" fill="#5c5c5c" text-anchor="end">Holm 825 · Neigung 21,8° (Säge 22°)</text>
-  <text x="42" y="63" font-family="IBM Plex Sans" font-size="9.5" font-weight="700" fill="#2b2b2b" text-anchor="start">B (vorn) · 484 × 823</text>
-  <text x="42" y="77" font-family="IBM Plex Sans" font-size="5.3" font-weight="400" fill="#5c5c5c" text-anchor="start">Holm 783 · 24,3° (Säge 24°)</text>
-  <text x="-279.8" y="341.1" font-family="IBM Plex Sans" font-size="6.1" font-weight="400" fill="#5c5c5c" text-anchor="middle" transform="rotate(68 -279.8 341.1)">Neigung 21,8° (Säge 22°)</text>
-  <text x="-31" y="372.5" font-family="IBM Plex Sans" font-size="6.1" font-weight="400" fill="#5c5c5c" text-anchor="middle" transform="rotate(-66 -31 372.5)">Neigung 24,3° (Säge 24°)</text>
-  <text x="-221.6" y="865" font-family="IBM Plex Sans" font-size="6.6" font-weight="500" fill="#444444" text-anchor="middle">B-Fuß: Gehrung 24°</text>
-  <text x="-90.7" y="865" font-family="IBM Plex Sans" font-size="6.6" font-weight="500" fill="#444444" text-anchor="middle">A-Fuß: Gehrung 22°</text>
-  <text x="-97.6" y="573" font-family="IBM Plex Sans" font-size="9" font-weight="700" fill="#9d2f23" text-anchor="start">Kreuzung 353 mm</text>
-  <text x="-97.6" y="587.5" font-family="IBM Plex Sans" font-size="6.8" font-weight="400" fill="#9d2f23" text-anchor="start">2 × M8 · Loch Ø 8,5 · 2 mm Spalt</text>
-  <text x="-97.6" y="599.5" font-family="IBM Plex Sans" font-size="6.8" font-weight="400" fill="#9d2f23" text-anchor="start">Kunststoffscheibe 17 × 8,4</text>
-  <line x1="-145.59" y1="556.85" x2="-101.33" y2="578.52" stroke="#9d2f23" stroke-width="0.4" stroke-linecap="butt"/>
-  <circle cx="-153" cy="552.22" r="8.33" fill="#ffffff" stroke="#B23A2B" stroke-width="0.8"/>
-  <circle cx="-153" cy="552.22" r="2.41" fill="#B23A2B" stroke="#B23A2B" stroke-width="0.2"/>
+  <polygon points="-2.13,959 -7.13,957.3 -7.13,960.7" fill="#C2185B" stroke="#C2185B" stroke-width="0.1" stroke-linejoin="round"/>
+  <text x="-237.47" y="950" font-family="IBM Plex Sans" font-size="11" font-weight="700" fill="#C2185B" text-anchor="middle">169</text>
+  <text x="-77.56" y="950" font-family="IBM Plex Sans" font-size="11" font-weight="700" fill="#C2185B" text-anchor="middle">151</text>
+  <text x="-153" y="982" font-family="IBM Plex Sans" font-size="9.2" font-weight="700" fill="#C2185B" text-anchor="middle">319,8 mm außen  (Fußmitten 300 = 159 + 141)</text>
+  <text x="-348.18" y="62.66" font-family="IBM Plex Sans" font-size="9.5" font-weight="700" fill="#2b2b2b" text-anchor="end">A (hinten) · 400 × 865</text>
+  <text x="-348.18" y="76.66" font-family="IBM Plex Sans" font-size="5.3" font-weight="400" fill="#5c5c5c" text-anchor="end">Holm 825 · Neigung 21,8° (Säge 22°)</text>
+  <text x="37.23" y="62.66" font-family="IBM Plex Sans" font-size="9.5" font-weight="700" fill="#2b2b2b" text-anchor="start">B (vorn) · 484 × 823</text>
+  <text x="37.23" y="76.66" font-family="IBM Plex Sans" font-size="5.3" font-weight="400" fill="#5c5c5c" text-anchor="start">Holm 783 · Neigung 24,3° (Säge 24°)</text>
+  <text x="-217.85" y="449.17" font-family="IBM Plex Sans" font-size="6.1" font-weight="400" fill="#5c5c5c" text-anchor="middle" transform="rotate(68.2 -217.85 449.17)">Neigung 21,8° (Säge 22°)</text>
+  <text x="-98.82" y="485.38" font-family="IBM Plex Sans" font-size="6.1" font-weight="400" fill="#5c5c5c" text-anchor="middle" transform="rotate(-65.74 -98.82 485.38)">Neigung 24,3° (Säge 24°)</text>
+  <text x="-227.08" y="865" font-family="IBM Plex Sans" font-size="6.6" font-weight="500" fill="#444444" text-anchor="middle">B-Fuß: Gehrung 24°</text>
+  <text x="-96.82" y="865" font-family="IBM Plex Sans" font-size="6.6" font-weight="500" fill="#444444" text-anchor="middle">A-Fuß: Gehrung 22°</text>
+  <text x="-97.6" y="572.85" font-family="IBM Plex Sans" font-size="9" font-weight="700" fill="#9d2f23" text-anchor="start">Kreuzung 353 mm</text>
+  <text x="-97.6" y="587.35" font-family="IBM Plex Sans" font-size="6.8" font-weight="400" fill="#9d2f23" text-anchor="start">2 × M8 · Loch Ø 8,5 · 2 mm Spalt</text>
+  <text x="-97.6" y="599.35" font-family="IBM Plex Sans" font-size="6.8" font-weight="400" fill="#9d2f23" text-anchor="start">Kunststoffscheibe 17 × 8,4</text>
+  <line x1="-145.6" y1="556.65" x2="-101.3" y2="578.35" stroke="#9d2f23" stroke-width="0.4" stroke-linecap="butt"/>
+  <circle cx="-153" cy="552.05" r="8.5" fill="#ffffff" stroke="#B23A2B" stroke-width="0.8"/>
+  <circle cx="-153" cy="552.05" r="4.25" fill="#B23A2B" stroke="#B23A2B" stroke-width="0.2"/>
   </g>
   <g stroke="#1B7F5A" stroke-width="0.32" fill="none"><line x1="11.5" y1="269" x2="20.5" y2="269"/><line x1="16" y1="264.5" x2="16" y2="273.5"/><circle cx="16" cy="269" r="2.3"/></g>
   <g stroke="#1B7F5A" stroke-width="0.32" fill="none"><line x1="179.5" y1="269" x2="188.5" y2="269"/><line x1="184" y1="264.5" x2="184" y2="273.5"/><circle cx="184" cy="269" r="2.3"/></g>

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Zeichnet die Kantenrundung R3 nach dem Verleimen.
+"""Zeichnet die Kantenrundung nach dem Verleimen.
 
-Links: die Ecke eines verleimten Rahmens. Die Längskanten laufen mit R3
-durch die Stoßfuge.
+Links: die Ecke eines verleimten Rahmens. Die Längskanten laufen mit dem
+Radius aus tools/build_model.py durch die Stoßfuge.
 
 Rechts: der Innenwinkel der Rahmenöffnung. Der Fräser erreicht nicht den
 letzten Winkel; dort wird mit Feile und 180er Schleifpapier nachgearbeitet.
@@ -17,6 +17,9 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+from build_model import KANTEN_RADIUS, KREUZUNG_SCHARF, MATERIAL_BREITE, massdaten
+
+MASSE = massdaten()
 INK = (25, 25, 25)
 GREY = (120, 120, 120)
 WOOD = (232, 205, 182)
@@ -96,21 +99,21 @@ def main(path: str) -> None:
                    joint="curve")
 
 
-    text((W / 2, 34), "Kantenrundung R3 nach dem Verleimen",
+    text((W / 2, 34), f"Kantenrundung {MASSE['kanten_r_text']} nach dem Verleimen",
          f_title, anchor="mm")
 
     s = 3.4
-    R = 3.0
+    R = KANTEN_RADIUS
 
     # ============================================================ linkes Bild
     lx0, ly0 = 78, 90
     text((lx0, ly0), "Nach dem Verleimen – Ecke mit Stoßfuge", f_sub)
     text((lx0, ly0 + 26),
-         "Die Längskanten laufen mit R3 durch die Stoßfuge; nicht abkleben.",
+         f"Die Längskanten laufen mit {MASSE['kanten_r_text']} durch die Stoßfuge; nicht abkleben.",
          f_body, fill=GREY)
 
     ox, oy = 210.0, 392.0
-    B = 40.0
+    B = MATERIAL_BREITE
     HOLM = 80.0
     TRAV = 150.0
 
@@ -155,9 +158,9 @@ def main(path: str) -> None:
     text((LX(66), LY(9)), "Fuge", f_small)
     line((LX(63), LY(7)), (LX(24), LY(0.5)), INK, 1.0)
 
-    text((LX(-34), LY(-58)), "R3", f_small)
+    text((LX(-34), LY(-58)), MASSE['kanten_r_text'], f_small)
     line((LX(-30), LY(-55)), (LX(2), LY(-62)), GREY, 1.0)
-    text((LX(20), LY(-18)), "R3 durchgehend", f_tiny, fill=GREY, anchor="mm")
+    text((LX(20), LY(-18)), f"{MASSE['kanten_r_text']} durchgehend", f_tiny, fill=GREY, anchor="mm")
 
     # =========================================================== rechtes Bild
     rx0, ry0 = 990, 90
@@ -168,7 +171,7 @@ def main(path: str) -> None:
 
     ox2, oy2 = 1160.0, 450.0
     s2 = 3.4
-    BH = 40.0
+    BH = MATERIAL_BREITE
     HR = 72.0
 
     def MX(mm):
@@ -216,17 +219,17 @@ def main(path: str) -> None:
 
     text((MX(-20), MY(-45)), "Holm", f_small, anchor="mm")
     text((MX(92), MY(20)), "Traverse", f_small, anchor="mm")
-    text((MX(-28), MY(-22)), "R3", f_small)
+    text((MX(-28), MY(-22)), MASSE['kanten_r_text'], f_small)
     line((MX(-25), MY(-20)), (MX(-1.5), MY(-32)), GREY, 1.0)
 
     # ================================================================ Legende
     ly = H - 78
     d.rectangle([90 * SS, (ly - 9) * SS, 122 * SS, (ly + 9) * SS],
                 fill=WOOD_ROUND)
-    text((130, ly), "R3 gerundet – nach dem Verleimen an allen Längskanten, "
+    text((130, ly), f"{MASSE['kanten_r_text']} gerundet – nach dem Verleimen an allen Längskanten, "
                     "auch über die Stoßfugen", f_small, anchor="lm")
     text((90, ly + 26),
-         "Scharf bleiben nur: 60 mm um die Kreuzung an der Holm-Innenkante "
+         f"Scharf bleiben nur: {MASSE['kreuzung_scharf']} mm um die Kreuzung an der Holm-Innenkante "
          "und die Gehrungsflächen der Füße (nur entgraten).",
          f_small, fill=GREY, anchor="lm")
 

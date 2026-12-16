@@ -8,7 +8,7 @@ Der Kunde braucht eine Zeichnung mit bemaßten Rahmen in ihrer Ebene, Stücklist
 
 ## Entscheidung
 
-`docs/kundenzeichnung.pdf` enthält die beiden Rahmen in ihrer Ebene, bemaßt im Maßstab 1:6, die Stückliste, die Beschläge und die Materialkosten. Die Zeichnungen sind `docs/rahmen-a.svg` und `docs/rahmen-b.svg`; erzeugt werden sie zusammen mit `docs/kunden-daten.typ` von `tools/make_kundenunterlagen.py` aus denselben Kennzahlen wie das Modell (`tools/build_model.py`) und den vorhandenen Bauhaus-Listen. `make kunden` baut alles neu.
+`docs/kundenzeichnung.pdf` enthält die bei den Rahmen in ihrer Ebene und die Seitenansicht, nach DIN 919-1 bemaßt im Maßstab 1:5, die Stückliste, die Beschläge und die Materialkosten. Die Zeichnungen sind `docs/rahmen-a.svg`, `docs/rahmen-b.svg` und `docs/seite.svg`; erzeugt werden sie zusammen mit `docs/kunden-daten.typ` von `tools/make_kundenunterlagen.py`, `tools/make_seitenansicht.py` und `tools/din_zeichnung.py` aus denselben Kennzahlen wie das Modell (`tools/build_model.py`) und den vorhandenen Bauhaus-Listen. `make kunden` baut alles neu.
 
 Die Zuordnung der Aufgaben ist bewusst geteilt:
 

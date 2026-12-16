@@ -59,6 +59,8 @@ LOCH_ABSTAND_HINTEN = 380.14
 
 MATERIAL_STAERKE = 18.0   # aus 19 mm gehobelt
 MATERIAL_BREITE = 40.0    # aus 43 mm gehobelt
+ROH_STAERKE = 19.0        # Regalstollen vor dem Hobeln
+ROH_BREITE = 43.0
 RAHMEN_VORN_BREITE = STAND_BREITE
 RAHMEN_HINTEN_BREITE = 400.0
 RIEGEL_UNTEN_HOEHE = 80.0  # lokale Unterkante der Strebe von Rahmen B über dem Fuß
@@ -69,6 +71,28 @@ UEBERDECKUNG_UNTEN = 0.7  # verdeckte Überdeckung der unteren Strebe je Seite
                           # sonst in eine numerische Degeneration läuft)
 KLOTZ = 40.0              # Klötze 40 x 40, eine Materialbreite unter der Traverse
 STOCK_LANG = 2500.0
+
+# Ecken, Kreuzung und Oberfläche: dieselben Werte für Modell, Zeichnungen
+# und Dokumente.
+DOMINO_ANZAHL = 8
+DOMINO_LAENGE = 40.0      # Domino 6 x 40
+DOMINO_DICKE = 6.0
+DOMINO_BREITE = 20.0      # Schlitzbreite in der Rahmenebene
+DOMINO_EINBIND_TIEFE = 20.0  # je Teil, zusammen 40
+DOMINO_SCHLITZ_TIEFE = 20.0
+DOMINO_CLEARANCE = 0.1
+KREUZUNG_SCHARF = 60.0    # je Holm um die Kreuzung scharf lassen
+KANTEN_RADIUS = 3.0       # R3 nach dem Verleimen
+
+# Beschläge an der Kreuzung
+BOHRUNG_DURCHMESSER = 8.5
+SPALT = 2.0               # Spalt zwischen den Rahmen
+BOLZEN_LAENGE = 110.0     # Gewindestange M8, gekürzt
+SCHEIBE_KUNSTSTOFF_D = 17.0
+SCHEIBE_BOHRUNG = 8.4
+SCHEIBE_AUSSEN_D = 25.0
+KETTE_GLIED = 3.0
+KETTE_LAENGE = 600.0
 
 # Oberfläche: nach dem Hobeln schleifen, einmal mit Holzöl behandeln.
 SANDING_GRITS = [120, 180, 240]
@@ -238,6 +262,256 @@ def vordere_riegel_hoehe(e: float | None = None) -> float:
     return riegel_licht_z(th_r, tz_r, RIEGEL_LICHT_VORN)
 
 
+def zahl(wert: float, stellen: int = 0) -> str:
+    """Zahl in deutscher Schreibweise (Komma, ohne überflüssige Nullen)."""
+    text = f"{wert:.{stellen}f}"
+    if stellen > 0:
+        text = text.rstrip("0").rstrip(".")
+    return text.replace(".", ",")
+
+
+def _gedreht(ty: float, tz: float, th: float, yl: float, zl: float) -> tuple[float, float]:
+    """Lokale Rahmenkoordinaten (y quer zur Rahmenebene, z längs) nach (y, z)."""
+    c, s = math.cos(th), math.sin(th)
+    return ty + yl * c - zl * s, tz + yl * s + zl * c
+
+
+def rahmen_daten() -> list[dict]:
+    """Die beiden Rahmen mit allen Maßen und der Lage im Seitenriss.
+
+    Grundlage für Zeichnungen (DIN), Etiketten und Stückliste. A ist der
+    hintere, schmale Rahmen, B der vordere, breite mit den Klötzen.
+    """
+    e = fussversatz()
+    riss = seitenriss(e)
+    cz = riss["kreuzung_z"]
+    daten = []
+    for key, titel, breite, klotz, th_key, H_key, ty_key, tz_key, riegel_uk in [
+        ("A", "Rahmen A (hinten)", RAHMEN_HINTEN_BREITE, False,
+         "th_r", "H_r", "ty_r", "tz_r", vordere_riegel_hoehe(e)),
+        ("B", "Rahmen B (vorn)", RAHMEN_VORN_BREITE, True,
+         "th_f", "H_f", "ty_f", "tz_f", RIEGEL_UNTEN_HOEHE),
+    ]:
+        th = riss[th_key]
+        H = riss[H_key]
+        ty = riss[ty_key]
+        tz = riss[tz_key]
+        winkel = abs(math.degrees(th))
+        daten.append({
+            "key": key,
+            "titel": titel,
+            "breite": breite,
+            "breite_rund": int(round(breite)),
+            "hoehe": H,
+            "hoehe_rund": int(round(H)),
+            "holm_laenge": H - bw,
+            "holm_laenge_rund": int(round(H - bw)),
+            "riegel_laenge": breite - 2 * bw,
+            "riegel_laenge_rund": int(round(breite - 2 * bw)),
+            "riegel_uk": riegel_uk,
+            "riegel_uk_rund": int(round(riegel_uk)),
+            "klotz": klotz,
+            "theta": th,
+            "winkel_deg": winkel,
+            "saegeblatt_deg": int(round(winkel)),
+            "ty": ty,
+            "tz": tz,
+            "kreuzung_lokal": (cz - tz) / math.cos(th),
+        })
+    return daten
+
+
+def seitenansicht_daten() -> dict:
+    """Fertige Seitenansicht (mit waagerechtem Fußschnitt) aus den Kennzahlen.
+
+    Koordinaten sind (y, z) in Modell-MM, z nach oben. Die Zeichnungen spiegeln
+    y für die Ansicht von links selbst. Die Rahmenpolygone sind die fertigen
+    Umrisse mit waagerechter Fußfläche bei z = 0.
+    """
+    e = fussversatz()
+    riss = seitenriss(e)
+    cz = riss["kreuzung_z"]
+
+    def poly(th, H, ty, tz):
+        fmin, fmax = _fuss_intervall(ty, tz, th)
+        tp = _gedreht(ty, tz, th, bt / 2, H)
+        tm = _gedreht(ty, tz, th, -bt / 2, H)
+        return [(fmin, 0.0), (fmax, 0.0), tp, tm]
+
+    def rechteck(th, H, ty, tz, yl0, yl1, zl0, zl1):
+        return [
+            _gedreht(ty, tz, th, yl0, zl0),
+            _gedreht(ty, tz, th, yl1, zl0),
+            _gedreht(ty, tz, th, yl1, zl1),
+            _gedreht(ty, tz, th, yl0, zl1),
+        ]
+
+    daten_a, daten_b = rahmen_daten()
+    th_a, th_b = riss["th_r"], riss["th_f"]
+    H_a, H_b = riss["H_r"], riss["H_f"]
+    ty_a, tz_a = riss["ty_r"], riss["tz_r"]
+    ty_b, tz_b = riss["ty_f"], riss["tz_f"]
+
+    poly_a = poly(th_a, H_a, ty_a, tz_a)
+    poly_b = poly(th_b, H_b, ty_b, tz_b)
+    klotz = rechteck(th_b, H_b, ty_b, tz_b,
+                     bt / 2, bt / 2 + KLOTZ, H_b - 2 * bw, H_b - bw)
+    # Untere Streben, in der Seitenansicht durch die Holme verdeckt.
+    riegel_a = rechteck(th_a, H_a, ty_a, tz_a,
+                        -bt / 2, bt / 2, daten_a["riegel_uk"],
+                        daten_a["riegel_uk"] + bw)
+    riegel_b = rechteck(th_b, H_b, ty_b, tz_b,
+                        -bt / 2, bt / 2, daten_b["riegel_uk"],
+                        daten_b["riegel_uk"] + bw)
+
+    alle = poly_a + poly_b + klotz
+    ys = [p[0] for p in alle]
+    zs = [p[1] for p in alle]
+    fuss_b = _fuss_intervall(ty_b, tz_b, th_b)
+    fuss_a = _fuss_intervall(ty_a, tz_a, th_a)
+    w_a = abs(math.degrees(th_a))
+    w_b = abs(math.degrees(th_b))
+    brett_neigung = math.degrees(math.atan2(
+        riss["z_hinten"] - riss["z_auflage"],
+        riss["y_hinten"] - riss["y_auflage"],
+    ))
+    return {
+        "riss": riss,
+        "rahmen": {"A": daten_a, "B": daten_b},
+        "poly_a": poly_a,
+        "poly_b": poly_b,
+        "klotz": klotz,
+        "riegel_a": riegel_a,
+        "riegel_b": riegel_b,
+        "auflage_hinten": (riss["y_hinten"], riss["z_hinten"]),
+        "auflage_vorn": (riss["y_auflage"], riss["z_auflage"]),
+        "kreuzung": (0.0, cz),
+        "fuss_a": fuss_a,
+        "fuss_b": fuss_b,
+        "fuss_a_mitte": ((fuss_a[0] + fuss_a[1]) / 2, 0.0),
+        "fuss_b_mitte": ((fuss_b[0] + fuss_b[1]) / 2, 0.0),
+        "stand_tiefe": riss["stand_tiefe"],
+        "loch_hoehe": cz,
+        "loch_abstand_vorn": riss["loch_abstand_vorn"],
+        "loch_abstand_hinten": riss["loch_abstand_hinten"],
+        "stellen_y_min": min(ys),
+        "stellen_y_max": max(ys),
+        "stellen_z_max": max(zs),
+        "stellmass_tiefe": max(ys) - min(ys),
+        "stellmass_hoehe": max(zs),
+        "stellmass_breite": RAHMEN_VORN_BREITE,
+        "winkel_a": w_a,
+        "winkel_b": w_b,
+        "saege_a": int(round(w_a)),
+        "saege_b": int(round(w_b)),
+        "oeffnung": w_b + w_a,
+        "brett_neigung": brett_neigung,
+    }
+
+
+def massdaten() -> dict[str, str]:
+    """Alle angezeigten Maße als fertige Zeichenketten (deutsche Kommas).
+
+    Typst-Dokumente und Zeichnungen holen ihre Maßzahlen hierher, damit
+    dieselbe Kennzahl überall gleich gerundet erscheint.
+    """
+    e = fussversatz()
+    riss = seitenriss(e)
+    ans = seitenansicht_daten()
+    a, b = ans["rahmen"]["A"], ans["rahmen"]["B"]
+    zugabe_a = bt * math.tan(math.radians(ans["winkel_a"]))
+    zugabe_b = bt * math.tan(math.radians(ans["winkel_b"]))
+    holm_a = a["holm_laenge_rund"]
+    holm_b = b["holm_laenge_rund"]
+    fehler = [
+        bw * math.tan(abs(math.radians(f["winkel_deg"] - f["saegeblatt_deg"])))
+        for f in (a, b)
+    ]
+    daten = {
+        "stellmass_b": zahl(ans["stellmass_breite"]),
+        "stellmass_t": zahl(ans["stellmass_tiefe"]),
+        "stellmass_h": zahl(ans["stellmass_hoehe"]),
+        "rahmen_a_b": zahl(a["breite"]),
+        "rahmen_a_h": zahl(a["hoehe"]),
+        "rahmen_b_b": zahl(b["breite"]),
+        "rahmen_b_h": zahl(b["hoehe"]),
+        "breite": zahl(bw),
+        "staerke": zahl(bt),
+        "rohbreite": zahl(ROH_BREITE),
+        "rohstaerke": zahl(ROH_STAERKE),
+        "stock_lang": zahl(STOCK_LANG),
+        "auflage_vorn": zahl(AUFLAGE_VORN),
+        "auflage_hinten": zahl(AUFLAGE_HINTEN),
+        "auflage_abstand": zahl(AUFLAGE_ABSTAND),
+        "kreuzung": zahl(riss["kreuzung_z"]),
+        "loch_hoehe": zahl(riss["loch_hoehe"]),
+        "loch_abstand_a": zahl(riss["loch_abstand_hinten"]),
+        "loch_abstand_b": zahl(riss["loch_abstand_vorn"]),
+        "loch_dm": zahl(BOHRUNG_DURCHMESSER, 1),
+        "spalt": zahl(SPALT),
+        "bohrlaenge": zahl(2 * bw + SPALT),
+        "bolzen_len": zahl(BOLZEN_LAENGE),
+        "scheibe_kunststoff_d": zahl(SCHEIBE_KUNSTSTOFF_D),
+        "scheibe_aussen_d": zahl(SCHEIBE_AUSSEN_D),
+        "scheibe_bohrung": zahl(SCHEIBE_BOHRUNG, 1),
+        "neigung_a": zahl(ans["winkel_a"], 1),
+        "neigung_b": zahl(ans["winkel_b"], 1),
+        "saege_a": zahl(ans["saege_a"]),
+        "saege_b": zahl(ans["saege_b"]),
+        "oeffnung": zahl(ans["oeffnung"]),
+        "brett_neigung": zahl(ans["brett_neigung"], 1),
+        "holm_a": zahl(holm_a),
+        "holm_b": zahl(holm_b),
+        "holm_a_roh": zahl(holm_a + zugabe_a),
+        "holm_b_roh": zahl(holm_b + zugabe_b),
+        "gehrung_zugabe_a": zahl(zugabe_a),
+        "gehrung_zugabe_b": zahl(zugabe_b),
+        "riegel_a_len": zahl(a["riegel_laenge"]),
+        "riegel_b_len": zahl(b["riegel_laenge"]),
+        "riegel_a_uk": zahl(a["riegel_uk"]),
+        "riegel_b_uk": zahl(b["riegel_uk"]),
+        "riegel_a_licht": zahl(RIEGEL_LICHT_VORN),
+        "riegel_a_domino": zahl(a["riegel_uk"] + DOMINO_EINBIND_TIEFE),
+        "riegel_b_domino": zahl(b["riegel_uk"] + DOMINO_EINBIND_TIEFE),
+        "stand_tiefe": zahl(ans["stand_tiefe"], 1),
+        "stand_tiefe_rund": zahl(ans["stand_tiefe"]),
+        "stand_breite": zahl(STAND_BREITE),
+        "diagonal_a": zahl(math.hypot(a["breite"], a["hoehe"])),
+        "diagonal_b": zahl(math.hypot(b["breite"], b["hoehe"])),
+        "klotz": zahl(KLOTZ),
+        "kreuzung_scharf": zahl(KREUZUNG_SCHARF),
+        "kreuzung_halb": zahl(KREUZUNG_SCHARF / 2),
+        "kanten_radius": zahl(KANTEN_RADIUS),
+        "kanten_flach_18": zahl(bt - 2 * KANTEN_RADIUS),
+        "kanten_flach_40": zahl(bw - 2 * KANTEN_RADIUS),
+        "kanten_abtrag": zahl(2 * KANTEN_RADIUS),
+        "scheibe_luft": zahl((bt - SCHEIBE_KUNSTSTOFF_D) / 2, 1),
+        "saege_fehler": zahl(math.ceil(max(fehler) * 10) / 10, 1),
+        "halb_staerke": zahl(bt / 2),
+        "domino_anzahl": zahl(DOMINO_ANZAHL),
+        "domino_len": zahl(DOMINO_LAENGE),
+        "domino_dicke": zahl(DOMINO_DICKE),
+        "domino_breite": zahl(DOMINO_BREITE),
+        "domino_breite_halb": zahl(DOMINO_BREITE / 2),
+        "domino_einbind": zahl(DOMINO_EINBIND_TIEFE),
+        "domino_tiefe": zahl(DOMINO_SCHLITZ_TIEFE),
+        "fuss_breite": zahl(bw),
+        "fuss_tiefe": zahl(bt / math.cos(b["theta"])),
+        "paket_dicke": zahl(2 * bt + SPALT),
+        "kreuzung_lokal_a": zahl(a["kreuzung_lokal"]),
+        "kreuzung_lokal_b": zahl(b["kreuzung_lokal"]),
+        "kette_glied": zahl(KETTE_GLIED),
+        "kette_len": zahl(KETTE_LAENGE),
+        "kanten_r_text": f"R{zahl(KANTEN_RADIUS)}",
+        "fuss_aussen_links": zahl(ans["fuss_b"][1]),
+        "fuss_aussen_rechts": zahl(-ans["fuss_a"][0]),
+        "fuss_mitte_b": zahl(ans["fuss_b_mitte"][0]),
+        "fuss_mitte_a": zahl(-ans["fuss_a_mitte"][0]),
+        "fussmitten_abstand": zahl(ans["fuss_b_mitte"][0] - ans["fuss_a_mitte"][0]),
+    }
+    return daten
+
+
 def main() -> None:
     e = fussversatz()
     riss = seitenriss(e)
@@ -261,8 +535,9 @@ def main() -> None:
     def add(tool, **kw):
         calls.append({"tool": tool, "arguments": kw})
 
+    m = massdaten()
     add("create_stock_material",
-        name=f"Buche Leimholz Regalstollen 2500 x 43 x 19 (gehobelt {bw:.0f} x {bt:.0f})",
+        name=f"Buche Leimholz Regalstollen {m['stock_lang']} x {m['rohbreite']} x {m['rohstaerke']} (gehobelt {bw:.0f} x {bt:.0f})",
         thickness_mm=bt, width_mm=bw, length_mm=STOCK_LANG)
 
     def board(name, ox, oy, oz, sx, sy, sz, grain):
@@ -328,15 +603,15 @@ def main() -> None:
         text=f"Auflagen {z_auflage:.0f} und {z_hinten:.0f} mm, "
              f"{abstand_ist:.0f} mm auseinander, Brett {neigung_txt} Grad schräg")
     add("add_text", point_mm=[0, 0, z_hinten], offset_mm=[0, 0, 55],
-        text="Kanten nach dem Verleimen R3 gerundet; 60 mm um die Kreuzung und die Gehrungsflächen der Füße scharf")
+        text=f"Kanten nach dem Verleimen {m['kanten_r_text']} gerundet; {m['kreuzung_scharf']} mm um die Kreuzung und die Gehrungsflächen der Füße scharf")
     add("add_text", point_mm=[0, y_vorn, 0], offset_mm=[0, -280, -100],
-        text=f"Alles {bw:.0f} x {bt:.0f} mm (aus 43 x 19 gehobelt)")
+        text=f"Alles {bw:.0f} x {bt:.0f} mm (aus {m['rohbreite']} x {m['rohstaerke']} gehobelt)")
     add("add_text", point_mm=[0, y_vorn, 0], offset_mm=[0, -280, -200],
-        text="8 x Domino 6 x 40, mittig, 20 mm je Seite")
+        text=f"{m['domino_anzahl']} x Domino {m['domino_dicke']} x {m['domino_len']}, mittig, {m['domino_einbind']} mm je Seite")
     add("add_text", point_mm=[0, 0, cz], offset_mm=[0, -360, -150],
-        text=f"Kreuzung bei {cz:.0f} mm, 2 x M8 verschraubt, Kette begrenzt die Öffnung")
+        text=f"Kreuzung bei {m['kreuzung']} mm, 2 x M8 verschraubt, Kette begrenzt die Öffnung")
     add("add_text", point_mm=[0, y_auflage, z_auflage], offset_mm=[0, -280, 90],
-        text="Klötze 40 x 40 hinten am Holm, Oberkante "
+        text=f"Klötze {KLOTZ:.0f} x {KLOTZ:.0f} hinten am Holm, Oberkante "
              f"{z_auflage:.0f} mm")
     add("paint", ids=["$8.created[0]", "$13.created[0]"], rgb=[208, 168, 150])
     add("check_model")

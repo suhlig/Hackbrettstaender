@@ -8,7 +8,7 @@ Die Geometrie soll änderbar sein, ohne das BenchUp-Modell von Hand zu bearbeite
 
 ## Entscheidung
 
-Alle Maße rechnet `tools/build_model.py` aus wenigen Kennzahlen aus und schreibt daraus das Rezept `build.bup.jsonl`. Wer etwas ändern will, ändert die Konstanten oben im Skript und baut die Datei neu. Die wichtigsten Stellschrauben stehen in Entscheidung 0004.
+Alle Maße rechnet `tools/build_model.py` aus wenigen Kennzahlen aus und schreibt daraus das Rezept `build.bup.jsonl`; `tools/make_masse.py` exportiert dieselben angezeigten Maße als `docs/masse.typ`, und die Zeichnungen holen ihre Geometrie direkt aus dem Skript. Wer etwas ändern will, ändert die Konstanten oben im Skript und baut die Datei neu. Die wichtigsten Stellschrauben stehen in Entscheidung 0004.
 
 Die Quelle ist das Rezept, nicht die zuletzt gespeicherte App-Datei. Das `Makefile` baut `.bup`, Ansichten, PDFs, Kundenunterlagen, Einkaufsliste und Etiketten mit genauen Abhängigkeiten und erzeugt nur, was sich geändert hat. `make clean` löscht die erzeugten Dateien; alles ist aus den Quellen neu baubar.
 

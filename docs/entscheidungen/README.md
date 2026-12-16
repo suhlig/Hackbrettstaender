@@ -34,3 +34,4 @@ Jede Entscheidung folgt dem einfachen Schema **Status / Kontext / Entscheidung /
 | [0026](0026-baumarktdaten-und-einkaufsliste-generiert.md) | Baumarktdaten und Einkaufsliste generiert und aktualisiert |
 | [0027](0027-reproduzierbare-assets-und-releases.md) | Reproduzierbare Assets und Releases über GitHub Actions |
 | [0028](0028-stossfugen-mitrunden.md) | Stoßfugen werden mitgerundet |
+| [0029](0029-din-gerechte-zeichnungen.md) | DIN-gerechte Zeichnungen nach DIN 919-1 |

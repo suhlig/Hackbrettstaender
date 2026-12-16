@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Zeichnet das Holmende isometrisch mit der Fußgehrung.
 
-Das Brett liegt flach (Dicke 18 mm nach oben); an der Stirnseite ist die
+Das Brett liegt flach (Dicke aus tools/build_model.py nach oben); an der Stirnseite ist die
 Gehrung geschnitten. Die Seitenfläche mit dem Schnitt ist verzerrungsfrei
 gezeichnet, damit der Winkel im Bild stimmt. Angegeben wird nur der Winkel,
 um den das Sägeblatt geneigt wird – die Länge kommt aus dem Zuschnitt.
@@ -16,16 +16,20 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+from build_model import MATERIAL_BREITE, MATERIAL_STAERKE, massdaten
+
 BLACK = (25, 25, 25)
 GREY = (150, 150, 150)
 TOP = (200, 200, 200)
 CUT = (250, 250, 250)
 SIDE = (224, 224, 224)
 
-W = 40.0   # Breite
-T = 18.0   # Dicke (nach oben)
-L = 52.0   # gezeigte Länge
-THETA = math.radians(24.0)   # dargestellter Sägeblattwinkel (vorn)
+MASSE = massdaten()
+W = MATERIAL_BREITE         # Breite
+T = MATERIAL_STAERKE        # Dicke (nach oben)
+L = 52.0                    # gezeigte Länge
+SAEGEWINKEL = int(MASSE["saege_b"])
+THETA = math.radians(SAEGEWINKEL)   # dargestellter Sägeblattwinkel (vorn)
 H = T * math.tan(THETA)      # am oberen Rand weggeschnittene Länge
 
 PX = 20.0    # Pixel je mm (Zeichenmaßstab)
@@ -137,7 +141,7 @@ def make(path: str) -> None:
         line(a, b, BLACK, 0.35)
 
     # Winkelwert am Bogen, mit kurzer Führungslinie in den freien Keil
-    text((0.0, -24.0), "24°", font_bold)
+    text((0.0, -24.0), f"{SAEGEWINKEL}°", font_bold)
     line2((0.0, -21.8), (3.16, -14.66))
 
     img = img.resize((img.width // SS, img.height // SS), Image.LANCZOS)

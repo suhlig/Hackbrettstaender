@@ -22,7 +22,7 @@ Herleitung und Kopplung der Maße: [Entscheidung 0003](docs/entscheidungen/0003-
 | Vordere Auflage | 2 Klötze 40 × 40 × 18, innen unter der oberen Traverse, Oberkante 710 mm |
 | Füße | die unteren Holmenden, vorn 24° / hinten 22° gesägt (Rahmenneigung 24,3°/21,8°), Auflage etwa 40 × 20 mm |
 | Untere Streben | Rahmen B UK 80 mm über dem Fuß; Rahmen A UK 136 mm über dem Fuß (im Ständer 120 mm über dem Boden) |
-| Standfläche | rund 370 mm tief, vier Füße |
+| Standfläche | rund 320 mm tief (äußere Fußspannweite), vier Füße; Stellmaß-Tiefe 369 mm |
 | Kanten | Nach dem Verleimen R3 gerundet; 60 mm um die Kreuzung und die Gehrungsflächen der Füße scharf (abkleben) |
 | Öffnung begrenzen | Kette mit Haken, in Gliedern verstellbar |
 
@@ -58,7 +58,7 @@ Die beiden Bolzen werden einmal über die Stoppmuttern eingestellt; beim Falten 
 ## Dokumente und Werkstatt
 
 - **`docs/bauanleitung.pdf`** (Quelle `docs/bauanleitung.typ`): Werkstattanleitung. Verbindungen, Oberfläche und Kantenrundung: [Entscheidung 0008](docs/entscheidungen/0008-rahmenecken-mit-domino.md), [Entscheidung 0009](docs/entscheidungen/0009-domino-verbindungen-per-nachbereitungsskript.md), [Entscheidung 0014](docs/entscheidungen/0014-oberflaeche-schleifen-und-oel.md), [Entscheidung 0015](docs/entscheidungen/0015-kantenrundung-nur-in-der-werkstatt.md).
-- **`docs/kundenzeichnung.pdf`**: bemaßte Rahmen 1:6, Stückliste, Beschläge und Materialkosten; baut `make kunden`. Aufbau und Kalkulation: [Entscheidung 0021](docs/entscheidungen/0021-kundenunterlagen-aus-modellkennzahlen.md), [Entscheidung 0022](docs/entscheidungen/0022-kalkulation-rundung-und-zeitangaben.md).
+- **`docs/kundenzeichnung.pdf`**: Seitenansicht und bemaßte Rahmen nach DIN 919-1 im Maßstab 1:5, Stückliste, Beschläge und Materialkosten; baut `make kunden`. Aufbau und Kalkulation: [Entscheidung 0021](docs/entscheidungen/0021-kundenunterlagen-aus-modellkennzahlen.md), [Entscheidung 0022](docs/entscheidungen/0022-kalkulation-rundung-und-zeitangaben.md), [Entscheidung 0029](docs/entscheidungen/0029-din-gerechte-zeichnungen.md).
 - **`docs/aufriss-1zu1.pdf`**: Seitenansicht 1:1 als 16 A4-Kacheln; baut `make aufriss`. Details: [Entscheidung 0024](docs/entscheidungen/0024-aufriss-als-a4-kacheln.md).
 - **`docs/einkaufsliste.pdf`**: Seite für den Marktbesuch; baut `make einkauf`. Details: [Entscheidung 0026](docs/entscheidungen/0026-baumarktdaten-und-einkaufsliste-generiert.md).
 - **`docs/etiketten.pdf`**, **`docs/etiketten-legende.pdf`**: Werkstatt-Etiketten für den Thermoking und Legende; baut `make etiketten`, druckt `make etiketten-drucken`. Details: [Entscheidung 0023](docs/entscheidungen/0023-werkstatt-etiketten-fuer-thermoking.md).
@@ -72,7 +72,7 @@ Rahmen A um die beiden Bolzen in die Öffnung von Rahmen B drehen. Es wird nicht
 
 ## Anpassen
 
-Alle Maße rechnet `tools/build_model.py` aus den Konstanten oben im Skript und schreibt daraus das Rezept `build.bup.jsonl`; ändern und neu bauen. Welche Stellschrauben es gibt und wie sie sich koppeln, steht in [Entscheidung 0004](docs/entscheidungen/0004-auflagen-neigung-und-gekoppelte-geometrie.md); der parametrische Workflow in [Entscheidung 0018](docs/entscheidungen/0018-parametrisches-modell-und-rezept-als-quelle.md). Für ein anderes Instrument die Konstanten anpassen und neu bauen.
+Alle Maße rechnet `tools/build_model.py` aus den Konstanten oben im Skript und schreibt daraus das Rezept `build.bup.jsonl`, die angezeigten Zahlen in `docs/masse.typ` und die DIN-Zeichnungen `docs/rahmen-a.svg`, `docs/rahmen-b.svg` und `docs/seite.svg`; ändern und neu bauen. Welche Stellschrauben es gibt und wie sie sich koppeln, steht in [Entscheidung 0004](docs/entscheidungen/0004-auflagen-neigung-und-gekoppelte-geometrie.md); der parametrische Workflow in [Entscheidung 0018](docs/entscheidungen/0018-parametrisches-modell-und-rezept-als-quelle.md). Für ein anderes Instrument die Konstanten anpassen und neu bauen.
 
 ## Dateien
 
@@ -82,15 +82,18 @@ Alle Maße rechnet `tools/build_model.py` aus den Konstanten oben im Skript und 
 | `tools/add_dominoes.py`, `tools/set_display.py`, `tools/set_finish.py` | Nachbereitung nach dem Neuaufbau: Dominos, Anzeige, Oberfläche |
 | `Makefile`, `.github/workflows/assets.yml` | Build mit Abhängigkeiten; CI-Assets und Release-Anhang |
 | `docs/iso.png`, `docs/seite.png`, `docs/front.png`, `docs/fussgehrung.png`, `docs/kantenrundung.png` | Ansichten und schematische Figuren |
+| `docs/seite.svg` | Seitenansicht nach DIN 919-1 (Maßstab 1:5), Abbildung 6 der Bauanleitung |
 | `docs/buche-textur.jpg` | Holzton-Vorlage |
 | `docs/regalstollen-bauhaus.{md,csv}`, `docs/regalstollen-verfuegbarkeit.csv` | Holzpreise, Gewichte und Bestand (generiert) |
 | `docs/beschlaege-bauhaus.{md,csv}`, `docs/beschlaege-verfuegbarkeit.csv` | Beschlagsdaten und Bestand (generiert) |
 | `docs/bauanleitung.{pdf,typ}` | Bauanleitung und Typst-Quelle |
+| `docs/masse.typ` | erzeugte Maßzahlen aus `tools/build_model.py` für die Typst-Dokumente |
 | `docs/kundenzeichnung.{pdf,typ}`, `docs/kunden-daten.typ`, `docs/rahmen-a.svg`, `docs/rahmen-b.svg` | Kundendokument, Daten und Rahmenzeichnungen |
 | `docs/aufriss-1zu1.{pdf,typ}`, `docs/aufriss-kacheln/` | 1:1-Aufriss als A4-Kacheln |
 | `docs/einkaufsliste.{pdf,typ}` | Einkaufsliste für den Marktbesuch |
 | `docs/etiketten.{pdf,typ}`, `docs/etiketten-legende.{pdf,typ}`, `docs/etiketten-daten.typ` | Etiketten, Legende und Daten |
 | `docs/vorlagen/briefkopf.typ`, `docs/vorlagen/etikett.typ` | gemeinsame Kopf-/Fußzeile und Etikettenlayout |
+| `tools/din_zeichnung.py`, `tools/make_seitenansicht.py`, `tools/make_masse.py` | DIN-Zeichnungsbausteine, Seitenansicht und Maßdaten aus `tools/build_model.py` |
 | `tools/make_etiketten.py`, `tools/make_kundenunterlagen.py`, `tools/make_aufriss.py`, `tools/make_fussgehrung.py`, `tools/make_kantenrundung.py`, `tools/refresh_bauhaus.py` | Generatoren für Daten, Zeichnungen und Figuren |
 
 ## Befehle

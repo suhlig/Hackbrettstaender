@@ -16,11 +16,13 @@ RECIPE  := build.bup.jsonl
 ISO     := docs/iso.png
 FRONT   := docs/front.png
 SEITE   := docs/seite.png
+SEITE_SVG := docs/seite.svg
 VIEWS   := $(ISO) $(FRONT) $(SEITE)
 FIG     := docs/fussgehrung.png
 KANTEN  := docs/kantenrundung.png
 PDF     := docs/bauanleitung.pdf
 KUNDENDATEN := docs/kunden-daten.typ
+MASSE   := docs/masse.typ
 RAHMEN_A := docs/rahmen-a.svg
 RAHMEN_B := docs/rahmen-b.svg
 KUNDE   := docs/kundenzeichnung.pdf
@@ -33,7 +35,7 @@ ETIKETTEN_DATEN := docs/etiketten-daten.typ
 LEGENDE := docs/etiketten-legende.pdf
 DIST    := dist
 # Was ein Release als Anhang bekommt: fertige Dokumente, Bilder und das Projekt
-ASSETS  := $(BUP) $(VIEWS) $(FIG) $(KANTEN) $(PDF) $(RAHMEN_A) $(RAHMEN_B) $(KUNDE) $(AUFRISS) $(EINKAUF) $(ETIKETTEN) $(LEGENDE)
+ASSETS  := $(BUP) $(VIEWS) $(FIG) $(KANTEN) $(PDF) $(RAHMEN_A) $(RAHMEN_B) $(SEITE_SVG) $(KUNDE) $(AUFRISS) $(EINKAUF) $(ETIKETTEN) $(LEGENDE)
 # Muss zu den Maßen oben in docs/vorlagen/etikett.typ passen
 ETIKETT_SEITE := 57.86x64.21mm
 
@@ -66,20 +68,28 @@ $(SEITE): $(BUP)
 	benchup render $(BUP) -o $@ --view left --size 1600x1200
 
 # bemaßte Fußgehrung (schematische Schnittfigur)
-$(FIG): tools/make_fussgehrung.py
+$(FIG): tools/make_fussgehrung.py tools/build_model.py
 	python3 tools/make_fussgehrung.py $@
 
 # Kantenrundung R3 und Eckennacharbeit
-$(KANTEN): tools/make_kantenrundung.py
+$(KANTEN): tools/make_kantenrundung.py tools/build_model.py
 	python3 tools/make_kantenrundung.py $@
 
+# DIN-gerechte Seitenansicht (Abbildung 6) aus den Modellkennzahlen
+$(SEITE_SVG): tools/make_seitenansicht.py tools/din_zeichnung.py tools/build_model.py
+	python3 tools/make_seitenansicht.py
+
+# Angezeigte Maße für die Typst-Dokumente aus derselben Quelle
+$(MASSE): tools/make_masse.py tools/build_model.py
+	python3 tools/make_masse.py
+
 # PDF aus der Typst-Quelle und genau den Bildern, die sie einbindet
-$(PDF): docs/bauanleitung.typ $(ISO) $(SEITE) $(FIG) $(KANTEN) $(RAHMEN_A) $(RAHMEN_B)
+$(PDF): docs/bauanleitung.typ $(ISO) $(FIG) $(KANTEN) $(RAHMEN_A) $(RAHMEN_B) $(SEITE_SVG) $(MASSE)
 	typst compile docs/bauanleitung.typ $@
 
 # Kundenunterlagen: zwei bemaßte Rahmenzeichnungen und die Zahlendaten für Typst.
 # Der Stamp verhindert, dass der Generator für jede der drei Dateien neu läuft.
-$(KUNDEN_STAMP): $(BUP) tools/make_kundenunterlagen.py tools/build_model.py docs/regalstollen-bauhaus.csv docs/beschlaege-bauhaus.csv docs/regalstollen-bauhaus.md docs/beschlaege-bauhaus.md docs/zeiterfassung.csv
+$(KUNDEN_STAMP): $(BUP) tools/make_kundenunterlagen.py tools/din_zeichnung.py tools/build_model.py docs/regalstollen-bauhaus.csv docs/beschlaege-bauhaus.csv docs/regalstollen-bauhaus.md docs/beschlaege-bauhaus.md docs/zeiterfassung.csv
 	@mkdir -p $(dir $@)
 	python3 tools/make_kundenunterlagen.py
 	@touch $@
@@ -88,24 +98,24 @@ $(KUNDENDATEN) $(RAHMEN_A) $(RAHMEN_B): $(KUNDEN_STAMP)
 	@test -f $@ || python3 tools/make_kundenunterlagen.py
 	@touch $@
 
-$(KUNDE): docs/kundenzeichnung.typ $(KUNDENDATEN) $(RAHMEN_A) $(RAHMEN_B) $(ISO) $(SEITE)
+$(KUNDE): docs/kundenzeichnung.typ $(KUNDENDATEN) $(RAHMEN_A) $(RAHMEN_B) $(ISO) $(SEITE_SVG) $(MASSE)
 	typst compile docs/kundenzeichnung.typ $@
 
-kunden: $(ISO) $(SEITE)
+kunden: $(ISO) $(SEITE_SVG) $(MASSE)
 	python3 tools/make_kundenunterlagen.py
 	typst compile docs/kundenzeichnung.typ docs/kundenzeichnung.pdf
 
 # 1:1-Aufriss (Seitenansicht X-Bock): 16 A4-Kacheln plus Übersichtsblatt.
 aufriss: $(AUFRISS)
 
-$(AUFRISS): tools/make_aufriss.py
+$(AUFRISS): tools/make_aufriss.py tools/build_model.py
 	python3 tools/make_aufriss.py
 	typst compile docs/aufriss-1zu1.typ $@
 
 # Einkaufsliste: eine Seite, Mengen und Artikelnummern aus dem Projekt
 einkauf: $(EINKAUF)
 
-$(EINKAUF): docs/einkaufsliste.typ docs/vorlagen/briefkopf.typ
+$(EINKAUF): docs/einkaufsliste.typ docs/vorlagen/briefkopf.typ $(MASSE)
 	typst compile docs/einkaufsliste.typ $@
 
 check: $(BUP)
@@ -118,7 +128,7 @@ $(ETIKETTEN_DATEN): tools/make_etiketten.py tools/make_kundenunterlagen.py tools
 $(ETIKETTEN): docs/etiketten.typ $(ETIKETTEN_DATEN) docs/vorlagen/etikett.typ
 	typst compile docs/etiketten.typ $@
 
-$(LEGENDE): docs/etiketten-legende.typ $(ETIKETTEN_DATEN) docs/vorlagen/etikett.typ docs/vorlagen/briefkopf.typ
+$(LEGENDE): docs/etiketten-legende.typ $(ETIKETTEN_DATEN) $(MASSE) docs/vorlagen/etikett.typ docs/vorlagen/briefkopf.typ
 	typst compile docs/etiketten-legende.typ $@
 
 etiketten: $(ETIKETTEN) $(LEGENDE)
@@ -138,6 +148,6 @@ dist: $(ASSETS)
 	cp $(ASSETS) $(DIST)/
 
 clean:
-	rm -f $(RECIPE) $(BUP) $(VIEWS) $(FIG) $(KANTEN) $(PDF) $(KUNDENDATEN) $(RAHMEN_A) $(RAHMEN_B) $(KUNDE) $(AUFRISS) $(AUFRISS_TYP) $(EINKAUF) $(ETIKETTEN) $(ETIKETTEN_DATEN) $(LEGENDE) $(KUNDEN_STAMP)
+	rm -f $(RECIPE) $(BUP) $(VIEWS) $(FIG) $(KANTEN) $(PDF) $(KUNDENDATEN) $(MASSE) $(RAHMEN_A) $(RAHMEN_B) $(SEITE_SVG) $(KUNDE) $(AUFRISS) $(AUFRISS_TYP) $(EINKAUF) $(ETIKETTEN) $(ETIKETTEN_DATEN) $(LEGENDE) $(KUNDEN_STAMP)
 	rm -rf docs/aufriss-kacheln
 	rm -rf $(DIST)

@@ -2,6 +2,7 @@
 #import "vorlagen/briefkopf.typ": geschaeftsbogen
 #import "vorlagen/etikett.typ": etikett, etikett_breite, etikett_hoehe
 #import "etiketten-daten.typ": etiketten
+#import "masse.typ": masse
 
 #show: geschaeftsbogen.with(titel: "Hackbrettständer – Etiketten-Legende")
 #set par(leading: 0.62em, spacing: 1.05em)
@@ -60,7 +61,7 @@ Jedes Etikett ist 57,86 × 64,21 mm groß, also genau eine Seite des Thermoking.
       [*2*], [*Rahmenzeile:* derselbe Rahmen in Worten.],
       [*3*], [*Teil:* der Werkstattname des Bretts.],
       [*4*], [*Fertigmaß:* die Länge, auf die gesägt wird, gemessen an der kurzen Gehrungsseite.],
-      [*5*], [*Querschnitt:* 40 × 18 mm, fertig gehobelt.],
+      [*5*], [*Querschnitt:* #(masse.breite) × #(masse.staerke) mm, fertig gehobelt.],
       [*6*], [*Hinweis:* Sägeblattwinkel für die Fußgehrung oder der Einbauort.],
       [*7*], [*Fußzeile:* der Name, den BenchUp im Outliner für dieses Teil zeigt, und die laufende Nummer.],
     )

@@ -1,5 +1,6 @@
 #set document(title: "Hackbrettständer – Zeichnung, Stückliste und Materialkosten")
 #import "vorlagen/briefkopf.typ": geschaeftsbogen
+#import "masse.typ": masse
 #show: geschaeftsbogen.with(titel: "Hackbrettständer – Zeichnung, Stückliste und Materialkosten")
 #set par(leading: 0.62em, spacing: 1.05em)
 #set heading(numbering: "1.")
@@ -35,19 +36,11 @@
 
 Für ein Hackbrett: ein faltbarer X-Bock aus zwei geschlossenen Rechteckrahmen aus Buchenleimholz. Rahmen A steht hinten, ist schmaler und höher; Rahmen B steht vorn, ist breiter und trägt die vordere Auflage auf zwei Klötzen. An den Kreuzungspunkten halten zwei M8-Bolzen die Rahmen zusammen; zum Transport liegt A in der Öffnung von B.
 
-Die nächsten beiden Seiten zeigen jeden Rahmen in seiner Ebene (true shape) mit den Fertigmaßen im Maßstab 1:6. Danach folgen die Stückliste, die Beschläge, die Materialkosten und die erfasste Arbeitszeit.
+Die nächsten Seiten zeigen die Seitenansicht und jeden Rahmen in seiner Ebene (true shape) mit den Fertigmaßen im Maßstab 1:5, nach DIN 919-1 bemaßt. Danach folgen die Stückliste, die Beschläge, die Materialkosten und die erfasste Arbeitszeit.
 
-#grid(
-  columns: (1fr, 1fr),
-  gutter: 10pt,
-  figure(
-    image("iso.png", width: 100%),
-    caption: [Aufgebaut: Rahmen B vorn, Rahmen A hinten, dazwischen die zwei Bolzen.],
-  ),
-  figure(
-    image("seite.png", width: 100%),
-    caption: [Seitenansicht: die Rahmen kreuzen sich bei 353 mm; die Auflagen liegen 710 und 800 mm hoch.],
-  ),
+#figure(
+  image("iso.png", width: 70%),
+  caption: [Aufgebaut: Rahmen B vorn, Rahmen A hinten, dazwischen die zwei Bolzen.],
 )
 
 #table(
@@ -55,15 +48,15 @@ Die nächsten beiden Seiten zeigen jeden Rahmen in seiner Ebene (true shape) mit
   inset: (x: 6pt, y: 3pt),
   stroke: 0.4pt + luma(180),
   table.header([*Größe*], [*Wert*]),
-  [Stellmaß (B × T × H)], [484 × 369 × 803 mm],
+  [Stellmaß (B × T × H)], [#(masse.stellmass_b) × #(masse.stellmass_t) × #(masse.stellmass_h) mm],
   [Rahmen A / B], [#rahmen_a.breite × #rahmen_a.hoehe mm / #rahmen_b.breite × #rahmen_b.hoehe mm],
-  [Querschnitt], [40 × 18 mm, aus 43 × 19 mm gehobelt],
-  [Auflagen], [vorn 710 mm, hinten 800 mm, 320 mm auseinander],
-  [Kreuzung], [353 mm über dem Boden, 2 × Gewindestange M8],
-  [Ecken], [8 × Domino 6 × 40 mm, je 20 mm in beiden Teilen],
-  [Untere Streben], [Rahmen A UK #rahmen_a.riegel_uk mm, Rahmen B UK #rahmen_b.riegel_uk mm über dem Fuß (Rahmen A im Ständer 120 mm über dem Boden)],
+  [Querschnitt], [#(masse.breite) × #(masse.staerke) mm, aus #(masse.rohbreite) × #(masse.rohstaerke) mm gehobelt],
+  [Auflagen], [vorn #(masse.auflage_vorn) mm, hinten #(masse.auflage_hinten) mm, #(masse.auflage_abstand) mm auseinander],
+  [Kreuzung], [#(masse.kreuzung) mm über dem Boden, 2 × Gewindestange M8],
+  [Ecken], [#(masse.domino_anzahl) × Domino #(masse.domino_dicke) × #(masse.domino_len) mm, je #(masse.domino_einbind) mm in beiden Teilen],
+  [Untere Streben], [Rahmen A UK #rahmen_a.riegel_uk mm, Rahmen B UK #rahmen_b.riegel_uk mm über dem Fuß (Rahmen A im Ständer #(masse.riegel_a_licht) mm über dem Boden)],
   [Oberfläche], [geschliffen 120/180/240, 1× Holzöl (matt)],
-  [Kanten], [Nach dem Verleimen R3 gerundet; 60 mm um die Kreuzung und die Gehrungsflächen der Füße scharf, dort abkleben],
+  [Kanten], [Nach dem Verleimen #(masse.kanten_r_text) gerundet; #(masse.kreuzung_scharf) mm um die Kreuzung und die Gehrungsflächen der Füße scharf, dort abkleben],
 )
 
 #v(0.6em)
@@ -74,14 +67,21 @@ Die nächsten beiden Seiten zeigen jeden Rahmen in seiner Ebene (true shape) mit
 
 #pagebreak()
 
+#figure(
+  image("seite.svg"),
+  caption: [Seitenansicht nach DIN 919-1 (Maßstab 1:5): die Rahmen kreuzen sich bei #(masse.kreuzung) mm; die Auflagen liegen #(masse.auflage_vorn) und #(masse.auflage_hinten) mm hoch.],
+)
+
+#pagebreak()
+
 = Rahmen A (hinten)
 
 #figure(
   image("rahmen-a.svg"),
-  caption: [Rahmen A in seiner Ebene, Maßstab 1:6. Gestrichelt die vier Domino-Taschen; oben sitzen sie in Holm und Traverse, unten in Holm und Riegel. Rot markiert: die 60 mm um die Kreuzung an der Holm-Innenkante, die nach dem Verleimen scharf bleiben und vor dem Fräsen abgeklebt werden.],
+  caption: [Rahmen A in seiner Ebene, nach DIN 919-1 bemaßt (Maßstab 1:5).],
 )
 
-Rahmen A ist #rahmen_a.breite mm breit und #rahmen_a.hoehe mm hoch. Die Holme laufen vom Fuß bis unter die obere Traverse und sind #(rahmen_a.hoehe - 40) mm lang; die untere Strebe sitzt #rahmen_a.riegel_uk mm über dem Fuß und damit im aufgestellten Ständer 120 mm über dem Boden (Rahmen A steht unten vorn, die Füße haben darunter Platz); sie ist #(rahmen_a.breite - 80) mm lang und 40 mm hoch. Die obere Traverse läuft über die volle Rahmenbreite.
+Rahmen A ist #rahmen_a.breite mm breit und #rahmen_a.hoehe mm hoch. Die Holme laufen vom Fuß bis unter die obere Traverse und sind #(masse.holm_a) mm lang; die untere Strebe sitzt #rahmen_a.riegel_uk mm über dem Fuß und damit im aufgestellten Ständer #(masse.riegel_a_licht) mm über dem Boden (Rahmen A steht unten vorn, die Füße haben darunter Platz); sie ist #(masse.riegel_a_len) mm lang und #(masse.breite) mm hoch. Die obere Traverse läuft über die volle Rahmenbreite.
 
 #pagebreak()
 
@@ -89,21 +89,21 @@ Rahmen A ist #rahmen_a.breite mm breit und #rahmen_a.hoehe mm hoch. Die Holme la
 
 #figure(
   image("rahmen-b.svg"),
-  caption: [Rahmen B in seiner Ebene, Maßstab 1:6. Die beiden Klötze 40 × 40 mm liegen hinter den Holmen unter der oberen Traverse; die Domino-Taschen sind gestrichelt. Rot markiert: die 60 mm um die Kreuzung an der Holm-Innenkante, die nach dem Verleimen scharf bleiben und abgeklebt werden.],
+  caption: [Rahmen B in seiner Ebene, nach DIN 919-1 bemaßt (Maßstab 1:5).],
 )
 
-Rahmen B ist #rahmen_b.breite mm breit und #rahmen_b.hoehe mm hoch. Die Holme sind #(rahmen_b.hoehe - 40) mm lang, die untere Strebe #(rahmen_b.breite - 80) mm. Sie sitzt #rahmen_b.riegel_uk mm über dem Fuß. Die beiden Klötze 40 × 40 mm sitzen hinter den Holmen unter der oberen Traverse; ihre Oberkante liegt bei 710 mm über dem Boden und bildet die vordere Auflage.
+Rahmen B ist #rahmen_b.breite mm breit und #rahmen_b.hoehe mm hoch. Die Holme sind #(masse.holm_b) mm lang, die untere Strebe #(masse.riegel_b_len) mm. Sie sitzt #rahmen_b.riegel_uk mm über dem Fuß. Die beiden Klötze #(masse.klotz) × #(masse.klotz) mm sitzen hinter den Holmen unter der oberen Traverse; ihre Oberkante liegt bei #(masse.auflage_vorn) mm über dem Boden und bildet die vordere Auflage.
 
 #v(0.8em)
 #hinweis[
-  *Gemeinsame Angaben.* Alle Teile sind 40 × 18 mm, aus 43 × 19 mm gehobelt. Acht Dominos 6 × 40 mm, je 20 mm in beiden Teilen: an den oberen Ecken 20 mm vom Traversenende, unten 20 mm über der Riegelunterkante (Rahmen A also #(rahmen_a.riegel_uk + 20) mm, Rahmen B #(rahmen_b.riegel_uk + 20) mm über dem Fuß). Die unteren Holmenden werden auf Gehrung geschnitten (A 22°, B 24°); die Zeichnung zeigt die Fertigmaße bis zur kurzen Gehrungsseite. Oberfläche: geschliffen 120/180/240, einmal Holzöl (matt). Die Kanten werden nach dem Verleimen mit R3 gerundet, auch über die Stoßfugen; 60 mm um die Kreuzung und die Gehrungsflächen der Füße bleiben scharf (abkleben bzw. nur entgraten).
+  *Gemeinsame Angaben.* Alle Teile sind #(masse.breite) × #(masse.staerke) mm, aus #(masse.rohbreite) × #(masse.rohstaerke) mm gehobelt. #(masse.domino_anzahl) Dominos #(masse.domino_dicke) × #(masse.domino_len) mm, je #(masse.domino_einbind) mm in beiden Teilen: an den oberen Ecken #(masse.domino_einbind) mm vom Traversenende, unten #(masse.domino_einbind) mm über der Riegelunterkante (Rahmen A also #(masse.riegel_a_domino) mm, Rahmen B #(masse.riegel_b_domino) mm über dem Fuß). Die unteren Holmenden werden auf Gehrung geschnitten (A #(masse.saege_a)°, B #(masse.saege_b)°); die Zeichnung zeigt die Fertigmaße bis zur kurzen Gehrungsseite. Oberfläche: geschliffen 120/180/240, einmal Holzöl (matt). Die Kanten werden nach dem Verleimen mit #(masse.kanten_r_text) gerundet, auch über die Stoßfugen; #(masse.kreuzung_scharf) mm um die Kreuzung und die Gehrungsflächen der Füße bleiben scharf (abkleben bzw. nur entgraten).
 ]
 
 #pagebreak()
 
 = Stückliste
 
-Fertigmaße, ohne Gehrungszugabe. Die Holme werden am Fuß auf Gehrung geschnitten; die Rohlängen bis zur langen Gehrungskante sind 832 mm (A) und 791 mm (B).
+Fertigmaße, ohne Gehrungszugabe. Die Holme werden am Fuß auf Gehrung geschnitten; die Rohlängen bis zur langen Gehrungskante sind #(masse.holm_a_roh) mm (A) und #(masse.holm_b_roh) mm (B).
 
 #table(
   columns: (auto, 1fr, auto, auto, auto, 1.4fr),
@@ -113,7 +113,7 @@ Fertigmaße, ohne Gehrungszugabe. Die Holme werden am Fuß auf Gehrung geschnitt
   ..teile.map(t => (t.rahmen, t.teil, t.laenge, t.querschnitt, str(t.stueck), t.hinweis)).flatten(),
 )
 
-Zusammen zehn Holzteile aus zwei Stollen à 2,5 m; der Verschnitt ist in den zwei Stollen enthalten. Rahmen A ist der hintere, schmalere (400 × 865 mm), Rahmen B der vordere, breitere (484 × 823 mm).
+Zusammen zehn Holzteile aus zwei Stollen à #(masse.stock_lang) mm; der Verschnitt ist in den zwei Stollen enthalten. Rahmen A ist der hintere, schmalere (#(masse.rahmen_a_b) × #(masse.rahmen_a_h) mm), Rahmen B der vordere, breitere (#(masse.rahmen_b_b) × #(masse.rahmen_b_h) mm).
 
 == Beschläge
 
@@ -125,7 +125,7 @@ Zusammen zehn Holzteile aus zwei Stollen à 2,5 m; der Verschnitt ist in den zwe
   ..beschlaege.map(b => (b.posten, b.produkt, b.menge, b.kosten)).flatten(),
 )
 
-Dazu acht Dominos 6 × 40 mm, eine Kette mit Haken sowie Leim, Hartöl und Schleifmittel; sie stecken in der Verbrauchspauschale. Die Gewindestange ist Meterware; für einen Ständer werden zwei Bolzen à 110 mm abgelängt. Scheiben und Muttern kommen aus Gebinden; die Kosten sind anteilig aus den Gebinden gerechnet, inklusive Verschnitt.
+Dazu #(masse.domino_anzahl) Dominos #(masse.domino_dicke) × #(masse.domino_len) mm, eine Kette mit Haken sowie Leim, Hartöl und Schleifmittel; sie stecken in der Verbrauchspauschale. Die Gewindestange ist Meterware; für einen Ständer werden zwei Bolzen à #(masse.bolzen_len) mm abgelängt. Scheiben und Muttern kommen aus Gebinden; die Kosten sind anteilig aus den Gebinden gerechnet, inklusive Verschnitt.
 
 #pagebreak()
 

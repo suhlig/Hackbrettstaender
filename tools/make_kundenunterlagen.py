@@ -4,7 +4,7 @@
 Geschrieben werden:
 
 * ``docs/rahmen-a.svg`` und ``docs/rahmen-b.svg`` – die beiden Rahmen in
-  ihrer Ebene (true shape), bemaßt, im Maßstab 1:6
+  ihrer Ebene (true shape), nach DIN 919-1 bemaßt, im Maßstab 1:5
 * ``docs/kunden-daten.typ`` – Stückliste, Beschläge, Materialkosten und
   Zeitangaben als Typst-Daten für ``docs/kundenzeichnung.typ``
 
@@ -24,43 +24,57 @@ import re
 import subprocess
 import sys
 from pathlib import Path
-from xml.sax.saxutils import escape
 
 from build_model import (
     AUFLAGE_ABSTAND,
     AUFLAGE_HINTEN,
     AUFLAGE_VORN,
+    DOMINO_ANZAHL,
+    DOMINO_BREITE,
+    DOMINO_DICKE,
+    DOMINO_EINBIND_TIEFE,
+    DOMINO_LAENGE,
+    DOMINO_SCHLITZ_TIEFE,
+    KANTEN_RADIUS,
     KLOTZ,
+    KREUZUNG_SCHARF,
     MATERIAL_BREITE,
     MATERIAL_STAERKE,
     RAHMEN_HINTEN_BREITE,
     RAHMEN_VORN_BREITE,
     RIEGEL_LICHT_VORN,
     RIEGEL_UNTEN_HOEHE,
+    ROH_BREITE,
+    ROH_STAERKE,
     fussversatz,
+    massdaten,
+    rahmen_daten,
     rahmen_kennzahlen,
     schnittpunkt,
     vordere_riegel_hoehe,
+)
+from din_zeichnung import (
+    BORDER,
+    DASH_HIDDEN,
+    H_DIM,
+    H_NOTE,
+    THICK,
+    THIN,
+    DinSheet,
 )
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 
-SCALE = 1 / 6                 # Papier-Millimeter je Modell-Millimeter
-WOOD_FILL = "#E8D3C7"
-INK = "#222222"
-GREY = "#555555"
-DIM_FILL = "#8A5A3A"
-BLOCK_STROKE = "#7A5A4A"
-SHARP = "#B23A2B"
+SCALE = 1 / 5                 # Papier-Millimeter je Modell-Millimeter (DIN 1:5)
 
 # Werkstattverbrauch, der in keiner Bauhaus-Liste steht. Die Pauschale deckt
 # acht Dominos 6 x 40, Kette mit Haken, Leim, Hartöl und Schleifmittel ab.
 # Auf 0 setzen, wenn dieses Material aus dem Werkstattbestand kommt.
 VERBRAUCH_EUR = 12.00
 VERBRAUCH_TEXT = (
-    "Dominos 6 × 40, Kette mit Haken, Leim, Hartöl, Schleifmittel "
-    "(Pauschale aus dem Werkstattbestand)"
+    f"Dominos {DOMINO_DICKE:.0f} × {DOMINO_LAENGE:.0f}, Kette mit Haken, Leim, "
+    "Hartöl, Schleifmittel (Pauschale aus dem Werkstattbestand)"
 )
 
 # Erfahrungswert aus dem Bau: etwa ein Tag in der Werkstatt. BenchUp schätzt
@@ -132,42 +146,24 @@ def num(value: float) -> str:
 
 
 def frames() -> list[dict]:
-    E = fussversatz()
-    bt = MATERIAL_STAERKE
-    th_f, h_vorn, ty_f, tz_f = rahmen_kennzahlen(
-        0.0, AUFLAGE_VORN, AUFLAGE_ABSTAND + E, KLOTZ
-    )
-    th_r, h_hinten, ty_r, tz_r = rahmen_kennzahlen(
-        AUFLAGE_ABSTAND, AUFLAGE_HINTEN, -E, 0.0
-    )
-    # Kreuzungshöhe wie in tools/build_model.py; daraus die lokale Höhe am Holm
-    ty_f -= bt * math.cos(th_f)
-    tz_f -= bt * math.sin(th_f)
-    uf = (-math.sin(th_f), math.cos(th_f))
-    ur = (-math.sin(th_r), math.cos(th_r))
-    _, cz = schnittpunkt((ty_f, tz_f), uf, (ty_r, tz_r), ur)
-    kreuzung_b = (cz - tz_f) / math.cos(th_f)
-    kreuzung_a = (cz - tz_r) / math.cos(th_r)
-    return [
-        {
-            "key": "A",
-            "titel": "Rahmen A (hinten)",
-            "breite": int(round(RAHMEN_HINTEN_BREITE)),
-            "hoehe": int(round(h_hinten)),
-            "klotz": False,
-            "riegel_uk": int(round(vordere_riegel_hoehe())),
-            "kreuzung_lokal": kreuzung_a,
-        },
-        {
-            "key": "B",
-            "titel": "Rahmen B (vorn)",
-            "breite": int(round(RAHMEN_VORN_BREITE)),
-            "hoehe": int(round(h_vorn)),
-            "klotz": True,
-            "riegel_uk": int(round(RIEGEL_UNTEN_HOEHE)),
-            "kreuzung_lokal": kreuzung_b,
-        },
-    ]
+    """Rahmenmaße für Stückliste, Etiketten und Zeichnungen.
+
+    Die Geometrie rechnet allein ``tools/build_model.py``; hier werden nur
+    die gerundeten Fertigmaße und die Kreuzungslage für die Unterlagen
+    zusammengestellt.
+    """
+    out = []
+    for f in rahmen_daten():
+        out.append({
+            "key": f["key"],
+            "titel": f["titel"],
+            "breite": f["breite_rund"],
+            "hoehe": f["hoehe_rund"],
+            "klotz": f["klotz"],
+            "riegel_uk": f["riegel_uk_rund"],
+            "kreuzung_lokal": f["kreuzung_lokal"],
+        })
+    return out
 
 
 def parts_for(frame: dict) -> list[dict]:
@@ -212,7 +208,7 @@ def parts_for(frame: dict) -> list[dict]:
                 "laenge": f"{board} mm",
                 "querschnitt": f"{board} × {int(round(MATERIAL_STAERKE))} mm",
                 "stueck": 2,
-                "hinweis": "hinter den Holmen, unter der Traverse; 40 × 40 mm Auflage",
+                "hinweis": f"hinter den Holmen, unter der Traverse; {KLOTZ:.0f} × {KLOTZ:.0f} mm Auflage",
             }
         )
     return parts
@@ -224,8 +220,8 @@ def costs() -> dict:
         row
         for row in wood_rows
         if row["wood"] == "Buche"
-        and float(row["width_mm"]) == 19.0
-        and float(row["thickness_mm"]) == 43.0
+        and float(row["width_mm"]) == ROH_STAERKE
+        and float(row["thickness_mm"]) == ROH_BREITE
     )
     wood_pieces = 2
     wood_total = float(wood["price_eur"]) * wood_pieces
@@ -319,293 +315,152 @@ def time_data() -> dict:
     }
 
 
-class Sheet:
-    """Ein SVG-Blatt in Papier-Millimetern; Modellkoordinaten werden 1:6
-    abgebildet und die y-Achse für SVG umgedreht."""
-
-    def __init__(self, frame: dict) -> None:
-        self.frame = frame
-        self.W = frame["breite"]
-        self.H = frame["hoehe"]
-        self.ml, self.mr, self.mt, self.mb = 34.0, 26.0, 24.0, 46.0
-        self.ox, self.oy = self.ml, self.mt
-        self.w = self.W * SCALE
-        self.h = self.H * SCALE
-        self.total_w = self.w + self.ml + self.mr
-        self.total_h = self.h + self.mt + self.mb
-        self.items: list[str] = []
-
-    def X(self, x: float) -> float:
-        return self.ox + x * SCALE
-
-    def Y(self, y: float) -> float:
-        return self.oy + (self.H - y) * SCALE
-
-    def line(
-        self,
-        x1: float,
-        y1: float,
-        x2: float,
-        y2: float,
-        stroke: str = INK,
-        width: float = 0.3,
-        dash: str | None = None,
-    ) -> None:
-        dash_attr = f' stroke-dasharray="{dash}"' if dash else ""
-        self.items.append(
-            f'<line x1="{x1:.2f}" y1="{y1:.2f}" x2="{x2:.2f}" y2="{y2:.2f}" '
-            f'stroke="{stroke}" stroke-width="{width:.2f}"{dash_attr} '
-            f'stroke-linecap="round"/>'
-        )
-
-    def rect(
-        self,
-        x1: float,
-        y1: float,
-        x2: float,
-        y2: float,
-        fill: str = "none",
-        stroke: str = INK,
-        width: float = 0.35,
-        dash: str | None = None,
-    ) -> None:
-        x = self.X(min(x1, x2))
-        y = self.Y(max(y1, y2))
-        w = abs(self.X(x2) - self.X(x1))
-        h = abs(self.Y(y1) - self.Y(y2))
-        dash_attr = f' stroke-dasharray="{dash}"' if dash else ""
-        self.items.append(
-            f'<rect x="{x:.2f}" y="{y:.2f}" width="{w:.2f}" height="{h:.2f}" '
-            f'fill="{fill}" stroke="{stroke}" stroke-width="{width:.2f}"{dash_attr}/>'
-        )
-
-    def text(
-        self,
-        x: float,
-        y: float,
-        value: str,
-        size: float = 3.0,
-        anchor: str = "middle",
-        weight: str = "normal",
-        fill: str = INK,
-        rotate: float | None = None,
-    ) -> None:
-        transform = (
-            f' transform="rotate({rotate:.2f} {x:.2f} {y:.2f})"'
-            if rotate is not None
-            else ""
-        )
-        self.items.append(
-            f'<text x="{x:.2f}" y="{y:.2f}" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif" '
-            f'font-size="{size:.2f}" font-weight="{weight}" fill="{fill}" '
-            f'text-anchor="{anchor}" dominant-baseline="middle"{transform}>'
-            f"{escape(value)}</text>"
-        )
-
-    def arrow(self, x: float, y: float, angle: float, size: float = 2.0) -> None:
-        a = math.radians(angle)
-        for offset in (-0.42, 0.42):
-            self.line(
-                x,
-                y,
-                x + size * math.cos(a + offset),
-                y + size * math.sin(a + offset),
-                width=0.28,
-            )
-
-    def dim_h(
-        self,
-        x1: float,
-        x2: float,
-        y_measure: float,
-        offset: float,
-        label: str,
-        text_gap: float = 4.0,
-    ) -> None:
-        xa, xb = self.X(x1), self.X(x2)
-        ym = self.Y(y_measure)
-        yl = ym + offset
-        for xp in (xa, xb):
-            self.line(
-                xp,
-                ym,
-                xp,
-                yl + math.copysign(2.0, offset) if offset else yl,
-                stroke=GREY,
-                width=0.22,
-            )
-        self.line(xa, yl, xb, yl, width=0.28)
-        self.arrow(xa, yl, 180)
-        self.arrow(xb, yl, 0)
-        if offset:
-            ty = yl + (text_gap if offset > 0 else -text_gap)
-        else:
-            ty = yl - text_gap
-        self.text((xa + xb) / 2, ty, label, size=3.0)
-
-    def dim_v(
-        self,
-        y1: float,
-        y2: float,
-        x_measure: float,
-        offset: float,
-        label: str,
-        text_gap: float = 4.0,
-    ) -> None:
-        xm = self.X(x_measure)
-        xl = xm + offset
-        ya, yb = self.Y(y1), self.Y(y2)
-        for yp in (ya, yb):
-            self.line(
-                xm,
-                yp,
-                xl + math.copysign(2.0, offset) if offset else xl,
-                yp,
-                stroke=GREY,
-                width=0.22,
-            )
-        self.line(xl, ya, xl, yb, width=0.28)
-        self.arrow(xl, min(ya, yb), -90)
-        self.arrow(xl, max(ya, yb), 90)
-        tx = xl + (text_gap if offset > 0 else -text_gap)
-        self.text(tx, (ya + yb) / 2, label, size=3.0, rotate=-90)
-
-    def svg(self) -> str:
-        body = "\n  ".join(self.items)
-        return (
-            '<?xml version="1.0" encoding="UTF-8"?>\n'
-            f'<svg xmlns="http://www.w3.org/2000/svg" '
-            f'width="{self.total_w:.2f}mm" height="{self.total_h:.2f}mm" '
-            f'viewBox="0 0 {self.total_w:.2f} {self.total_h:.2f}">\n'
-            f"  <rect x=\"0\" y=\"0\" width=\"{self.total_w:.2f}\" "
-            f'height="{self.total_h:.2f}" fill="#ffffff"/>\n'
-            f"  {body}\n"
-            "</svg>\n"
-        )
-
-
 def domino_rects(W: int, H: int, board: int, rail_bottom: float) -> list[tuple]:
-    """Die vier Dominos eines Rahmens in der Rahmenebene: 40 mm lang,
-    20 mm breit. Oben senkrecht, unten waagerecht."""
+    """Die vier Domino-Taschen eines Rahmens in der Rahmenebene.
+
+    Gezeichnet ist die gesamte Tasche über beide Teile: 40 mm lang (je 20 mm
+    in jedem Teil) und 20 mm breit. Oben senkrecht, unten waagerecht.
+    """
+    half_len = DOMINO_LAENGE / 2.0
+    half_w = DOMINO_BREITE / 2.0
     top = H - board
-    top_x = 20
-    bottom_y = rail_bottom + 20
+    top_x = board / 2.0
+    bottom_y = rail_bottom + DOMINO_EINBIND_TIEFE
     return [
-        (top_x - 10, top - 20, top_x + 10, top + 20),
-        (W - top_x - 10, top - 20, W - top_x + 10, top + 20),
-        (board - 20, bottom_y - 10, board + 20, bottom_y + 10),
-        (W - board - 20, bottom_y - 10, W - board + 20, bottom_y + 10),
+        (top_x - half_w, top - half_len, top_x + half_w, top + half_len),
+        (W - top_x - half_w, top - half_len, W - top_x + half_w, top + half_len),
+        (board - half_len, bottom_y - half_w, board + half_len, bottom_y + half_w),
+        (W - board - half_len, bottom_y - half_w, W - board + half_len, bottom_y + half_w),
     ]
 
 
 def render_frame(frame: dict, path: Path) -> None:
-    sheet = Sheet(frame)
-    W, H = sheet.W, sheet.H
+    """Ein Rahmen in seiner Ebene, DIN-gerecht bemaßt (DIN 919-1), M 1:5."""
+    sheet = DinSheet(150.0, 238.0)
+    sheet.sheet_border(BORDER)
+    W, H = frame["breite"], frame["hoehe"]
     board = int(round(MATERIAL_BREITE))
     rail_bottom = frame["riegel_uk"]
     rail_top = rail_bottom + board
     holm_top = H - board
+    m = massdaten()
 
-    # Die vier Bauteile des Rahmens; die Klötze liegen dahinter.
-    sheet.rect(0, 0, board, holm_top, fill=WOOD_FILL, width=0.4)
-    sheet.rect(W - board, 0, W, holm_top, fill=WOOD_FILL, width=0.4)
-    sheet.rect(0, holm_top, W, H, fill=WOOD_FILL, width=0.4)
-    sheet.rect(board, rail_bottom, W - board, rail_top, fill=WOOD_FILL, width=0.4)
+    # Zeichenbereich: die breitere Rahmenbreite bestimmt die Spaltenbreite,
+    # der schmalere Rahmen wird darin zentriert.
+    area_w = max(RAHMEN_VORN_BREITE, RAHMEN_HINTEN_BREITE) * SCALE
+    ox = 26.0 + (area_w - W * SCALE) / 2.0
+    oy = 20.0
 
+    def X(x: float) -> float:
+        return ox + x * SCALE
+
+    def Y(y: float) -> float:
+        return oy + (H - y) * SCALE
+
+    # --- Sichtbare Kanten (breite Volllinie) --------------------------------
+    sheet.polygon([(X(0), Y(0)), (X(W), Y(0)), (X(W), Y(H)), (X(0), Y(H))],
+                  fill="#ffffff", width=THICK)
+    # Stoßfuge Holm / Traverse und die Innenkanten der Holme
+    sheet.line((X(0), Y(holm_top)), (X(W), Y(holm_top)), width=THICK)
+    sheet.line((X(board), Y(0)), (X(board), Y(holm_top)), width=THICK)
+    sheet.line((X(W - board), Y(0)), (X(W - board), Y(holm_top)), width=THICK)
+    # Untere Strebe zwischen den Holmen
+    sheet.line((X(board), Y(rail_bottom)), (X(W - board), Y(rail_bottom)), width=THICK)
+    sheet.line((X(board), Y(rail_top)), (X(W - board), Y(rail_top)), width=THICK)
+    sheet.line((X(board), Y(rail_bottom)), (X(board), Y(rail_top)), width=THICK)
+    sheet.line((X(W - board), Y(rail_bottom)), (X(W - board), Y(rail_top)), width=THICK)
+
+    # --- Verdeckte Kanten: Klötze und Domino-Taschen ------------------------
     if frame["klotz"]:
         for x1 in (0, W - board):
-            sheet.rect(
-                x1,
-                H - 2 * board,
-                x1 + board,
-                H - board,
-                fill="none",
-                stroke=BLOCK_STROKE,
-                width=0.3,
-                dash="1.6 1.2",
-            )
-        sheet.text(
-            sheet.X(W / 2),
-            sheet.Y(H - 62),
-            "2 Klötze 40 × 40 dahinter",
-            size=2.8,
-            fill=BLOCK_STROKE,
-        )
+            sheet.rect(X(x1), Y(H - board), X(x1 + board), Y(H - 2 * board),
+                       fill="none", width=THIN, dash=DASH_HIDDEN)
 
     for x1, y1, x2, y2 in domino_rects(W, H, board, rail_bottom):
-        sheet.rect(
-            x1,
-            y1,
-            x2,
-            y2,
-            fill="none",
-            stroke=DIM_FILL,
-            width=0.3,
-            dash="1.4 1.1",
-        )
+        sheet.rect(X(x1), Y(y2), X(x2), Y(y1),
+                   fill="none", width=THIN, dash=DASH_HIDDEN)
         cx, cy = (x1 + x2) / 2, (y1 + y2) / 2
-        sheet.line(sheet.X(cx - 3), sheet.Y(cy), sheet.X(cx + 3), sheet.Y(cy),
-                   stroke=DIM_FILL, width=0.2)
-        sheet.line(sheet.X(cx), sheet.Y(cy - 3), sheet.X(cx), sheet.Y(cy + 3),
-                   stroke=DIM_FILL, width=0.2)
+        arm = 6.0
+        sheet.line((X(cx - arm), Y(cy)), (X(cx + arm), Y(cy)), width=THIN)
+        sheet.line((X(cx), Y(cy - arm)), (X(cx), Y(cy + arm)), width=THIN)
 
-    # Rot markierte Zonen: nach dem Verleimen abkleben und scharf lassen.
-    def sharp(x1, y1, x2, y2):
-        sheet.line(sheet.X(x1), sheet.Y(y1), sheet.X(x2), sheet.Y(y2),
-                   stroke=SHARP, width=0.55)
-
-    c = frame["kreuzung_lokal"]
-    # Kreuzung: 60 mm um den Kreuzungspunkt auf der Holm-Innenkante.
-    sharp(board, c - 30, board, c + 30)
-    sharp(W - board, c - 30, W - board, c + 30)
-
-    # Bemaßung: außen Breite/Höhe, links die Holmlänge, innen Riegelmaße.
-    sheet.dim_h(0, W, 0, 17, f"{W}")
-    sheet.dim_v(0, H, W, 17, f"{H}")
-    sheet.dim_v(0, holm_top, 0, -12, f"{holm_top}")
-    sheet.dim_v(0, rail_bottom, board, 10, f"{rail_bottom}")
-    sheet.dim_h(board, W - board, rail_top, -8, f"{W - 2 * board}")
-    sheet.dim_v(rail_bottom, rail_top, W - board, -10, f"{board}")
-    sheet.dim_h(0, board, H / 2, 0, f"{board}", text_gap=3.2)
-
-    # Kopfzeile und Maßstabsangabe.
-    sheet.text(sheet.ox, 6, frame["titel"], size=4.2, anchor="start", weight="bold")
-    sheet.text(
-        sheet.ox,
-        11,
-        f"Außen {W} × {H} mm · Teile {board} × "
-        f"{int(round(MATERIAL_STAERKE))} mm",
-        size=2.8,
-        anchor="start",
-        fill=GREY,
+    # --- Maßlinien (schmale Volllinien, 45°-Schrägstrich) -------------------
+    # Gesamtbreite oben
+    sheet.dim_h((X(0), Y(H)), (X(W), Y(H)), oy - 10.0, str(W), h=H_DIM)
+    # Kettenmaß unten: Holm, lichte Weite (Riegel), Holm
+    sheet.dim_chain_h(
+        [(X(0), Y(0)), (X(board), Y(0)), (X(W - board), Y(0)), (X(W), Y(0))],
+        Y(0) + 10.0,
+        [str(board), str(W - 2 * board), str(board)],
+        h=H_DIM,
     )
-    sheet.text(sheet.total_w - sheet.mr, 6, "M 1:6", size=3.0,
-               anchor="end", weight="bold")
-    sheet.text(sheet.total_w - sheet.mr, 14, "Maße in mm", size=2.6,
-               anchor="end", fill=GREY)
+    # Links: Holmlänge und obere Traverse
+    sheet.dim_chain_v(
+        [(X(0), Y(0)), (X(0), Y(holm_top)), (X(0), Y(H))],
+        X(0) - 10.0,
+        [str(holm_top), str(board)],
+        h=H_DIM,
+    )
+    # Rechts innen: Riegelunterkante und -höhe; rechts außen: Gesamthöhe
+    sheet.dim_chain_v(
+        [(X(W), Y(0)), (X(W), Y(rail_bottom)), (X(W), Y(rail_top))],
+        X(W) + 10.0,
+        [str(rail_bottom), str(board)],
+        h=H_DIM,
+    )
+    sheet.dim_v((X(W), Y(0)), (X(W), Y(H)), X(W) + 18.0, str(H), h=H_DIM)
 
-    # Legende der Abklebzonen
-    ls = 2.1
-    y1 = sheet.total_h - 16.0
-    y2 = sheet.total_h - 11.5
-    y3 = sheet.total_h - 7.0
-    y4 = sheet.total_h - 2.5
-    sheet.line(sheet.ml, y1, sheet.ml + 5, y1, stroke=SHARP, width=0.7)
-    sheet.text(sheet.ml + 7, y1,
-               "Rot: nach dem Verleimen abkleben – scharf lassen.",
-               size=ls, anchor="start")
-    sheet.text(sheet.ml, y2,
-               "60 mm um die Kreuzung an der Holm-Innenkante.",
-               size=ls, anchor="start")
-    sheet.text(sheet.ml, y3,
-               "Alle übrigen Längskanten R3, auch über die Stoßfugen.",
-               size=ls, anchor="start", fill=GREY)
-    sheet.text(sheet.ml, y4,
-               "Fußgehrung nur entgraten.",
-               size=ls, anchor="start", fill=GREY)
+    # --- Abklebzone an der Holm-Innenkante: 60 mm um die Kreuzung ----------
+    c = frame["kreuzung_lokal"]
+    half = KREUZUNG_SCHARF / 2.0
+    x_dim_zone = X(board) + 10.0
+    sheet.dim_v((X(board), Y(c - half)), (X(board), Y(c + half)),
+                x_dim_zone, m["kreuzung_scharf"], h=H_DIM)
 
-    path.write_text(sheet.svg(), encoding="utf-8")
-    print(f"{path.relative_to(ROOT)}: {sheet.total_w:.1f} × {sheet.total_h:.1f} mm")
+    # --- Hinweise im Rahmenfeld ---------------------------------------------
+    nx = X(board) + 12.0
+    ny = Y(holm_top) + 10.0
+    max_chars = max(20, int(((W - 2 * board) * SCALE - 12.0) / (H_NOTE * 0.56)))
+    lines = [
+        f"Werkstoff: Buche Leimholz, Querschnitt {board} × {int(round(MATERIAL_STAERKE))} mm",
+        f"{DOMINO_ANZAHL // 2} Ecken je Rahmen: Domino {DOMINO_DICKE:.0f} × "
+        f"{DOMINO_LAENGE:.0f} mm, {DOMINO_EINBIND_TIEFE:.0f} mm in jedem Teil, "
+        f"{DOMINO_SCHLITZ_TIEFE:.0f} mm tief",
+        f"Kreuzungszone: je Holm {KREUZUNG_SCHARF:.0f} mm um die Kreuzung scharf "
+        f"(Mitte {m['kreuzung_lokal_' + frame['key'].lower()]} mm vom Fuß)",
+        f"Fußgehrung: Sägeblatt {m['saege_' + frame['key'].lower()]}° "
+        f"(Rahmenneigung {m['neigung_' + frame['key'].lower()]}°)",
+    ]
+    if frame["klotz"]:
+        lines.insert(3, f"2 Klötze {KLOTZ:.0f} × {KLOTZ:.0f} mm hinter den Holmen "
+                        "unter der Traverse")
+
+    wrapped: list[str] = []
+    for line in lines:
+        words = line.split()
+        current = ""
+        for word in words:
+            test = (current + " " + word).strip()
+            if len(test) > max_chars and current:
+                wrapped.append(current)
+                current = word
+            else:
+                current = test
+        if current:
+            wrapped.append(current)
+    for i, line in enumerate(wrapped):
+        sheet.text(nx, ny + i * 4.2, line, h=H_NOTE, anchor="start")
+
+    # --- Schriftfeld --------------------------------------------------------
+    sheet.title_block(
+        150.0 - BORDER - 85.0, 238.0 - BORDER - 24.0, 85.0, 24.0,
+        title=frame["titel"], number=f"HBS-0{1 if frame['key'] == 'A' else 2}",
+        scale="1:5", material=f"Buche {board} × {int(round(MATERIAL_STAERKE))} mm",
+    )
+
+    sheet.save(path)
+    print(f"{path.relative_to(ROOT)}: 1:5, DIN 919-1 (DIN EN ISO 128), "
+          f"{sheet.width:.0f} × {sheet.height:.0f} mm")
 
 
 def typst_string(value: str) -> str:
@@ -653,7 +508,8 @@ def write_data(frames_data: list[dict], parts: list[dict], cost: dict,
         (
             "Holz",
             f"{cost['wood_pieces']} × Buchen-Regelstollen 2,5 m, "
-            f"19 × 43 mm, auf 40 × 18 mm gehobelt (inkl. Verschnitt)",
+            f"{ROH_STAERKE:.0f} × {ROH_BREITE:.0f} mm, auf "
+            f"{MATERIAL_BREITE:.0f} × {MATERIAL_STAERKE:.0f} mm gehobelt (inkl. Verschnitt)",
             eur(cost["wood_total"]),
             True,
         ),
@@ -697,7 +553,7 @@ def write_data(frames_data: list[dict], parts: list[dict], cost: dict,
         amount = num(float(row["amount_per_stand"]))
         unit = row["amount_unit"].strip()
         if row["purpose"] == "Bolzen":
-            menge = "2 × 110 mm"
+            menge = f"2 × {massdaten()['bolzen_len']} mm"
         elif unit.lower().startswith("stk"):
             menge = f"{amount} Stk."
         else:

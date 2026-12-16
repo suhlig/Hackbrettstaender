@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Erzeugt den 1:1-Aufriss (Seitenansicht X-Bock) als A4-Kacheln.
 
-Die Geometrie entspricht der Vorlage ``tmp/hackbrettstaender-seite.svg``,
-in Modell-Millimetern (1 SVG-Millimeter = 1 mm auf dem Papier). Jede Kachel
+Die Geometrie und alle Maßzahlen kommen aus ``tools/build_model.py``
+(Modell-Millimeter; 1 SVG-Millimeter = 1 mm auf dem Papier). Jede Kachel
 ist eine A4-Seite mit Überlappung, Kachelnummer, Passkreuzen und einem
 200-mm-Kontrollmaß. Zusätzlich entsteht eine Übersichtsseite mit dem
 Kachelplan und den Hinweisen.
@@ -15,6 +15,14 @@ from __future__ import annotations
 
 import math
 from pathlib import Path
+
+from build_model import (
+    BOHRUNG_DURCHMESSER,
+    SCHEIBE_KUNSTSTOFF_D,
+    SPALT,
+    massdaten,
+    seitenansicht_daten,
+)
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "aufriss-kacheln"
@@ -42,15 +50,31 @@ WOOD_LINE = "#3a2f28"
 BROWN = "#7a6a5c"
 PASS = "#1B7F5A"
 
-# --- Geometrie aus der Vorlage (Modell-Koordinaten, mm, v nach oben) --------
-POLY_A = [(132.87, 0.0), (152.31, 0.0), (-172.31, 803.33), (-188.98, 796.67)]
-POLY_B = [(-166.94, 0.0), (-147.22, 0.0), (180.28, 735.56), (163.89, 742.87)]
-POLY_KLOTZ = [(147.59, 706.30), (131.11, 713.70), (114.81, 677.13), (131.30, 669.81)]
-SUPPORT_A = (-180.65, 800.0)
-SUPPORT_B = (139.35, 710.0)
-CROSS = (0.0, 352.78)
-FOOT_A = (142.59, 0.0)
-FOOT_B = (-157.04, 0.0)
+# --- Geometrie aus tools/build_model.py (Modell-Koordinaten, mm, v nach oben)
+SEITEN = seitenansicht_daten()
+MASSE = massdaten()
+
+
+def _bild(p) -> tuple[float, float]:
+    """Modell-Seitenriss (y, z) -> Aufriss-Koordinaten (x = -y, v = z)."""
+    return (-p[0], p[1])
+
+
+POLY_A = [_bild(p) for p in SEITEN["poly_a"]]
+POLY_B = [_bild(p) for p in SEITEN["poly_b"]]
+POLY_KLOTZ = [_bild(p) for p in SEITEN["klotz"]]
+SUPPORT_A = _bild(SEITEN["auflage_hinten"])
+SUPPORT_B = _bild(SEITEN["auflage_vorn"])
+CROSS = _bild(SEITEN["kreuzung"])
+FOOT_A = _bild(SEITEN["fuss_a_mitte"])
+FOOT_B = _bild(SEITEN["fuss_b_mitte"])
+FUSS_AUSSEN_LINKS = _bild((SEITEN["fuss_b"][1], 0.0))
+FUSS_AUSSEN_RECHTS = _bild((SEITEN["fuss_a"][0], 0.0))
+TOP_A = ((POLY_A[2][0] + POLY_A[3][0]) / 2, (POLY_A[2][1] + POLY_A[3][1]) / 2)
+TOP_B = ((POLY_B[2][0] + POLY_B[3][0]) / 2, (POLY_B[2][1] + POLY_B[3][1]) / 2)
+X_MIN = min(p[0] for p in POLY_A + POLY_B + POLY_KLOTZ)
+X_MAX = max(p[0] for p in POLY_A + POLY_B + POLY_KLOTZ)
+Z_MAX = max(p[1] for p in POLY_A + POLY_B + POLY_KLOTZ)
 
 
 def fmt(v: float) -> str:
@@ -141,14 +165,19 @@ class Tile:
     # -- Zeichnung ----------------------------------------------------------
     def draw_geometry(self):
         # Bodenlinie mit Schraffur
-        self.line((-300.0, 0.0), (282.0, 0.0), INK, 0.6)
-        x = -291.0
-        while x <= 274.0:
+        self.line((X_MIN - 110.0, 0.0), (X_MAX + 100.0, 0.0), INK, 0.6)
+        x = X_MIN - 100.0
+        while x <= X_MAX + 92.0:
             self.line((x, -1.2), (x - 8.4, -10.2), INK, 0.3)
             x += 16.8
 
-        # Auflagenlinie (Brettauflage 15,7°)
-        self.line((-226.85, 812.96), (189.44, 695.93), BROWN, 0.5, dash="8 6")
+        # Auflagenlinie (Brettauflage)
+        dxs, dvs = SUPPORT_B[0] - SUPPORT_A[0], SUPPORT_B[1] - SUPPORT_A[1]
+        ls = math.hypot(dxs, dvs)
+        uxs, uvs = dxs / ls, dvs / ls
+        self.line((SUPPORT_A[0] - 46.0 * uxs, SUPPORT_A[1] - 46.0 * uvs),
+                  (SUPPORT_B[0] + 46.0 * uxs, SUPPORT_B[1] + 46.0 * uvs),
+                  BROWN, 0.5, dash="8 6")
 
         # Rahmen B, Rahmen A, Klotz
         self.poly(POLY_B, fill=WOOD_B, stroke=WOOD_LINE, width=0.75)
@@ -165,47 +194,55 @@ class Tile:
 
         # --- Planmaße (blau) ------------------------------------------------
         # 800 hinten
-        self.line(SUPPORT_A, (-279.63, 800.0), BLUE, 0.3)
-        self.line((-272.69, 0.0), (-272.69, 800.0), BLUE, 0.45)
-        self.arrow((-272.69, 0.0), -90, BLUE)
-        self.arrow((-272.69, 800.0), 90, BLUE)
-        self.text((-281.0, 400.0), "800", 12.0, BLUE, "700", "middle", -90)
-        self.text((-295.8, 400.0), "hinten", 7.0, BLUE, "400", "middle", -90)
+        x800 = X_MIN - 84.0
+        self.line(SUPPORT_A, (x800, SUPPORT_A[1]), BLUE, 0.3)
+        self.line((x800, 0.0), (x800, SUPPORT_A[1]), BLUE, 0.45)
+        self.arrow((x800, 0.0), -90, BLUE)
+        self.arrow((x800, SUPPORT_A[1]), 90, BLUE)
+        self.text((x800 - 8.3, SUPPORT_A[1] / 2), MASSE["auflage_hinten"], 12.0, BLUE, "700", "middle", -90)
+        self.text((x800 - 23.0, SUPPORT_A[1] / 2), "hinten", 7.0, BLUE, "400", "middle", -90)
 
         # 710 vorn
-        self.line(SUPPORT_B, (231.39, 710.0), BLUE, 0.3)
-        self.line((224.35, 0.0), (224.35, 710.0), BLUE, 0.45)
-        self.arrow((224.35, 0.0), -90, BLUE)
-        self.arrow((224.35, 710.0), 90, BLUE)
-        self.text((235.5, 355.0), "710", 12.0, BLUE, "700", "middle", -90)
-        self.text((250.3, 355.0), "vorn", 7.0, BLUE, "400", "middle", -90)
+        x710 = X_MAX + 44.0
+        self.line(SUPPORT_B, (x710, SUPPORT_B[1]), BLUE, 0.3)
+        self.line((x710, 0.0), (x710, SUPPORT_B[1]), BLUE, 0.45)
+        self.arrow((x710, 0.0), -90, BLUE)
+        self.arrow((x710, SUPPORT_B[1]), 90, BLUE)
+        self.text((x710 + 11.2, SUPPORT_B[1] / 2), MASSE["auflage_vorn"], 12.0, BLUE, "700", "middle", -90)
+        self.text((x710 + 25.9, SUPPORT_B[1] / 2), "vorn", 7.0, BLUE, "400", "middle", -90)
 
-        # 320 (Auflagenabstand waagerecht)
-        self.line(SUPPORT_A, (-180.65, 840.0), BLUE, 0.3)
-        self.line(SUPPORT_B, (139.35, 840.0), BLUE, 0.3)
-        self.line((-180.65, 832.0), (139.35, 832.0), BLUE, 0.45)
-        self.arrow((-180.65, 832.0), 180, BLUE)
-        self.arrow((139.35, 832.0), 0, BLUE)
-        self.text((-20.65, 842.0), "320", 12.0, BLUE, "700", "middle")
+        # Auflagenabstand waagerecht
+        z320 = max(SUPPORT_A[1], SUPPORT_B[1]) + 32.0
+        self.line(SUPPORT_A, (SUPPORT_A[0], z320 + 8.0), BLUE, 0.3)
+        self.line(SUPPORT_B, (SUPPORT_B[0], z320 + 8.0), BLUE, 0.3)
+        self.line((SUPPORT_A[0], z320), (SUPPORT_B[0], z320), BLUE, 0.45)
+        self.arrow((SUPPORT_A[0], z320), 180, BLUE)
+        self.arrow((SUPPORT_B[0], z320), 0, BLUE)
+        self.text(((SUPPORT_A[0] + SUPPORT_B[0]) / 2, z320 + 10.0),
+                  MASSE["auflage_abstand"], 12.0, BLUE, "700", "middle")
 
-        # 353 (Kreuzungshöhe)
-        self.line((0.0, 0.0), (0.0, 352.78), BLUE, 0.45)
-        self.arrow((0.0, 0.0), -90, BLUE)
-        self.arrow((0.0, 352.78), 90, BLUE)
-        self.text((-8.3, 176.4), "353", 12.0, BLUE, "700", "middle", -90)
+        # Kreuzungshöhe
+        self.line((CROSS[0], 0.0), CROSS, BLUE, 0.45)
+        self.arrow((CROSS[0], 0.0), -90, BLUE)
+        self.arrow(CROSS, 90, BLUE)
+        self.text((CROSS[0] - 8.3, CROSS[1] / 2), MASSE["kreuzung"], 12.0, BLUE, "700", "middle", -90)
 
         # --- Winkel ---------------------------------------------------------
-        self.line(SUPPORT_A, (-102.69, 800.0), BROWN, 0.28, dash="4 4")
-        self.arc(SUPPORT_A, 64.0, -15.7, 0.0, INK, 0.35)
-        self.text((-114.5, 773.4), "15,7°", 9.0, INK, "600")
-        self.arc(CROSS, 50.0, 66.0, 112.0, INK, 0.35)
-        self.text((0.0, 410.2), "≈ 46°", 9.0, INK, "600", "middle")
+        self.line(SUPPORT_A, (SUPPORT_A[0] + 78.0, SUPPORT_A[1]), BROWN, 0.28, dash="4 4")
+        self.arc(SUPPORT_A, 64.0, -SEITEN["brett_neigung"], 0.0, INK, 0.35)
+        self.text((SUPPORT_A[0] + 66.2, SUPPORT_A[1] - 26.6),
+                  f"{MASSE['brett_neigung']}°", 9.0, INK, "600")
+        ang_b = math.degrees(math.atan2(CROSS[1] - FOOT_B[1], CROSS[0] - FOOT_B[0]))
+        ang_a = math.degrees(math.atan2(CROSS[1] - FOOT_A[1], CROSS[0] - FOOT_A[0]))
+        self.arc(CROSS, 50.0, ang_b, ang_a, INK, 0.35)
+        self.text((CROSS[0], CROSS[1] + 57.0),
+                  f"≈ {MASSE['oeffnung']}°", 9.0, INK, "600", "middle")
 
-        # --- Flach gemessene Bohrmitten (magenta) ---------------------------
+        # --- Flach gemessene Bohrmitten -------------------------------------
         # B (vorn): Fußmitte -> Kreuzung, nach außen versetzt
         dxb, dvb = CROSS[0] - FOOT_B[0], CROSS[1] - FOOT_B[1]
         lb = math.hypot(dxb, dvb)
-        nb = (-dvb / lb, dxb / lb)              # nach links/oben außen
+        nb = (-dvb / lb, dxb / lb)
         fb = (FOOT_B[0] + 28.0 * nb[0], FOOT_B[1] + 28.0 * nb[1])
         cb = (CROSS[0] + 28.0 * nb[0], CROSS[1] + 28.0 * nb[1])
         self.line((FOOT_B[0] - 3.0 * nb[0], FOOT_B[1] - 3.0 * nb[1]),
@@ -213,19 +250,19 @@ class Tile:
         self.line((CROSS[0] - 3.0 * nb[0], CROSS[1] - 3.0 * nb[1]),
                   (cb[0] + 3.0 * nb[0], cb[1] + 3.0 * nb[1]), RED, 0.25)
         self.line(fb, cb, RED, 0.55)
-        ang_b = math.degrees(math.atan2(dvb, dxb))
         self.arrow(fb, ang_b + 180, RED, 5.0, 1.7)
         self.arrow(cb, ang_b, RED, 5.0, 1.7)
         mb = ((fb[0] + cb[0]) / 2, (fb[1] + cb[1]) / 2)
+        rot_b = -ang_b
         self.text((mb[0] + 12.0 * nb[0], mb[1] + 12.0 * nb[1]),
-                  "B (vorn): 386 mm", 10.5, RED, "700", "middle", -66)
+                  f"B (vorn): {MASSE['loch_abstand_b']} mm", 10.5, RED, "700", "middle", rot_b)
         self.text((mb[0] + 21.0 * nb[0], mb[1] + 21.0 * nb[1]),
-                  "ab Mitte Fußgehrung", 5.6, RED, "500", "middle", -66)
+                  "ab Mitte Fußgehrung", 5.6, RED, "500", "middle", rot_b)
 
         # A (hinten): Fußmitte -> Kreuzung, nach außen versetzt
         dxa, dva = CROSS[0] - FOOT_A[0], CROSS[1] - FOOT_A[1]
         la = math.hypot(dxa, dva)
-        na = (dva / la, -dxa / la)              # nach rechts/oben außen
+        na = (dva / la, -dxa / la)
         fa = (FOOT_A[0] + 28.0 * na[0], FOOT_A[1] + 28.0 * na[1])
         ca = (CROSS[0] + 28.0 * na[0], CROSS[1] + 28.0 * na[1])
         self.line((FOOT_A[0] - 3.0 * na[0], FOOT_A[1] - 3.0 * na[1]),
@@ -233,59 +270,90 @@ class Tile:
         self.line((CROSS[0] - 3.0 * na[0], CROSS[1] - 3.0 * na[1]),
                   (ca[0] + 3.0 * na[0], ca[1] + 3.0 * na[1]), RED, 0.25)
         self.line(fa, ca, RED, 0.55)
-        ang_a = math.degrees(math.atan2(dva, dxa))  # ~112 deg
         self.arrow(fa, ang_a, RED, 5.0, 1.7)
         self.arrow(ca, ang_a + 180, RED, 5.0, 1.7)
         ma = ((fa[0] + ca[0]) / 2, (fa[1] + ca[1]) / 2)
+        rot_a = 180.0 - ang_a
         self.text((ma[0] + 12.0 * na[0], ma[1] + 12.0 * na[1]),
-                  "A (hinten): 381 mm", 10.5, RED, "700", "middle", 68)
+                  f"A (hinten): {MASSE['loch_abstand_a']} mm", 10.5, RED, "700", "middle", rot_a)
         self.text((ma[0] + 21.0 * na[0], ma[1] + 21.0 * na[1]),
-                  "ab Mitte Fußgehrung", 5.6, RED, "500", "middle", 68)
+                  "ab Mitte Fußgehrung", 5.6, RED, "500", "middle", rot_a)
 
         # --- Fußmaße (unten) -------------------------------------------------
-        self.line((-166.94, 0.0), (-166.94, -59.0), RED, 0.28)
-        self.line((152.31, 0.0), (152.31, -59.0), RED, 0.28)
+        xl = FUSS_AUSSEN_LINKS[0]
+        xr = FUSS_AUSSEN_RECHTS[0]
+        self.line((xl, 0.0), (xl, -59.0), RED, 0.28)
+        self.line((xr, 0.0), (xr, -59.0), RED, 0.28)
         self.line((0.0, 0.0), (0.0, -59.0), RED, 0.28, dash="4 3")
-        self.line((-166.94, -54.0), (0.0, -54.0), RED, 0.55)
-        self.line((0.0, -54.0), (152.31, -54.0), RED, 0.55)
-        self.arrow((-166.94, -54.0), 180, RED, 5.0, 1.7)
+        self.line((xl, -54.0), (0.0, -54.0), RED, 0.55)
+        self.line((0.0, -54.0), (xr, -54.0), RED, 0.55)
+        self.arrow((xl, -54.0), 180, RED, 5.0, 1.7)
         self.arrow((0.0, -54.0), 0, RED, 5.0, 1.7)
         self.arrow((0.0, -54.0), 180, RED, 5.0, 1.7)
-        self.arrow((152.31, -54.0), 0, RED, 5.0, 1.7)
-        self.text((-83.47, -45.0), "167", 11.0, RED, "700", "middle")
-        self.text((76.16, -45.0), "152", 11.0, RED, "700", "middle")
-        self.text((-7.3, -77.0), "319 mm außen  (Fußmitten 300 = 157 + 143)",
+        self.arrow((xr, -54.0), 0, RED, 5.0, 1.7)
+        self.text((xl / 2, -45.0), MASSE["fuss_aussen_links"], 11.0, RED, "700", "middle")
+        self.text((xr / 2, -45.0), MASSE["fuss_aussen_rechts"], 11.0, RED, "700", "middle")
+        self.text((0.0, -77.0),
+                  f"{MASSE['stand_tiefe']} mm außen  (Fußmitten {MASSE['fussmitten_abstand']} = "
+                  f"{MASSE['fuss_mitte_b']} + {MASSE['fuss_mitte_a']})",
                   9.2, RED, "700", "middle")
 
         # --- Beschriftung ----------------------------------------------------
         # Rahmen A / B
-        self.text((-196.0, 842.0), "A (hinten) · 400 × 865", 9.5, INK, "700", "end")
-        self.text((-196.0, 828.0), "Holm 825 · Neigung 21,8° (Säge 22°)", 5.3, GREY, "400", "end")
-        self.text((195.0, 842.0), "B (vorn) · 484 × 823", 9.5, INK, "700", "start")
-        self.text((195.0, 828.0), "Holm 783 · 24,3° (Säge 24°)", 5.3, GREY, "400", "start")
+        self.text((X_MIN - 8.0, Z_MAX + 39.0),
+                  f"A (hinten) · {MASSE['rahmen_a_b']} × {MASSE['rahmen_a_h']}",
+                  9.5, INK, "700", "end")
+        self.text((X_MIN - 8.0, Z_MAX + 25.0),
+                  f"Holm {MASSE['holm_a']} · Neigung {MASSE['neigung_a']}° "
+                  f"(Säge {MASSE['saege_a']}°)",
+                  5.3, GREY, "400", "end")
+        self.text((X_MAX + 8.0, Z_MAX + 39.0),
+                  f"B (vorn) · {MASSE['rahmen_b_b']} × {MASSE['rahmen_b_h']}",
+                  9.5, INK, "700", "start")
+        self.text((X_MAX + 8.0, Z_MAX + 25.0),
+                  f"Holm {MASSE['holm_b']} · Neigung {MASSE['neigung_b']}° "
+                  f"(Säge {MASSE['saege_b']}°)",
+                  5.3, GREY, "400", "start")
 
         # Neigung entlang der Holme
-        self.text((-126.8, 563.9), "Neigung 21,8° (Säge 22°)", 6.1, GREY,
-                  "400", "middle", 68)
-        self.text((122.0, 532.5), "Neigung 24,3° (Säge 24°)", 6.1, GREY,
-                  "400", "middle", -66)
+        for foot, top, key in ((FOOT_A, TOP_A, "a"), (FOOT_B, TOP_B, "b")):
+            dx, dv = top[0] - foot[0], top[1] - foot[1]
+            ll = math.hypot(dx, dv)
+            ux, uv = dx / ll, dv / ll
+            nx, nv = -uv, ux
+            px = foot[0] + 0.58 * dx + 22.0 * nx * (1 if key == "a" else -1)
+            pv = foot[1] + 0.58 * dv + 22.0 * nv * (1 if key == "a" else -1)
+            rot = -math.degrees(math.atan2(dv, dx))
+            if key == "a":
+                rot += 180.0
+            self.text((px, pv),
+                      f"Neigung {MASSE['neigung_' + key]}° (Säge {MASSE['saege_' + key]}°)",
+                      6.1, GREY, "400", "middle", rot)
 
         # Fußgehrung
-        self.text((-68.6, 40.0), "B-Fuß: Gehrung 24°", 6.6, "#444444",
+        self.text((FOOT_B[0] + 85.0, 40.0),
+                  f"B-Fuß: Gehrung {MASSE['saege_b']}°", 6.6, "#444444",
                   "500", "middle")
-        self.text((62.3, 40.0), "A-Fuß: Gehrung 22°", 6.6, "#444444",
+        self.text((FOOT_A[0] - 85.0, 40.0),
+                  f"A-Fuß: Gehrung {MASSE['saege_a']}°", 6.6, "#444444",
                   "500", "middle")
 
         # Kreuzung
-        self.text((55.4, 332.0), "Kreuzung 353 mm", 9.0, DARKRED, "700")
-        self.text((55.4, 317.5), "2 × M8 · Loch Ø 8,5 · 2 mm Spalt",
+        kx, kv = CROSS[0] + 55.4, CROSS[1]
+        self.text((kx, kv - 20.8), f"Kreuzung {MASSE['kreuzung']} mm", 9.0, DARKRED, "700")
+        self.text((kx, kv - 35.3),
+                  f"2 × M8 · Loch Ø {MASSE['loch_dm']} · {MASSE['spalt']} mm Spalt",
                   6.8, DARKRED, "400")
-        self.text((55.4, 305.5), "Kunststoffscheibe 17 × 8,4",
+        self.text((kx, kv - 47.3),
+                  f"Kunststoffscheibe {MASSE['scheibe_kunststoff_d']} × "
+                  f"{MASSE['scheibe_bohrung']}",
                   6.8, DARKRED, "400")
-        # Hinweisführung und Kreuzungskreis zuletzt (verdeckt die Linien)
-        self.line((7.41, 348.15), (51.67, 326.48), DARKRED, 0.4)
-        self.circle(CROSS, 8.33, fill="#ffffff", stroke="#B23A2B", width=0.8)
-        self.circle(CROSS, 2.41, fill="#B23A2B", stroke="#B23A2B", width=0.2)
+        self.line((CROSS[0] + 7.4, CROSS[1] - 4.6), (CROSS[0] + 51.7, CROSS[1] - 26.3),
+                  DARKRED, 0.4)
+        self.circle(CROSS, SCHEIBE_KUNSTSTOFF_D / 2.0, fill="#ffffff",
+                    stroke="#B23A2B", width=0.8)
+        self.circle(CROSS, BOHRUNG_DURCHMESSER / 2.0, fill="#B23A2B",
+                    stroke="#B23A2B", width=0.2)
 
     # -- Kachelrahmen ------------------------------------------------------
     def draw_passmark(self, x_model, v_model, target=None):
@@ -306,8 +374,10 @@ class Tile:
             f'<text x="9" y="12.6" font-family="IBM Plex Sans" font-size="3.4" '
             f'font-weight="700" fill="{INK}">Hackbrettständer · Aufriss 1:1 · Seitenansicht X-Bock</text>'
             f'<text x="9" y="17.2" font-family="IBM Plex Sans" font-size="2.15" '
-            f'fill="{GREY}">Maße in mm · Rahmen A hinten 400 × 865 · Rahmen B vorn 484 × 823 · '
-            f'Bauteile 40 × 18 · Fußgehrung 22° / 24°</text>'
+            f'fill="{GREY}">Maße in mm · Rahmen A hinten {MASSE["rahmen_a_b"]} × {MASSE["rahmen_a_h"]} · '
+            f'Rahmen B vorn {MASSE["rahmen_b_b"]} × {MASSE["rahmen_b_h"]} · '
+            f'Bauteile {MASSE["breite"]} × {MASSE["staerke"]} · '
+            f'Fußgehrung {MASSE["saege_a"]}° / {MASSE["saege_b"]}°</text>'
             f'<text x="191" y="13.0" font-family="IBM Plex Sans" font-size="4.2" '
             f'font-weight="700" fill="{INK}" text-anchor="end">Kachel {number} / {total}</text>'
             f'<text x="191" y="17.4" font-family="IBM Plex Sans" font-size="2.3" '
@@ -433,7 +503,7 @@ def overview_svg() -> str:
         ("Kontrollmaß", "Auf jeder Seite rechts die 200-mm-Strecke mit dem Lineal prüfen. Misst sie nicht genau 200 mm, den Drucker auf 100 % stellen."),
         ("Zusammenlegen", "Jede Kachel zuerst an der grauen gestrichelten Trimmlinie auf 184 × 256 mm beschneiden. Dann so übereinanderlegen, dass die grünen Passkreuze (Kreuz mit Kreis) der Nachbarseiten deckungsgleich liegen. Die Kacheln überlappen 16 mm."),
         ("Verbinden", "Von links nach rechts, dann von oben nach unten zusammenkleben. Anschluss und Nummer der Nachbarkacheln stehen in der Fußzeile jeder Seite."),
-        ("Prüfen", "Die durchgehenden Linien der Rahmen und der Maße kontrollieren; die Kacheln nennen dieselben Maße wie die Vorlage."),
+        ("Prüfen", "Die durchgehenden Linien der Rahmen und der Maße kontrollieren; die Kacheln nennen dieselben Maße wie tools/build_model.py."),
     ]
     for i, (head, body) in enumerate(steps, 1):
         parts.append(
@@ -459,25 +529,39 @@ def overview_svg() -> str:
     # Hinweise aus der Vorlage
     hy = 124.0
     parts.append(f'<text x="14" y="{hy}" font-family="IBM Plex Sans" font-size="3.8" font-weight="700" fill="{INK}">Maße und Hinweise (Seitenansicht)</text>')
+    m = MASSE
     notes = [
         ("RAHMEN", [
-            "A hinten: 400 × 865 mm · Holm 825 mm · Neigung 21,8° (Säge 22°)",
-            "B vorn: 484 × 823 mm · Holm 783 mm · Neigung 24,3° (Säge 24°)",
+            f"A hinten: {m['rahmen_a_b']} × {m['rahmen_a_h']} mm · Holm {m['holm_a']} mm · "
+            f"Neigung {m['neigung_a']}° (Säge {m['saege_a']}°)",
+            f"B vorn: {m['rahmen_b_b']} × {m['rahmen_b_h']} mm · Holm {m['holm_b']} mm · "
+            f"Neigung {m['neigung_b']}° (Säge {m['saege_b']}°)",
         ]),
         ("STELLUNG", [
-            "Auflagen: hinten 800 mm (Oberkante A) · vorn 710 mm (Klötze 40 × 40) · 320 mm auseinander",
-            "Brettauflage 15,7° · Öffnung ≈ 46° · Kreuzung/Bolzen 353 mm über Boden · Kette begrenzt die Öffnung",
-            "Stellmaß 484 × 369 × 803 mm (B × T × H) · Fußspannweite außen 319 mm (167 + 152), Fußmitten 300 mm",
-            "Untere Riegel: A UK 136 mm ab Fuß (120 mm über Boden) · B UK 80 mm ab Fuß",
+            f"Auflagen: hinten {m['auflage_hinten']} mm (Oberkante A) · vorn "
+            f"{m['auflage_vorn']} mm (Klötze {m['klotz']} × {m['klotz']}) · "
+            f"{m['auflage_abstand']} mm auseinander",
+            f"Brettauflage {m['brett_neigung']}° · Öffnung ≈ {m['oeffnung']}° · "
+            f"Kreuzung/Bolzen {m['kreuzung']} mm über Boden · Kette begrenzt die Öffnung",
+            f"Stellmaß {m['stellmass_b']} × {m['stellmass_t']} × {m['stellmass_h']} mm (B × T × H) · "
+            f"Fußspannweite außen {m['stand_tiefe']} mm ({m['fuss_aussen_links']} + "
+            f"{m['fuss_aussen_rechts']}), Fußmitten {m['fussmitten_abstand']} mm",
+            f"Untere Riegel: A UK {m['riegel_a_uk']} mm ab Fuß ({m['riegel_a_licht']} mm über Boden) · "
+            f"B UK {m['riegel_b_uk']} mm ab Fuß",
         ]),
         ("BOHREN / BESCHLÄGE", [
-            "2 × M8-Gewindestange 110 mm · Loch Ø 8,5 waagerecht durch 40 + 2 + 40 = 82 mm Holz",
-            "2 mm Spalt mit Kunststoffscheibe 17 × 8,4 · außen Scheiben 25 × 8,4 + Stoppmuttern",
+            f"2 × M8-Gewindestange {m['bolzen_len']} mm · Loch Ø {m['loch_dm']} waagerecht durch "
+            f"{m['breite']} + {m['spalt']} + {m['breite']} = {m['bohrlaenge']} mm Holz",
+            f"{m['spalt']} mm Spalt mit Kunststoffscheibe {m['scheibe_kunststoff_d']} × "
+            f"{m['scheibe_bohrung']} · außen Scheiben {m['scheibe_aussen_d']} × "
+            f"{m['scheibe_bohrung']} + Stoppmuttern",
         ]),
         ("UMRECHNUNG / ACHTUNG", [
-            "Flachmaß = 353 / cos(Neigung) ab Mitte Fußgehrung: A 381 mm · B 386 mm",
-            "Achtung: rote 60-mm-Kreuzungszone der Rahmenzeichnungen (Mitte 384 / 399) ist das Modell ohne Fußgehrung",
-            "und mit 18-mm-Klotzversatz bei B – nicht als Bohrmittel für B verwenden.",
+            f"Flachmaß = {m['kreuzung']} / cos(Neigung) ab Mitte Fußgehrung: A "
+            f"{m['loch_abstand_a']} mm · B {m['loch_abstand_b']} mm",
+            f"Achtung: die {m['kreuzung_scharf']}-mm-Kreuzungszone der Rahmenzeichnungen "
+            f"(Mitte {m['kreuzung_lokal_a']} / {m['kreuzung_lokal_b']}) ist das Modell ohne Fußgehrung",
+            f"und mit {m['staerke']}-mm-Klotzversatz bei B – nicht als Bohrmittel für B verwenden.",
         ]),
     ]
     y = hy + 8.0
@@ -504,7 +588,7 @@ def overview_svg() -> str:
     # Übergabe / Datei-Hinweis
     parts.append(
         f'<text x="14" y="277.0" font-family="IBM Plex Sans" font-size="2.5" fill="{GREY}">'
-        f'Erzeugt mit tools/make_aufriss.py · Vorlage: tmp/hackbrettstaender-seite.svg · 1:1 (1 mm auf dem Papier = 1 mm am Werkstück)</text>'
+        f'Erzeugt mit tools/make_aufriss.py · Quelle: tools/build_model.py · 1:1 (1 mm auf dem Papier = 1 mm am Werkstück)</text>'
     )
     # Kontrollmaß wie auf jeder Kachel
     x = 199.0

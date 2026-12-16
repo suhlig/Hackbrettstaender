@@ -7,6 +7,7 @@
 //   typst compile docs/einkaufsliste.typ docs/einkaufsliste.pdf
 
 #import "vorlagen/briefkopf.typ": geschaeftsbogen
+#import "masse.typ": masse
 
 #set document(title: "Einkaufsliste Bauhaus Reutlingen")
 #show: geschaeftsbogen.with(titel: "Einkaufsliste")
@@ -37,12 +38,12 @@
 
 = Holz
 
-Zwei Regalstollen Buche, alle 2,5 m lang. Vor dem Zuschnitt werden sie auf 40 × 18 mm gehobelt.
+Zwei Regalstollen Buche, alle #(masse.stock_lang) mm lang. Vor dem Zuschnitt werden sie auf #(masse.breite) × #(masse.staerke) mm gehobelt.
 
 #liste(
   [ #kasten ],
   [
-    *Regalstollen Buche*, 2500 × 43 × 19 mm
+    *Regalstollen Buche*, #(masse.stock_lang) × #(masse.rohbreite) × #(masse.rohstaerke) mm
     #linebreak()
     #nummer[Art. 14089371] · 5,60 € je Stück
   ],
@@ -67,7 +68,7 @@ Die Kreuzung: zwei Bolzen aus einer Gewindestange, Kunststoffscheiben im Spalt, 
   [ 1,90 € ],
   [ #kasten ],
   [
-    *Unterlegscheibe Suki*, Kunststoff, 17 mm, 8 Stück
+    *Unterlegscheibe Suki*, Kunststoff, #(masse.scheibe_kunststoff_d) mm, 8 Stück
     #linebreak()
     #nummer[Art. 10776932]
   ],
@@ -75,7 +76,7 @@ Die Kreuzung: zwei Bolzen aus einer Gewindestange, Kunststoffscheiben im Spalt, 
   [ 3,65 € ],
   [ #kasten ],
   [
-    *Unterlegscheibe Profi Depot*, 25 mm, 100 Stück
+    *Unterlegscheibe Profi Depot*, #(masse.scheibe_aussen_d) mm, 100 Stück
     #linebreak()
     #nummer[Art. 10826693]
   ],
@@ -89,7 +90,7 @@ Die Kreuzung: zwei Bolzen aus einer Gewindestange, Kunststoffscheiben im Spalt, 
 
 #liste(
   [ #kasten ],
-  [*Kette*, 3-mm-Glieder, etwa 600 mm],
+  [*Kette*, #(masse.kette_glied)-mm-Glieder, etwa #(masse.kette_len) mm],
   [#menge[1]],
   [#menge[Kette nach Maß]],
   [ #kasten ],
@@ -127,8 +128,8 @@ Nur kaufen, was fehlt:
   [#kasten#h(5pt)D3-Leim],
   [#kasten#h(5pt)Holzöl],
   [#kasten#h(5pt)Schleifpapier 120, 180, 240],
-  [#kasten#h(5pt)Holzbohrer 8,5 mm, mindestens 110 mm lang],
-  [#kasten#h(5pt)Dominos 6 × 40, 8 Stück – laut Bauanleitung vorhanden],
+  [#kasten#h(5pt)Holzbohrer #(masse.loch_dm) mm, mindestens #(masse.bolzen_len) mm lang],
+  [#kasten#h(5pt)Dominos #(masse.domino_dicke) × #(masse.domino_len), #(masse.domino_anzahl) Stück – laut Bauanleitung vorhanden],
 )
 
 #v(0.6em)
