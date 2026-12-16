@@ -63,7 +63,7 @@ Die nächsten beiden Seiten zeigen jeden Rahmen in seiner Ebene (true shape) mit
   [Ecken], [8 × Domino 6 × 40 mm, je 20 mm in beiden Teilen],
   [Untere Streben], [Rahmen A UK #rahmen_a.riegel_uk mm, Rahmen B UK #rahmen_b.riegel_uk mm über dem Fuß (Rahmen A im Ständer 120 mm über dem Boden)],
   [Oberfläche], [geschliffen 120/180/240, 1× Holzöl (matt)],
-  [Kanten], [Nach dem Verleimen R3 gerundet; 12 mm beiderseits jeder Fuge und 60 mm um die Kreuzung scharf, dort abkleben],
+  [Kanten], [Nach dem Verleimen R3 gerundet; 60 mm um die Kreuzung und die Gehrungsflächen der Füße scharf, dort abkleben],
 )
 
 #v(0.6em)
@@ -78,7 +78,7 @@ Die nächsten beiden Seiten zeigen jeden Rahmen in seiner Ebene (true shape) mit
 
 #figure(
   image("rahmen-a.svg"),
-  caption: [Rahmen A in seiner Ebene, Maßstab 1:6. Gestrichelt die vier Domino-Taschen; oben sitzen sie in Holm und Traverse, unten in Holm und Riegel. Rot markiert: Zonen, die nach dem Verleimen scharf bleiben und vor dem Fräsen abgeklebt werden.],
+  caption: [Rahmen A in seiner Ebene, Maßstab 1:6. Gestrichelt die vier Domino-Taschen; oben sitzen sie in Holm und Traverse, unten in Holm und Riegel. Rot markiert: die 60 mm um die Kreuzung an der Holm-Innenkante, die nach dem Verleimen scharf bleiben und vor dem Fräsen abgeklebt werden.],
 )
 
 Rahmen A ist #rahmen_a.breite mm breit und #rahmen_a.hoehe mm hoch. Die Holme laufen vom Fuß bis unter die obere Traverse und sind #(rahmen_a.hoehe - 40) mm lang; die untere Strebe sitzt #rahmen_a.riegel_uk mm über dem Fuß und damit im aufgestellten Ständer 120 mm über dem Boden (Rahmen A steht unten vorn, die Füße haben darunter Platz); sie ist #(rahmen_a.breite - 80) mm lang und 40 mm hoch. Die obere Traverse läuft über die volle Rahmenbreite.
@@ -89,14 +89,14 @@ Rahmen A ist #rahmen_a.breite mm breit und #rahmen_a.hoehe mm hoch. Die Holme la
 
 #figure(
   image("rahmen-b.svg"),
-  caption: [Rahmen B in seiner Ebene, Maßstab 1:6. Die beiden Klötze 40 × 40 mm liegen hinter den Holmen unter der oberen Traverse; die Domino-Taschen sind gestrichelt. Rot markiert: Zonen, die nach dem Verleimen scharf bleiben und abgeklebt werden.],
+  caption: [Rahmen B in seiner Ebene, Maßstab 1:6. Die beiden Klötze 40 × 40 mm liegen hinter den Holmen unter der oberen Traverse; die Domino-Taschen sind gestrichelt. Rot markiert: die 60 mm um die Kreuzung an der Holm-Innenkante, die nach dem Verleimen scharf bleiben und abgeklebt werden.],
 )
 
 Rahmen B ist #rahmen_b.breite mm breit und #rahmen_b.hoehe mm hoch. Die Holme sind #(rahmen_b.hoehe - 40) mm lang, die untere Strebe #(rahmen_b.breite - 80) mm. Sie sitzt #rahmen_b.riegel_uk mm über dem Fuß. Die beiden Klötze 40 × 40 mm sitzen hinter den Holmen unter der oberen Traverse; ihre Oberkante liegt bei 710 mm über dem Boden und bildet die vordere Auflage.
 
 #v(0.8em)
 #hinweis[
-  *Gemeinsame Angaben.* Alle Teile sind 40 × 18 mm, aus 43 × 19 mm gehobelt. Acht Dominos 6 × 40 mm, je 20 mm in beiden Teilen: an den oberen Ecken 20 mm vom Traversenende, unten 20 mm über der Riegelunterkante (Rahmen A also #(rahmen_a.riegel_uk + 20) mm, Rahmen B #(rahmen_b.riegel_uk + 20) mm über dem Fuß). Die unteren Holmenden werden auf Gehrung geschnitten (A 22°, B 24°); die Zeichnung zeigt die Fertigmaße bis zur kurzen Gehrungsseite. Oberfläche: geschliffen 120/180/240, einmal Holzöl (matt). Die Kanten werden nach dem Verleimen mit R3 gerundet; 12 mm beiderseits jeder Stoßfuge und 60 mm um die Kreuzung bleiben scharf und werden vor dem Fräsen abgeklebt.
+  *Gemeinsame Angaben.* Alle Teile sind 40 × 18 mm, aus 43 × 19 mm gehobelt. Acht Dominos 6 × 40 mm, je 20 mm in beiden Teilen: an den oberen Ecken 20 mm vom Traversenende, unten 20 mm über der Riegelunterkante (Rahmen A also #(rahmen_a.riegel_uk + 20) mm, Rahmen B #(rahmen_b.riegel_uk + 20) mm über dem Fuß). Die unteren Holmenden werden auf Gehrung geschnitten (A 22°, B 24°); die Zeichnung zeigt die Fertigmaße bis zur kurzen Gehrungsseite. Oberfläche: geschliffen 120/180/240, einmal Holzöl (matt). Die Kanten werden nach dem Verleimen mit R3 gerundet, auch über die Stoßfugen; 60 mm um die Kreuzung und die Gehrungsflächen der Füße bleiben scharf (abkleben bzw. nur entgraten).
 ]
 
 #pagebreak()

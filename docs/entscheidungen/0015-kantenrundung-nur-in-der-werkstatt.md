@@ -1,6 +1,6 @@
 # Entscheidung 0015: Kantenrundung R3 nur in der Werkstatt, nicht im Modell
 
-- **Status:** Angenommen
+- **Status:** Angenommen; die Ausnahme an den Stoßfugen ist durch [Entscheidung 0028](0028-stossfugen-mitrunden.md) abgelöst
 
 ## Kontext
 
@@ -10,9 +10,9 @@ Die Bretter sollen nach dem Verleimen mit R3 gerundet werden, an Stoßfugen und 
 
 Die Kantenrundung R3 ist **nicht** im Modell. Sobald eine Domino-Tasche im Brett sitzt, wertet BenchUp an diesem Brett keine Fräserprofile mehr aus und meldet es als nicht geschlossenen Körper. Das Modell zeigt die Bretter deshalb mit scharfen Kanten.
 
-R3 wird nach dem Verleimen in der Werkstatt gefräst und steht in der Bauanleitung. 12 mm beiderseits jeder Fuge und 60 mm um die Kreuzung bleiben scharf (abkleben). An der Kreuzung und an den Stoßfugen bleibt es scharf.
+R3 wird nach dem Verleimen in der Werkstatt gefräst und steht in der Bauanleitung. 12 mm beiderseits jeder Fuge und 60 mm um die Kreuzung bleiben scharf (abkleben). An der Kreuzung und an den Stoßfugen bleibt es scharf. Die Ausnahme an den Stoßfugen ist durch [Entscheidung 0028](0028-stossfugen-mitrunden.md) abgelöst; es bleiben nur die 60 mm um die Kreuzung und die Gehrungsflächen der Füße scharf.
 
-`docs/kantenrundung.png` zeigt, wie die Abklebzonen liegen; die Rahmenzeichnungen markieren sie rot.
+`docs/kantenrundung.png` zeigt die Rundung über die Stoßfuge und die Eckennacharbeit; die Rahmenzeichnungen markieren die Abklebzone an der Kreuzung rot.
 
 Implizit ist entschieden, die echten Domino-Verbindungen im Modell wichtiger zu nehmen als die gerundeten Kanten, die Modellabweichung sichtbar zu dokumentieren und die Rundung mit einer eigenen Figur und Abklebanleitung in die Werkstatt zu tragen.
 

@@ -23,7 +23,7 @@ Herleitung und Kopplung der Maße: [Entscheidung 0003](docs/entscheidungen/0003-
 | Füße | die unteren Holmenden, vorn 24° / hinten 22° gesägt (Rahmenneigung 24,3°/21,8°), Auflage etwa 40 × 20 mm |
 | Untere Streben | Rahmen B UK 80 mm über dem Fuß; Rahmen A UK 136 mm über dem Fuß (im Ständer 120 mm über dem Boden) |
 | Standfläche | rund 370 mm tief, vier Füße |
-| Kanten | Nach dem Verleimen R3 gerundet; 12 mm beiderseits jeder Fuge und 60 mm um die Kreuzung scharf (abkleben) |
+| Kanten | Nach dem Verleimen R3 gerundet; 60 mm um die Kreuzung und die Gehrungsflächen der Füße scharf (abkleben) |
 | Öffnung begrenzen | Kette mit Haken, in Gliedern verstellbar |
 
 ## Holzton

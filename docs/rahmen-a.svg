@@ -17,20 +17,6 @@
   <rect x="90.67" y="140.50" width="6.67" height="3.33" fill="none" stroke="#8A5A3A" stroke-width="0.30" stroke-dasharray="1.4 1.1"/>
   <line x1="93.50" y1="142.17" x2="94.50" y2="142.17" stroke="#8A5A3A" stroke-width="0.20" stroke-linecap="round"/>
   <line x1="94.00" y1="142.67" x2="94.00" y2="141.67" stroke="#8A5A3A" stroke-width="0.20" stroke-linecap="round"/>
-  <line x1="34.00" y1="32.67" x2="34.00" y2="30.67" stroke="#B23A2B" stroke-width="0.55" stroke-linecap="round"/>
-  <line x1="40.67" y1="32.67" x2="40.67" y2="30.67" stroke="#B23A2B" stroke-width="0.55" stroke-linecap="round"/>
-  <line x1="94.00" y1="32.67" x2="94.00" y2="30.67" stroke="#B23A2B" stroke-width="0.55" stroke-linecap="round"/>
-  <line x1="100.67" y1="32.67" x2="100.67" y2="30.67" stroke="#B23A2B" stroke-width="0.55" stroke-linecap="round"/>
-  <line x1="34.00" y1="30.67" x2="42.67" y2="30.67" stroke="#B23A2B" stroke-width="0.55" stroke-linecap="round"/>
-  <line x1="92.00" y1="30.67" x2="100.67" y2="30.67" stroke="#B23A2B" stroke-width="0.55" stroke-linecap="round"/>
-  <line x1="40.67" y1="138.83" x2="42.67" y2="138.83" stroke="#B23A2B" stroke-width="0.55" stroke-linecap="round"/>
-  <line x1="92.00" y1="138.83" x2="94.00" y2="138.83" stroke="#B23A2B" stroke-width="0.55" stroke-linecap="round"/>
-  <line x1="40.67" y1="145.50" x2="42.67" y2="145.50" stroke="#B23A2B" stroke-width="0.55" stroke-linecap="round"/>
-  <line x1="92.00" y1="145.50" x2="94.00" y2="145.50" stroke="#B23A2B" stroke-width="0.55" stroke-linecap="round"/>
-  <line x1="40.67" y1="138.83" x2="40.67" y2="136.83" stroke="#B23A2B" stroke-width="0.55" stroke-linecap="round"/>
-  <line x1="40.67" y1="147.50" x2="40.67" y2="145.50" stroke="#B23A2B" stroke-width="0.55" stroke-linecap="round"/>
-  <line x1="94.00" y1="138.83" x2="94.00" y2="136.83" stroke="#B23A2B" stroke-width="0.55" stroke-linecap="round"/>
-  <line x1="94.00" y1="147.50" x2="94.00" y2="145.50" stroke="#B23A2B" stroke-width="0.55" stroke-linecap="round"/>
   <line x1="40.67" y1="109.21" x2="40.67" y2="99.21" stroke="#B23A2B" stroke-width="0.55" stroke-linecap="round"/>
   <line x1="94.00" y1="109.21" x2="94.00" y2="99.21" stroke="#B23A2B" stroke-width="0.55" stroke-linecap="round"/>
   <line x1="34.00" y1="168.17" x2="34.00" y2="187.17" stroke="#555555" stroke-width="0.22" stroke-linecap="round"/>
@@ -95,6 +81,7 @@
   <text x="100.67" y="14.00" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif" font-size="2.60" font-weight="normal" fill="#555555" text-anchor="end" dominant-baseline="middle">Maße in mm</text>
   <line x1="34.00" y1="198.17" x2="39.00" y2="198.17" stroke="#B23A2B" stroke-width="0.70" stroke-linecap="round"/>
   <text x="41.00" y="198.17" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif" font-size="2.10" font-weight="normal" fill="#222222" text-anchor="start" dominant-baseline="middle">Rot: nach dem Verleimen abkleben – scharf lassen.</text>
-  <text x="34.00" y="202.67" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif" font-size="2.10" font-weight="normal" fill="#222222" text-anchor="start" dominant-baseline="middle">12 mm beiderseits jeder Stoßfuge, 60 mm um die Kreuzung.</text>
-  <text x="34.00" y="207.17" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif" font-size="2.10" font-weight="normal" fill="#555555" text-anchor="start" dominant-baseline="middle">Alle übrigen Längskanten R3; Fußgehrung nur entgraten.</text>
+  <text x="34.00" y="202.67" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif" font-size="2.10" font-weight="normal" fill="#222222" text-anchor="start" dominant-baseline="middle">60 mm um die Kreuzung an der Holm-Innenkante.</text>
+  <text x="34.00" y="207.17" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif" font-size="2.10" font-weight="normal" fill="#555555" text-anchor="start" dominant-baseline="middle">Alle übrigen Längskanten R3, auch über die Stoßfugen.</text>
+  <text x="34.00" y="211.67" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif" font-size="2.10" font-weight="normal" fill="#555555" text-anchor="start" dominant-baseline="middle">Fußgehrung nur entgraten.</text>
 </svg>

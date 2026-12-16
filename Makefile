@@ -69,7 +69,7 @@ $(SEITE): $(BUP)
 $(FIG): tools/make_fussgehrung.py
 	python3 tools/make_fussgehrung.py $@
 
-# Kantenrundung R3 und Abklebzonen an den Stoßfugen
+# Kantenrundung R3 und Eckennacharbeit
 $(KANTEN): tools/make_kantenrundung.py
 	python3 tools/make_kantenrundung.py $@
 

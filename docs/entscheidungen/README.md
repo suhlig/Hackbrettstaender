@@ -33,3 +33,4 @@ Jede Entscheidung folgt dem einfachen Schema **Status / Kontext / Entscheidung /
 | [0025](0025-pdf-toolchain-typst-und-schriften.md) | PDF-Toolchain: Typst, IBM Plex und gemeinsame Vorlagen |
 | [0026](0026-baumarktdaten-und-einkaufsliste-generiert.md) | Baumarktdaten und Einkaufsliste generiert und aktualisiert |
 | [0027](0027-reproduzierbare-assets-und-releases.md) | Reproduzierbare Assets und Releases über GitHub Actions |
+| [0028](0028-stossfugen-mitrunden.md) | Stoßfugen werden mitgerundet |

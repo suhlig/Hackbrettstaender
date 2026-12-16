@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Zeichnet die Kantenrundung R3 nach dem Verleimen und die Abklebzonen.
+"""Zeichnet die Kantenrundung R3 nach dem Verleimen.
 
-Links: die Ecke eines verleimten Rahmens. 12 mm beiderseits der Fuge werden
-abgeklebt und bleiben scharf; die Längskanten davor und danach werden mit R3
-gerundet.
+Links: die Ecke eines verleimten Rahmens. Die Längskanten laufen mit R3
+durch die Stoßfuge.
 
 Rechts: der Innenwinkel der Rahmenöffnung. Der Fräser erreicht nicht den
 letzten Winkel; dort wird mit Feile und 180er Schleifpapier nachgearbeitet.
@@ -22,7 +21,7 @@ INK = (25, 25, 25)
 GREY = (120, 120, 120)
 WOOD = (232, 205, 182)
 WOOD_ROUND = (203, 170, 143)
-ACCENT = (178, 58, 43)
+
 WHITE = (255, 255, 255)
 
 W, H = 1800, 800
@@ -96,34 +95,18 @@ def main(path: str) -> None:
             d.line(pp + [pp[0]], fill=outline, width=max(1, int(width * SS)),
                    joint="curve")
 
-    def arrow(x, y, angle_deg, size=7.0, fill=INK):
-        a = math.radians(angle_deg)
-        for off in (-0.42, 0.42):
-            d.polygon(
-                [(x * SS, y * SS),
-                 ((x + size * math.cos(a + off)) * SS,
-                  (y + size * math.sin(a + off)) * SS)],
-                fill=fill,
-            )
 
-    def taper_w(t: float, r: float) -> float:
-        t = max(0.0, min(1.0, t))
-        t = t * t * (3 - 2 * t)
-        return r * t
-
-    text((W / 2, 34), "Kantenrundung R3 nach dem Verleimen – was scharf bleibt",
+    text((W / 2, 34), "Kantenrundung R3 nach dem Verleimen",
          f_title, anchor="mm")
 
     s = 3.4
     R = 3.0
-    SHARP = 12.0
-    TAPER = 12.0
 
     # ============================================================ linkes Bild
     lx0, ly0 = 78, 90
     text((lx0, ly0), "Nach dem Verleimen – Ecke mit Stoßfuge", f_sub)
     text((lx0, ly0 + 26),
-         "12 mm beiderseits der Fuge abkleben; die Längskanten laufen mit R3 durch.",
+         "Die Längskanten laufen mit R3 durch die Stoßfuge; nicht abkleben.",
          f_body, fill=GREY)
 
     ox, oy = 210.0, 392.0
@@ -143,33 +126,17 @@ def main(path: str) -> None:
     poly([(LX(0), LY(0)), (LX(TRAV), LY(0)), (LX(TRAV), LY(B)), (LX(0), LY(B))],
          fill=WOOD, outline=None)
 
-    # Holm-Bänder: unten gerundet, oben 12 mm scharf
-    ys = [-HOLM + (HOLM - SHARP) * i / 60 for i in range(61)]
+    # Holm-Bänder: durchgehend R3 bis an die Fuge
+    ys = [-HOLM + HOLM * i / 60 for i in range(61)]
     for x_outer, sign in ((0.0, 1.0), (B, -1.0)):
-        inner = []
-        for y in ys:
-            if y <= -SHARP - TAPER:
-                w = R
-            elif y < -SHARP:
-                w = taper_w((-SHARP - y) / TAPER, R)
-            else:
-                w = 0.0
-            inner.append((x_outer + sign * w, y))
-        poly([(LX(x_outer), LY(-HOLM)), (LX(x_outer), LY(-SHARP))]
+        inner = [(x_outer + sign * R, y) for y in ys]
+        poly([(LX(x_outer), LY(-HOLM)), (LX(x_outer), LY(0))]
              + [(LX(x), LY(y)) for x, y in reversed(inner)],
              fill=WOOD_ROUND, outline=None)
 
-    # Traverse-Bänder: unten rechts der Fuge, oben ganz
-    xs = [B + SHARP + (TRAV - (B + SHARP)) * i / 60 for i in range(61)]
-    inner = []
-    for x in xs:
-        if x >= B + SHARP + TAPER:
-            w = R
-        elif x > B + SHARP:
-            w = taper_w((x - (B + SHARP)) / TAPER, R)
-        else:
-            w = 0.0
-        inner.append((x, w))
+    # Traverse-Bänder: unten ab der Fuge, oben ganz
+    xs = [B + (TRAV - B) * i / 60 for i in range(61)]
+    inner = [(x, R) for x in xs]
     poly([(LX(x), LY(0)) for x, _ in inner]
          + [(LX(x), LY(w)) for x, w in reversed(inner)],
          fill=WOOD_ROUND, outline=None)
@@ -182,28 +149,6 @@ def main(path: str) -> None:
     poly([(LX(0), LY(0)), (LX(TRAV), LY(0)), (LX(TRAV), LY(B)), (LX(0), LY(B))],
          fill=None, outline=INK, width=2.2)
 
-    # rote Zonen: abkleben / scharf lassen
-    line((LX(0), LY(0)), (LX(0), LY(-SHARP)), ACCENT, 4.0)
-    line((LX(B), LY(0)), (LX(B), LY(-SHARP)), ACCENT, 4.0)
-    line((LX(0), LY(0)), (LX(B + SHARP), LY(0)), ACCENT, 4.0)
-
-    # Maße 12
-    xd = B + 9
-    line((LX(B), LY(-SHARP)), (LX(xd + 4), LY(-SHARP)), GREY, 1.0)
-    line((LX(B), LY(0)), (LX(xd + 4), LY(0)), GREY, 1.0)
-    line((LX(xd), LY(-SHARP)), (LX(xd), LY(0)), INK, 1.3)
-    arrow(LX(xd), LY(-SHARP), -90, 6.0)
-    arrow(LX(xd), LY(0), 90, 6.0)
-    text((LX(xd) + 8, (LY(-SHARP) + LY(0)) / 2), "12", f_small, anchor="lm")
-
-    yd = -SHARP - 8
-    line((LX(B), LY(0) + 6), (LX(B), LY(yd) + 9), GREY, 1.0)
-    line((LX(B + SHARP), LY(0) + 6), (LX(B + SHARP), LY(yd) + 9), GREY, 1.0)
-    line((LX(B), LY(yd)), (LX(B + SHARP), LY(yd)), INK, 1.3)
-    arrow(LX(B), LY(yd), 0, 6.0)
-    arrow(LX(B + SHARP), LY(yd), 180, 6.0)
-    text((LX(B + SHARP / 2), LY(yd) + 16), "12", f_small, anchor="mm")
-
     # Beschriftungen
     text((LX(20), LY(-54)), "Holm", f_small, anchor="mm")
     text((LX(108), LY(20)), "Traverse", f_small, anchor="mm")
@@ -212,7 +157,7 @@ def main(path: str) -> None:
 
     text((LX(-34), LY(-58)), "R3", f_small)
     line((LX(-30), LY(-55)), (LX(2), LY(-62)), GREY, 1.0)
-    text((LX(19), LY(-18)), "Auslauf", f_tiny, fill=GREY, anchor="mm")
+    text((LX(20), LY(-18)), "R3 durchgehend", f_tiny, fill=GREY, anchor="mm")
 
     # =========================================================== rechtes Bild
     rx0, ry0 = 990, 90
@@ -276,14 +221,14 @@ def main(path: str) -> None:
 
     # ================================================================ Legende
     ly = H - 78
-    line((90, ly), (126, ly), ACCENT, 4.0)
-    text((134, ly), "abkleben und scharf lassen: 12 mm beiderseits jeder Stoßfuge, "
-                   "60 mm um die Kreuzung, Fußgehrung nur entgraten", f_small,
-         anchor="lm")
-    d.rectangle([90 * SS, (ly + 22 - 9) * SS, 122 * SS, (ly + 22 + 9) * SS],
+    d.rectangle([90 * SS, (ly - 9) * SS, 122 * SS, (ly + 9) * SS],
                 fill=WOOD_ROUND)
-    text((130, ly + 22), "R3 gerundet – nach dem Verleimen an allen übrigen "
-                        "Längskanten", f_small, anchor="lm")
+    text((130, ly), "R3 gerundet – nach dem Verleimen an allen Längskanten, "
+                    "auch über die Stoßfugen", f_small, anchor="lm")
+    text((90, ly + 26),
+         "Scharf bleiben nur: 60 mm um die Kreuzung an der Holm-Innenkante "
+         "und die Gehrungsflächen der Füße (nur entgraten).",
+         f_small, fill=GREY, anchor="lm")
 
     text((W / 2, H - 24),
          "In den Ecken mit Feile und Schleifpapier nachhelfen; das ist "

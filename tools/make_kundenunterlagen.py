@@ -554,26 +554,7 @@ def render_frame(frame: dict, path: Path) -> None:
         sheet.line(sheet.X(x1), sheet.Y(y1), sheet.X(x2), sheet.Y(y2),
                    stroke=SHARP, width=0.55)
 
-    t = 12.0
-    ht = holm_top
-    rt = rail_top
-    rb = rail_bottom
     c = frame["kreuzung_lokal"]
-    # Obere Fuge: 12 mm vor der Fuge an beiden Holm-Laengskanten,
-    # und auf der Traversen-Unterkante die Fuge + 12 mm in die Oeffnung.
-    for x in (0, board, W - board, W):
-        sharp(x, ht - t, x, ht)
-    sharp(0, ht, board + t, ht)
-    sharp(W - board - t, ht, W, ht)
-    # Untere Fuge: 12 mm vor der Fuge am Riegel und beiderseits am Holm.
-    sharp(board, rt, board + t, rt)
-    sharp(W - board - t, rt, W - board, rt)
-    sharp(board, rb, board + t, rb)
-    sharp(W - board - t, rb, W - board, rb)
-    sharp(board, rt, board, rt + t)
-    sharp(board, rb - t, board, rb)
-    sharp(W - board, rt, W - board, rt + t)
-    sharp(W - board, rb - t, W - board, rb)
     # Kreuzung: 60 mm um den Kreuzungspunkt auf der Holm-Innenkante.
     sharp(board, c - 30, board, c + 30)
     sharp(W - board, c - 30, W - board, c + 30)
@@ -608,15 +589,19 @@ def render_frame(frame: dict, path: Path) -> None:
     y1 = sheet.total_h - 16.0
     y2 = sheet.total_h - 11.5
     y3 = sheet.total_h - 7.0
+    y4 = sheet.total_h - 2.5
     sheet.line(sheet.ml, y1, sheet.ml + 5, y1, stroke=SHARP, width=0.7)
     sheet.text(sheet.ml + 7, y1,
                "Rot: nach dem Verleimen abkleben – scharf lassen.",
                size=ls, anchor="start")
     sheet.text(sheet.ml, y2,
-               "12 mm beiderseits jeder Stoßfuge, 60 mm um die Kreuzung.",
+               "60 mm um die Kreuzung an der Holm-Innenkante.",
                size=ls, anchor="start")
     sheet.text(sheet.ml, y3,
-               "Alle übrigen Längskanten R3; Fußgehrung nur entgraten.",
+               "Alle übrigen Längskanten R3, auch über die Stoßfugen.",
+               size=ls, anchor="start", fill=GREY)
+    sheet.text(sheet.ml, y4,
+               "Fußgehrung nur entgraten.",
                size=ls, anchor="start", fill=GREY)
 
     path.write_text(sheet.svg(), encoding="utf-8")
