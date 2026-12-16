@@ -1,0 +1,30 @@
+# Erste, bereits gebaute Variante des Hackbrettständers.
+# Die Werte entsprechen den Standardwerten in tools/build_model.py; als eigene
+# Variante festgehalten, damit die zweite Variante nur ihre Abweichungen nennt.
+
+# Auflagen und gekoppelte Geometrie
+AUFLAGE_VORN = 710.0
+AUFLAGE_HINTEN = 800.0
+AUFLAGE_ABSTAND = 320.0
+
+# Standfläche und Seitenansicht (SEITENVORGABE wählt das führende Maß)
+STAND_BREITE = 484.0
+SEITENVORGABE = "stand_tiefe"
+STAND_TIEFE = 319.82
+LOCH_HOEHE = 352.95
+LOCH_ABSTAND_VORN = 387.14
+LOCH_ABSTAND_HINTEN = 380.14
+
+# Material und Zuschnitt
+MATERIAL_STAERKE = 18.0
+MATERIAL_BREITE = 40.0
+ROH_STAERKE = 19.0
+ROH_BREITE = 43.0
+RAHMEN_HINTEN_BREITE = 400.0
+RIEGEL_UNTEN_HOEHE = 80.0
+RIEGEL_LICHT_VORN = 120.0
+UEBERDECKUNG_UNTEN = 0.7
+KLOTZ = 40.0
+STOCK_LANG = 2500.0
+STOLLEN_ANZAHL = 3
+STOLLEN_REST = 2000.0

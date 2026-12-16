@@ -21,3 +21,7 @@ Implizit ist entschieden, die Konstanten im Skript als einzige Wahrheit für Ma�
 ## Quelle
 
 `README.md`: „Anpassen“, „Dateien“, „Die `.bup` ist ein Build-Produkt“.
+
+## Referenzen
+
+- [Entscheidung 0031](0031-varianten-als-delta-dateien.md) — Varianten ändern nur einzelne Kennzahlen per Delta-Datei; die Standardwerte in `tools/build_model.py` bleiben die gemeinsame Quelle.

@@ -55,6 +55,7 @@ from build_model import (
     schnittpunkt,
     vordere_riegel_hoehe,
 )
+from variante import ausgabe_docs, bup_datei
 from din_zeichnung import (
     BORDER,
     DASH_HIDDEN,
@@ -66,7 +67,8 @@ from din_zeichnung import (
 )
 
 ROOT = Path(__file__).resolve().parent.parent
-DOCS = ROOT / "docs"
+QUELLE = ROOT / "docs"
+DOCS = ausgabe_docs()
 
 SCALE = 1 / 5                 # Papier-Millimeter je Modell-Millimeter (DIN 1:5)
 
@@ -217,7 +219,7 @@ def parts_for(frame: dict) -> list[dict]:
 
 
 def costs() -> dict:
-    wood_rows = read_csv(DOCS / "regalstollen-bauhaus.csv")
+    wood_rows = read_csv(QUELLE / "regalstollen-bauhaus.csv")
     wood = next(
         row
         for row in wood_rows
@@ -230,7 +232,7 @@ def costs() -> dict:
 
     hardware_rows = [
         row
-        for row in read_csv(DOCS / "beschlaege-bauhaus.csv")
+        for row in read_csv(QUELLE / "beschlaege-bauhaus.csv")
         if row["used"].strip().lower() == "true"
     ]
     hardware_total = sum(float(row["cost_per_stand_eur"]) for row in hardware_rows)
@@ -244,7 +246,7 @@ def costs() -> dict:
         "hardware_total": hardware_total,
         "consumables": VERBRAUCH_EUR,
         "total": total,
-        "date": price_date(DOCS / "regalstollen-bauhaus.md"),
+        "date": price_date(QUELLE / "regalstollen-bauhaus.md"),
     }
 
 
@@ -262,7 +264,7 @@ def duration(minutes: float) -> str:
 def benchup_estimate() -> dict | None:
     try:
         result = subprocess.run(
-            ["benchup", "call", "hackbrettstaender.bup", "get_estimate", "{}"],
+            ["benchup", "call", str(bup_datei()), "get_estimate", "{}"],
             cwd=ROOT,
             check=True,
             capture_output=True,
@@ -275,7 +277,7 @@ def benchup_estimate() -> dict | None:
 
 
 def time_data() -> dict:
-    rows = read_csv(DOCS / "zeiterfassung.csv")
+    rows = read_csv(QUELLE / "zeiterfassung.csv")
     recorded = sum(float(row["hours"]) for row in rows)
     estimate = benchup_estimate()
     if estimate:
@@ -588,6 +590,7 @@ def write_data(frames_data: list[dict], parts: list[dict], cost: dict,
 
 
 def main() -> None:
+    DOCS.mkdir(parents=True, exist_ok=True)
     frames_data = frames()
     parts: list[dict] = []
     for frame in frames_data:

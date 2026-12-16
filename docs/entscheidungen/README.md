@@ -36,3 +36,4 @@ Jede Entscheidung folgt dem einfachen Schema **Status / Kontext / Entscheidung /
 | [0028](0028-stossfugen-mitrunden.md) | Stoßfugen werden mitgerundet |
 | [0029](0029-din-gerechte-zeichnungen.md) | DIN-gerechte Zeichnungen nach DIN 919-1 |
 | [0030](0030-zuschnitt-aus-drei-regalstollen.md) | Zuschnitt aus drei Regalstollen |
+| [0031](0031-varianten-als-delta-dateien.md) | Varianten als Delta-Dateien in TOML |

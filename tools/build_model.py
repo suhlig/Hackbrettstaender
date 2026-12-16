@@ -37,6 +37,8 @@ from __future__ import annotations
 import math
 import json
 
+from variante import aktive_variante, lade_deltas
+
 # --- Kennzahlen -------------------------------------------------------------
 AUFLAGE_VORN = 710.0      # Klotz-Oberkante
 AUFLAGE_HINTEN = 800.0    # Oberkante hinterer Rahmen
@@ -61,7 +63,6 @@ MATERIAL_STAERKE = 18.0   # aus 19 mm gehobelt
 MATERIAL_BREITE = 40.0    # aus 43 mm gehobelt
 ROH_STAERKE = 19.0        # Regalstollen vor dem Hobeln
 ROH_BREITE = 43.0
-RAHMEN_VORN_BREITE = STAND_BREITE
 RAHMEN_HINTEN_BREITE = 400.0
 RIEGEL_UNTEN_HOEHE = 80.0  # lokale Unterkante der Strebe von Rahmen B über dem Fuß
 RIEGEL_LICHT_VORN = 120.0  # lichte Höhe unter der Strebe von Rahmen A (unten vorn) über dem Boden
@@ -103,6 +104,70 @@ OIL_MINUTES_PER_M2 = 6.0
 OIL_DRYING_HOURS = 24.0
 OIL_FINAL_DRYING_HOURS = 24.0
 
+
+def _variante_anwenden() -> None:
+    """Überschreibt Kennzahlen aus ``varianten/<name>.toml`` (Delta zur Standardvariante)."""
+    name = aktive_variante()
+    if name is None:
+        return
+    abgeleitet = {
+        "RAHMEN_VORN_BREITE": "STAND_BREITE",
+    }
+    seitenvorgaben = (
+        "stand_tiefe",
+        "loch_hoehe",
+        "loch_abstand_vorn",
+        "loch_abstand_hinten",
+    )
+    for key, wert in lade_deltas(name).items():
+        if key in abgeleitet:
+            raise SystemExit(
+                f"Variante {name!r}: {key} ist abgeleitet; setze {abgeleitet[key]} stattdessen"
+            )
+        if key not in globals() or not key.isupper():
+            raise SystemExit(f"Variante {name!r}: unbekannte Kennzahl {key!r}")
+        standard = globals()[key]
+        if isinstance(standard, bool):
+            if not isinstance(wert, bool):
+                raise SystemExit(f"Variante {name!r}: {key} muss true oder false sein")
+        elif isinstance(standard, (int, float)):
+            if isinstance(wert, bool) or not isinstance(wert, (int, float)):
+                raise SystemExit(f"Variante {name!r}: {key} muss eine Zahl sein")
+            if wert <= 0:
+                raise SystemExit(f"Variante {name!r}: {key} muss positiv sein")
+            if isinstance(standard, int):
+                if isinstance(wert, float) and not wert.is_integer():
+                    raise SystemExit(f"Variante {name!r}: {key} muss ganzzahlig sein")
+                wert = int(wert)
+            else:
+                wert = float(wert)
+        elif isinstance(standard, str):
+            if not isinstance(wert, str):
+                raise SystemExit(f"Variante {name!r}: {key} muss Text sein")
+            if key == "SEITENVORGABE" and wert not in seitenvorgaben:
+                raise SystemExit(
+                    f"Variante {name!r}: SEITENVORGABE muss eine von "
+                    f"{', '.join(seitenvorgaben)} sein"
+                )
+        elif isinstance(standard, list):
+            if (
+                not isinstance(wert, list)
+                or not all(
+                    isinstance(item, int) and not isinstance(item, bool) and item > 0
+                    for item in wert
+                )
+            ):
+                raise SystemExit(
+                    f"Variante {name!r}: {key} muss eine Liste positiver Ganzzahlen sein"
+                )
+        else:
+            raise SystemExit(f"Variante {name!r}: {key} lässt sich nicht überschreiben")
+        globals()[key] = wert
+
+
+_variante_anwenden()
+
+RAHMEN_VORN_BREITE = STAND_BREITE
 bt = MATERIAL_STAERKE
 bw = MATERIAL_BREITE
 

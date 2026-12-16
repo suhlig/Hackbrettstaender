@@ -25,6 +25,7 @@ from build_model import (
     massdaten,
     seitenansicht_daten,
 )
+from variante import ausgabe_docs
 from din_zeichnung import (
     BORDER,
     DASH_ADJACENT,
@@ -36,7 +37,7 @@ from din_zeichnung import (
 )
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "docs" / "seite.svg"
+OUT = ausgabe_docs() / "seite.svg"
 SCALE = 1 / 5  # M 1:5
 
 
@@ -166,6 +167,7 @@ def render(path: Path) -> None:
 
 
 def main() -> None:
+    OUT.parent.mkdir(parents=True, exist_ok=True)
     render(OUT)
 
 

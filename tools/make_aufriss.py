@@ -16,6 +16,7 @@ from __future__ import annotations
 import math
 from pathlib import Path
 
+from variante import ausgabe_docs
 from build_model import (
     BOHRUNG_DURCHMESSER,
     SCHEIBE_KUNSTSTOFF_D,
@@ -25,8 +26,8 @@ from build_model import (
 )
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "docs" / "aufriss-kacheln"
-TYP = ROOT / "docs" / "aufriss-1zu1.typ"
+OUT = ausgabe_docs() / "aufriss-kacheln"
+TYP = ausgabe_docs() / "aufriss-1zu1.typ"
 
 # --- Kachelraster -----------------------------------------------------------
 A4_W, A4_H = 210.0, 297.0

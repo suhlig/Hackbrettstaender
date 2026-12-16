@@ -16,3 +16,6 @@ docs/aufriss-1zu1.pdf
 
 # The bundle that goes onto a release; rebuild it with make dist.
 dist/
+
+# Generated variant builds; varianten/<name>.toml are the sources.
+varianten/*/

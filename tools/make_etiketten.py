@@ -30,9 +30,10 @@ from build_model import (
     rahmen_kennzahlen,
 )
 from make_kundenunterlagen import frames, parts_for
+from variante import ausgabe_docs
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "docs" / "etiketten-daten.typ"
+DATA = ausgabe_docs() / "etiketten-daten.typ"
 
 
 def saegeblattwinkel(key: str) -> int:
@@ -108,6 +109,7 @@ def typst_string(value: str) -> str:
 
 
 def write_data(entries: list[dict]) -> None:
+    DATA.parent.mkdir(parents=True, exist_ok=True)
     lines = [
         "// Erzeugt von tools/make_etiketten.py – nicht von Hand ändern.",
         "",

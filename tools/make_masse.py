@@ -12,12 +12,14 @@ import json
 from pathlib import Path
 
 from build_model import massdaten
+from variante import ausgabe_docs
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "docs" / "masse.typ"
+OUT = ausgabe_docs() / "masse.typ"
 
 
 def main() -> None:
+    OUT.parent.mkdir(parents=True, exist_ok=True)
     daten = massdaten()
     lines = [
         "// Erzeugt von tools/make_masse.py aus tools/build_model.py – nicht von Hand ändern.",

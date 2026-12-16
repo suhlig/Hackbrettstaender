@@ -2,6 +2,8 @@
 # Nur was sich geändert hat, wird neu gebaut; nichts hängt an einem Sammelziel.
 #
 #   make            alles: .bup, drei Ansichten, PDF, Kundenunterlagen, Einkaufsliste, Etiketten
+#   make VARIANTE=<name>  dieselben Produkte für varianten/<name>.toml in varianten/<name>/
+#   make variante NAME=<name>  dasselbe, als eigenes Ziel
 #   make dist       dieselben Dateien gesammelt in dist/ (das hängt der Release an)
 #   make check      Modell prüfen (check_model)
 #   make kunden     Rahmenzeichnungen, Stückliste und Materialkosten neu bauen
@@ -9,49 +11,86 @@
 #   make einkauf    Einkaufsliste für den Baumarkt neu bauen
 #   make etiketten  Werkstatt-Etiketten für die 58-mm-Rolle bauen
 #   make refresh    Holz- und Beschlagslisten online neu holen
-#   make clean      erzeugte Dateien löschen (alles aus den Quellen neu baubar)
+#   make clean      erzeugte Dateien löschen (mit VARIANTE= nur diese Variante)
 
+.DEFAULT_GOAL := all
+
+VARIANTE := $(strip $(VARIANTE))
+VDIR    := varianten/$(VARIANTE)
 BUP     := hackbrettstaender.bup
 RECIPE  := build.bup.jsonl
-ISO     := docs/iso.png
-FRONT   := docs/front.png
-SEITE   := docs/seite.png
-SEITE_SVG := docs/seite.svg
-VIEWS   := $(ISO) $(FRONT) $(SEITE)
-FIG     := docs/fussgehrung.png
-KANTEN  := docs/kantenrundung.png
-PDF     := docs/bauanleitung.pdf
-KUNDENDATEN := docs/kunden-daten.typ
-MASSE   := docs/masse.typ
-RAHMEN_A := docs/rahmen-a.svg
-RAHMEN_B := docs/rahmen-b.svg
-KUNDE   := docs/kundenzeichnung.pdf
-AUFRISS := docs/aufriss-1zu1.pdf
-AUFRISS_TYP := docs/aufriss-1zu1.typ
+DOCS    := docs
+VARIANTE_DATEI :=
 KUNDEN_STAMP := .cache/kundenunterlagen.stamp
-EINKAUF := docs/einkaufsliste.pdf
-ETIKETTEN := docs/etiketten.pdf
-ETIKETTEN_DATEN := docs/etiketten-daten.typ
-LEGENDE := docs/etiketten-legende.pdf
 DIST    := dist
+
+ifneq ($(VARIANTE),)
+    DOCS    := $(VDIR)/docs
+    BUP     := $(VDIR)/hackbrettstaender.bup
+    RECIPE  := $(VDIR)/build.bup.jsonl
+    VARIANTE_DATEI := varianten/$(VARIANTE).toml
+    KUNDEN_STAMP := $(VDIR)/.cache/kundenunterlagen.stamp
+    DIST    := $(VDIR)/dist
+    export HBS_VARIANTE := $(VARIANTE)
+endif
+
+ISO     := $(DOCS)/iso.png
+FRONT   := $(DOCS)/front.png
+SEITE   := $(DOCS)/seite.png
+SEITE_SVG := $(DOCS)/seite.svg
+VIEWS   := $(ISO) $(FRONT) $(SEITE)
+FIG     := $(DOCS)/fussgehrung.png
+KANTEN  := $(DOCS)/kantenrundung.png
+PDF     := $(DOCS)/bauanleitung.pdf
+KUNDENDATEN := $(DOCS)/kunden-daten.typ
+MASSE   := $(DOCS)/masse.typ
+RAHMEN_A := $(DOCS)/rahmen-a.svg
+RAHMEN_B := $(DOCS)/rahmen-b.svg
+KUNDE   := $(DOCS)/kundenzeichnung.pdf
+AUFRISS := $(DOCS)/aufriss-1zu1.pdf
+AUFRISS_TYP := $(DOCS)/aufriss-1zu1.typ
+EINKAUF := $(DOCS)/einkaufsliste.pdf
+ETIKETTEN := $(DOCS)/etiketten.pdf
+ETIKETTEN_DATEN := $(DOCS)/etiketten-daten.typ
+LEGENDE := $(DOCS)/etiketten-legende.pdf
 # Was ein Release als Anhang bekommt: fertige Dokumente, Bilder und das Projekt
 ASSETS  := $(BUP) $(VIEWS) $(FIG) $(KANTEN) $(PDF) $(RAHMEN_A) $(RAHMEN_B) $(SEITE_SVG) $(KUNDE) $(AUFRISS) $(EINKAUF) $(ETIKETTEN) $(LEGENDE)
 # Muss zu den Maßen oben in docs/vorlagen/etikett.typ passen
 ETIKETT_SEITE := 57.86x64.21mm
 
-.PHONY: all check kunden aufriss einkauf etiketten etiketten-drucken refresh clean dist
+# Die Typst-Quellen bleiben für alle Varianten dieselben; in den
+# Varianten-Ausgabeordner werden sie beim Bauen kopiert (Build-Kopie, keine
+# zweite Quelle). Die Daten (masse.typ usw.) erzeugt der jeweilige Lauf.
+TYPST_QUELLEN := docs/bauanleitung.typ docs/kundenzeichnung.typ docs/einkaufsliste.typ docs/etiketten.typ docs/etiketten-legende.typ
+TYPST_VORLAGEN := $(wildcard docs/vorlagen/*.typ)
+ifneq ($(VARIANTE),)
+$(patsubst docs/%,$(DOCS)/%,$(TYPST_QUELLEN)): $(DOCS)/%: docs/%
+	@mkdir -p $(dir $@)
+	cp $< $@
+$(patsubst docs/%,$(DOCS)/%,$(TYPST_VORLAGEN)): $(DOCS)/%: docs/%
+	@mkdir -p $(dir $@)
+	cp $< $@
+endif
+
+.PHONY: all check kunden aufriss einkauf etiketten etiketten-drucken refresh clean dist variante
 
 all: $(BUP) $(VIEWS) $(FIG) $(KANTEN) $(PDF) $(KUNDE) $(AUFRISS) $(EINKAUF) $(ETIKETTEN) $(LEGENDE)
 
+variante:
+	@test -n "$(NAME)" || { echo "Aufruf: make variante NAME=<name>  (erwartet varianten/<name>.toml)"; exit 1; }
+	@$(MAKE) --no-print-directory VARIANTE=$(NAME)
+
 # Rezept aus dem Generator (Kennzahlen stehen in tools/build_model.py)
-$(RECIPE): tools/build_model.py
+$(RECIPE): tools/build_model.py tools/variante.py $(VARIANTE_DATEI)
+	@mkdir -p $(dir $@)
 	python3 tools/build_model.py > $@
 
 # BenchUp-Projekt aus Rezept, Dominos, Anzeige und Oberfläche.
 # Achtung: ersetzt die .bup vollständig; App-Zustand (Thumbnail, Projekt-ID,
 # Viewports, Undo) geht verloren. Quelle ist das Rezept, nicht die App-Datei.
-$(BUP): $(RECIPE) tools/add_dominoes.py tools/set_display.py tools/set_finish.py
-	benchup new $@ --force --name "Hackbrettständer"
+$(BUP): $(RECIPE) tools/add_dominoes.py tools/set_display.py tools/set_finish.py tools/variante.py
+	@mkdir -p $(dir $@)
+	    benchup new $@ --force --name "Hackbrettständer"
 	benchup call $@ --batch $(RECIPE) --brief
 	python3 tools/add_dominoes.py $@
 	python3 tools/set_display.py $@
@@ -59,37 +98,45 @@ $(BUP): $(RECIPE) tools/add_dominoes.py tools/set_display.py tools/set_finish.py
 
 # Ansichten: je Datei ein eigener Lauf, damit nur die veraltete neu gerendert wird
 $(ISO): $(BUP)
+	@mkdir -p $(dir $@)
 	benchup render $(BUP) -o $@ --view iso --size 1600x1200
 
 $(FRONT): $(BUP)
+	@mkdir -p $(dir $@)
 	benchup render $(BUP) -o $@ --view front --size 1600x1200
 
 $(SEITE): $(BUP)
+	@mkdir -p $(dir $@)
 	benchup render $(BUP) -o $@ --view left --size 1600x1200
 
 # bemaßte Fußgehrung (schematische Schnittfigur)
-$(FIG): tools/make_fussgehrung.py tools/build_model.py
+$(FIG): tools/make_fussgehrung.py tools/build_model.py tools/variante.py $(VARIANTE_DATEI)
+	@mkdir -p $(dir $@)
 	python3 tools/make_fussgehrung.py $@
 
 # Kantenrundung R3 und Eckennacharbeit
-$(KANTEN): tools/make_kantenrundung.py tools/build_model.py
+$(KANTEN): tools/make_kantenrundung.py tools/build_model.py tools/variante.py $(VARIANTE_DATEI)
+	@mkdir -p $(dir $@)
 	python3 tools/make_kantenrundung.py $@
 
 # DIN-gerechte Seitenansicht (Abbildung 6) aus den Modellkennzahlen
-$(SEITE_SVG): tools/make_seitenansicht.py tools/din_zeichnung.py tools/build_model.py
+$(SEITE_SVG): tools/make_seitenansicht.py tools/din_zeichnung.py tools/build_model.py tools/variante.py $(VARIANTE_DATEI)
+	@mkdir -p $(dir $@)
 	python3 tools/make_seitenansicht.py
 
 # Angezeigte Maße für die Typst-Dokumente aus derselben Quelle
-$(MASSE): tools/make_masse.py tools/build_model.py
+$(MASSE): tools/make_masse.py tools/build_model.py tools/variante.py $(VARIANTE_DATEI)
+	@mkdir -p $(dir $@)
 	python3 tools/make_masse.py
 
 # PDF aus der Typst-Quelle und genau den Bildern, die sie einbindet
-$(PDF): docs/bauanleitung.typ $(ISO) $(FIG) $(KANTEN) $(RAHMEN_A) $(RAHMEN_B) $(SEITE_SVG) $(MASSE)
-	typst compile docs/bauanleitung.typ $@
+$(PDF): $(DOCS)/bauanleitung.typ $(DOCS)/vorlagen/briefkopf.typ $(ISO) $(FIG) $(KANTEN) $(RAHMEN_A) $(RAHMEN_B) $(SEITE_SVG) $(MASSE)
+	@mkdir -p $(dir $@)
+	typst compile $(DOCS)/bauanleitung.typ $@
 
 # Kundenunterlagen: zwei bemaßte Rahmenzeichnungen und die Zahlendaten für Typst.
 # Der Stamp verhindert, dass der Generator für jede der drei Dateien neu läuft.
-$(KUNDEN_STAMP): $(BUP) tools/make_kundenunterlagen.py tools/din_zeichnung.py tools/build_model.py docs/regalstollen-bauhaus.csv docs/beschlaege-bauhaus.csv docs/regalstollen-bauhaus.md docs/beschlaege-bauhaus.md docs/zeiterfassung.csv
+$(KUNDEN_STAMP): $(BUP) tools/make_kundenunterlagen.py tools/din_zeichnung.py tools/build_model.py tools/variante.py $(VARIANTE_DATEI) docs/regalstollen-bauhaus.csv docs/beschlaege-bauhaus.csv docs/regalstollen-bauhaus.md docs/beschlaege-bauhaus.md docs/zeiterfassung.csv
 	@mkdir -p $(dir $@)
 	python3 tools/make_kundenunterlagen.py
 	@touch $@
@@ -98,38 +145,44 @@ $(KUNDENDATEN) $(RAHMEN_A) $(RAHMEN_B): $(KUNDEN_STAMP)
 	@test -f $@ || python3 tools/make_kundenunterlagen.py
 	@touch $@
 
-$(KUNDE): docs/kundenzeichnung.typ $(KUNDENDATEN) $(RAHMEN_A) $(RAHMEN_B) $(ISO) $(SEITE_SVG) $(MASSE)
-	typst compile docs/kundenzeichnung.typ $@
+$(KUNDE): $(DOCS)/kundenzeichnung.typ $(DOCS)/vorlagen/briefkopf.typ $(KUNDENDATEN) $(RAHMEN_A) $(RAHMEN_B) $(ISO) $(SEITE_SVG) $(MASSE)
+	@mkdir -p $(dir $@)
+	typst compile $(DOCS)/kundenzeichnung.typ $@
 
-kunden: $(ISO) $(SEITE_SVG) $(MASSE)
+kunden: $(ISO) $(SEITE_SVG) $(MASSE) $(DOCS)/kundenzeichnung.typ $(DOCS)/vorlagen/briefkopf.typ
 	python3 tools/make_kundenunterlagen.py
-	typst compile docs/kundenzeichnung.typ docs/kundenzeichnung.pdf
+	@mkdir -p $(dir $(KUNDE))
+	typst compile $(DOCS)/kundenzeichnung.typ $(KUNDE)
 
 # 1:1-Aufriss (Seitenansicht X-Bock): 16 A4-Kacheln plus Übersichtsblatt.
 aufriss: $(AUFRISS)
 
-$(AUFRISS): tools/make_aufriss.py tools/build_model.py
+$(AUFRISS): tools/make_aufriss.py tools/build_model.py tools/variante.py $(VARIANTE_DATEI)
 	python3 tools/make_aufriss.py
-	typst compile docs/aufriss-1zu1.typ $@
+	@mkdir -p $(dir $@)
+	typst compile $(DOCS)/aufriss-1zu1.typ $@
 
 # Einkaufsliste: eine Seite, Mengen und Artikelnummern aus dem Projekt
 einkauf: $(EINKAUF)
 
-$(EINKAUF): docs/einkaufsliste.typ docs/vorlagen/briefkopf.typ $(MASSE)
-	typst compile docs/einkaufsliste.typ $@
+$(EINKAUF): $(DOCS)/einkaufsliste.typ $(DOCS)/vorlagen/briefkopf.typ $(MASSE)
+	@mkdir -p $(dir $@)
+	typst compile $(DOCS)/einkaufsliste.typ $@
 
 check: $(BUP)
 	benchup call $(BUP) check_model '{}'
 
 # Etiketten: eine Seite je Bauteil, in der Papiergröße des Thermoking
-$(ETIKETTEN_DATEN): tools/make_etiketten.py tools/make_kundenunterlagen.py tools/build_model.py
+$(ETIKETTEN_DATEN): tools/make_etiketten.py tools/make_kundenunterlagen.py tools/build_model.py tools/variante.py $(VARIANTE_DATEI)
 	python3 tools/make_etiketten.py
 
-$(ETIKETTEN): docs/etiketten.typ $(ETIKETTEN_DATEN) docs/vorlagen/etikett.typ
-	typst compile docs/etiketten.typ $@
+$(ETIKETTEN): $(DOCS)/etiketten.typ $(DOCS)/vorlagen/etikett.typ $(ETIKETTEN_DATEN)
+	@mkdir -p $(dir $@)
+	typst compile $(DOCS)/etiketten.typ $@
 
-$(LEGENDE): docs/etiketten-legende.typ $(ETIKETTEN_DATEN) $(MASSE) docs/vorlagen/etikett.typ docs/vorlagen/briefkopf.typ
-	typst compile docs/etiketten-legende.typ $@
+$(LEGENDE): $(DOCS)/etiketten-legende.typ $(DOCS)/vorlagen/etikett.typ $(DOCS)/vorlagen/briefkopf.typ $(ETIKETTEN_DATEN) $(MASSE)
+	@mkdir -p $(dir $@)
+	typst compile $(DOCS)/etiketten-legende.typ $@
 
 etiketten: $(ETIKETTEN) $(LEGENDE)
 
@@ -147,7 +200,12 @@ dist: $(ASSETS)
 	mkdir -p $(DIST)
 	cp $(ASSETS) $(DIST)/
 
+ifeq ($(VARIANTE),)
 clean:
 	rm -f $(RECIPE) $(BUP) $(VIEWS) $(FIG) $(KANTEN) $(PDF) $(KUNDENDATEN) $(MASSE) $(RAHMEN_A) $(RAHMEN_B) $(SEITE_SVG) $(KUNDE) $(AUFRISS) $(AUFRISS_TYP) $(EINKAUF) $(ETIKETTEN) $(ETIKETTEN_DATEN) $(LEGENDE) $(KUNDEN_STAMP)
-	rm -rf docs/aufriss-kacheln
+	rm -rf $(DOCS)/aufriss-kacheln
 	rm -rf $(DIST)
+else
+clean:
+	rm -rf $(VDIR)
+endif

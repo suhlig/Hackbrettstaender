@@ -74,12 +74,31 @@ Rahmen A um die beiden Bolzen in die Öffnung von Rahmen B drehen. Es wird nicht
 
 Alle Maße rechnet `tools/build_model.py` aus den Konstanten oben im Skript und schreibt daraus das Rezept `build.bup.jsonl`, die angezeigten Zahlen in `docs/masse.typ` und die DIN-Zeichnungen `docs/rahmen-a.svg`, `docs/rahmen-b.svg` und `docs/seite.svg`; ändern und neu bauen. Welche Stellschrauben es gibt und wie sie sich koppeln, steht in [Entscheidung 0004](docs/entscheidungen/0004-auflagen-neigung-und-gekoppelte-geometrie.md); der parametrische Workflow in [Entscheidung 0018](docs/entscheidungen/0018-parametrisches-modell-und-rezept-als-quelle.md). Für ein anderes Instrument die Konstanten anpassen und neu bauen.
 
+## Varianten
+
+Eine zweite Ausführung mit geänderten Maßen entsteht als Delta-Datei `varianten/<name>.toml`; sie nennt nur die abweichenden Kennzahlen aus `tools/build_model.py`, alles andere und alle gekoppelten Maße folgen daraus. Die erste, bereits gebaute Ausführung steht als `varianten/erste.toml`; ihre Kennzahlen entsprechen den Standardwerten. Format und Regeln: [Entscheidung 0031](docs/entscheidungen/0031-varianten-als-delta-dateien.md).
+
+```toml
+# varianten/klein.toml
+AUFLAGE_VORN = 700.0
+STAND_BREITE = 470.0
+```
+
+```sh
+make VARIANTE=klein          # oder: make variante NAME=klein
+make check VARIANTE=klein
+make clean VARIANTE=klein
+```
+
+Die Variante landet vollständig unter `varianten/klein/` mit `hackbrettstaender.bup`, Rezept und `docs/`; der Standard-Build mit `make` bleibt unverändert. Die Typst-Quellen und Vorlagen werden aus `docs/` in den Variantenordner kopiert und bleiben dieselbe Quelle. Unbekannte Kennzahlen, falsche Typen und nicht positive Werte brechen ab; `RAHMEN_VORN_BREITE` ist abgeleitet und folgt aus `STAND_BREITE`.
+
 ## Dateien
 
 | Datei(en) | Inhalt |
 |---|---|
 | `hackbrettstaender.bup`, `build.bup.jsonl`, `tools/build_model.py` | BenchUp-Projekt (Build-Produkt), Rezept und Generator der Geometrie |
 | `tools/add_dominoes.py`, `tools/set_display.py`, `tools/set_finish.py` | Nachbereitung nach dem Neuaufbau: Dominos, Anzeige, Oberfläche |
+| `tools/variante.py`, `varianten/<name>.toml` | Variantenwahl, Delta-Dateien und Ausgabepfade |
 | `Makefile`, `.github/workflows/assets.yml` | Build mit Abhängigkeiten; CI-Assets und Release-Anhang |
 | `docs/iso.png`, `docs/seite.png`, `docs/front.png`, `docs/fussgehrung.png`, `docs/kantenrundung.png` | Ansichten und schematische Figuren |
 | `docs/seite.svg` | Seitenansicht nach DIN 919-1 (Maßstab 1:5), Abbildung 6 der Bauanleitung |
@@ -116,6 +135,7 @@ Alles auf einmal baut das `Makefile`; es erzeugt nur, was sich geändert hat:
 
 ```sh
 make            # .bup, die drei Ansichten, das PDF, die Kundenunterlagen, die Einkaufsliste und die Etiketten
+make VARIANTE=klein  # dasselbe für varianten/klein.toml unter varianten/klein/
 make check      # check_model auf dem gebauten Modell
 make kunden     # Rahmenzeichnungen, Stückliste und Materialkosten neu
 make aufriss    # 1:1-Aufriss als A4-Kacheln neu

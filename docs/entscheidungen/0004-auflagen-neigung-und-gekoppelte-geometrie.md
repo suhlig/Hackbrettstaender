@@ -28,3 +28,7 @@ Eine Änderung an einer Kennzahl zieht Winkel, Längen, Kreuzungshöhe und Zusch
 ## Quelle
 
 `README.md`: „Die Idee“, „Maße“, „Anpassen“.
+
+## Referenzen
+
+- [Entscheidung 0031](0031-varianten-als-delta-dateien.md) — Varianten geben dieselben Kennzahlen nur abweichend vor.
