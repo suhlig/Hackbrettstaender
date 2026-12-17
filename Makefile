@@ -4,7 +4,7 @@
 #   make            alles: .bup, drei Ansichten, PDF, Kundenunterlagen, Einkaufsliste, Etiketten
 #   make VARIANTE=<name>  dieselben Produkte für varianten/<name>.toml in varianten/<name>/
 #   make variante NAME=<name>  dasselbe, als eigenes Ziel
-#   make dist       Standarddateien sammeln und für jede Variante ein ZIP in dist/ bauen
+#   make dist       Legende und Assets je Variante (variante-<name>_*) in dist/ sammeln
 #   make check      Modell prüfen (check_model)
 #   make kunden     Rahmenzeichnungen, Stückliste und Materialkosten neu bauen
 #   make aufriss    1:1-Aufriss für die Werkstatt als A4-Kacheln (PDF) neu bauen
@@ -53,8 +53,9 @@ EINKAUF := $(DOCS)/einkaufsliste.pdf
 ETIKETTEN := $(DOCS)/etiketten.pdf
 ETIKETTEN_DATEN := $(DOCS)/etiketten-daten.typ
 LEGENDE := $(DOCS)/etiketten-legende.pdf
-# Was ein Release als Anhang bekommt: fertige Dokumente, Bilder und das Projekt
-ASSETS  := $(BUP) $(VIEWS) $(FIG) $(PDF) $(RAHMEN_A) $(RAHMEN_B) $(SEITE_SVG) $(KUNDE) $(AUFRISS) $(EINKAUF) $(ETIKETTEN) $(LEGENDE)
+# Was ein Release je Variante bekommt: fertige Dokumente, Bilder und das Projekt
+DOC_ASSET_NAMES := iso.png front.png seite.png fussgehrung.png aufriss-1zu1.pdf bauanleitung.pdf rahmen-a.svg rahmen-b.svg seite.svg kundenzeichnung.pdf einkaufsliste.pdf etiketten.pdf
+ASSETS  := $(BUP) $(addprefix $(DOCS)/,$(DOC_ASSET_NAMES))
 # Muss zu den Maßen oben in docs/vorlagen/etikett.typ passen
 ETIKETT_SEITE := 57.86x64.21mm
 
@@ -72,9 +73,11 @@ $(patsubst docs/%,$(DOCS)/%,$(TYPST_VORLAGEN)): $(DOCS)/%: docs/%
 	cp $< $@
 endif
 
-.PHONY: all check kunden aufriss einkauf etiketten etiketten-drucken refresh clean dist dist-varianten variante
+.PHONY: all assets check kunden aufriss einkauf etiketten etiketten-drucken refresh clean dist dist-varianten variante
 
-all: $(BUP) $(VIEWS) $(FIG) $(PDF) $(KUNDE) $(AUFRISS) $(EINKAUF) $(ETIKETTEN) $(LEGENDE)
+all: $(ASSETS) $(LEGENDE)
+
+assets: $(ASSETS)
 
 variante:
 	@test -n "$(NAME)" || { echo "Aufruf: make variante NAME=<name>  (erwartet varianten/<name>.toml)"; exit 1; }
@@ -189,14 +192,15 @@ refresh:
 	python3 tools/refresh_bauhaus.py --refresh
 
 # Alles Fertige an einem Ort, flach und ohne Zwischendateien (Typst-Daten,
-# Rezept). Ohne VARIANTE kommen zusätzlich für jede varianten/*.toml die
-# fertigen Dateien als hackbrettstaender-<name>.zip in dist/. Das ist der
-# Anhang eines Releases.
+# Rezept). Ohne VARIANTE entsteht die gemeinsame Etiketten-Legende und für
+# jede varianten/*.toml die Varianten-Assets als variante-<name>_<datei> in
+# dist/. Das ist der Anhang eines Releases; GitHub-Release-Assets erlauben
+# keine Pfadtrenner in Dateinamen.
 ifeq ($(VARIANTE),)
-dist: $(ASSETS)
+dist: $(ASSETS) $(LEGENDE)
 	rm -rf $(DIST)
 	mkdir -p $(DIST)
-	cp $(ASSETS) $(DIST)/
+	cp $(LEGENDE) $(DIST)/etiketten-legende.pdf
 	@$(MAKE) --no-print-directory dist-varianten
 else
 dist: $(ASSETS)
@@ -209,10 +213,11 @@ dist-varianten:
 	@mkdir -p $(DIST)
 	@for v in $(VARIANTEN); do \
 		echo "Variante $$v: Assets bauen"; \
-		$(MAKE) --no-print-directory VARIANTE=$$v dist || exit 1; \
-		zip="$(CURDIR)/$(DIST)/hackbrettstaender-$$v.zip"; \
-		rm -f "$$zip"; \
-		(cd "varianten/$$v/dist" && python3 -m zipfile -c "$$zip" *) || exit 1; \
+		$(MAKE) --no-print-directory VARIANTE=$$v assets || exit 1; \
+		cp "varianten/$$v/hackbrettstaender.bup" "$(DIST)/variante-$${v}_hackbrettstaender.bup" || exit 1; \
+		for f in $(DOC_ASSET_NAMES); do \
+			cp "varianten/$$v/docs/$$f" "$(DIST)/variante-$${v}_$${f}" || exit 1; \
+		done; \
 	done
 
 ifeq ($(VARIANTE),)

@@ -142,7 +142,7 @@ make aufriss    # 1:1-Aufriss als A4-Kacheln neu
 make einkauf    # Einkaufsliste für den Baumarkt neu
 make etiketten  # Werkstatt-Etiketten und die Legende bauen
 make etiketten-drucken  # Etiketten ohne Skalierung an den Thermoking schicken
-make dist       # alle fertigen Dateien in dist/ sammeln, dazu je Variante ein ZIP
+make dist       # etiketten-legende.pdf und je Variante variante-<name>_* in dist/ sammeln
 make refresh    # Holz- und Beschlagslisten online neu holen
 make clean      # erzeugte Dateien löschen (alles aus den Quellen neu baubar)
 ```
@@ -162,7 +162,7 @@ python3 tools/set_finish.py hackbrettstaender.bup
 
 `hackbrettstaender.bup` ist ein Build-Produkt aus `build.bup.jsonl` und den Skripten; `make` baut und überschreibt sie, App-Zustand geht dabei verloren. Details: [Entscheidung 0019](docs/entscheidungen/0019-bup-ist-build-produkt.md).
 
-`make dist` sammelt die fertigen Standarddateien in `dist/` und baut für jede Datei `varianten/*.toml` zusätzlich ein eigenes Archiv `dist/hackbrettstaender-<name>.zip`. `.github/workflows/assets.yml` baut dieselbe Sammlung, prüft alle Modelle und hängt sie an Releases. Details: [Entscheidung 0027](docs/entscheidungen/0027-reproduzierbare-assets-und-releases.md) und [Entscheidung 0032](docs/entscheidungen/0032-konstruktionsarten-auflagen-oder-rahmen.md).
+`make dist` sammelt die gemeinsame `etiketten-legende.pdf` und für jede Datei `varianten/*.toml` die fertigen Varianten-Assets als `variante-<name>_<datei>` in `dist/` (z. B. `variante-1_bauanleitung.pdf`); GitHub-Release-Assets erlauben keine Pfadtrenner in Dateinamen. `.github/workflows/assets.yml` baut dieselbe Sammlung, prüft alle Modelle und hängt sie an Releases. Details: [Entscheidung 0027](docs/entscheidungen/0027-reproduzierbare-assets-und-releases.md) und [Entscheidung 0032](docs/entscheidungen/0032-konstruktionsarten-auflagen-oder-rahmen.md).
 
 ## Annahmen und offene Punkte
 

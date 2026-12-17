@@ -1,7 +1,7 @@
 # Baut alles, was aus den Quellen entsteht, und hängt es an ein Release.
 #
-#   make clean && make dist   jede Datei aus den Quellen neu bauen, dann sammeln;
-#                             zusätzlich je Variante ein ZIP nach dist/ legen
+#   make clean && make dist   jede Datei aus den Quellen neu bauen, dann sammeln:
+#                             etiketten-legende.pdf und variante-<name>_* je Variante
 #   check_model               bricht ab, wenn das Modell nicht aufgeht
 #
 # Werkzeuge, die der Läufer nicht mitbringt: die BenchUp-CLI (aus dem
@@ -80,7 +80,7 @@ jobs:
       - name: Modelle prüfen
         run: |
           shopt -s nullglob
-          for bup in hackbrettstaender.bup varianten/*/hackbrettstaender.bup; do
+          for bup in varianten/*/hackbrettstaender.bup; do
             echo "prüfe $bup"
             benchup call "$bup" check_model '{}' > check_model.json
             jq -e '.passed == true' check_model.json > /dev/null

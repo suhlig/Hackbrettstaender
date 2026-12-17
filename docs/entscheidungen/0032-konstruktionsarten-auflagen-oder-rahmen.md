@@ -25,7 +25,7 @@ Beide Konstruktionsarten nutzen denselben Rechenweg für die Seitenansicht und d
 
 Variante 2 nennt in ihrer Delta-Datei `varianten/2.toml` `KONSTRUKTIONSART = "rahmen"`, die abweichenden Rahmenbreiten und die vier Kettenmaße; Material, Beschläge und alle abgeleiteten Maße folgen aus derselben Quelle wie bei Variante 1. Variante 1 (`varianten/1.toml`) und der Standard-Build bleiben unverändert, weil `"auflagen"` der Standard ist.
 
-Änderungen an den Kettenmaßen wirken jetzt unmittelbar auf Rahmenwinkel, Auflagenhöhen, Auflagenabstand, Standtiefe und Zuschnitt. Wird der Öffnungswinkel über die Kette verstellt, ändern sich die abgeleiteten Auflagenmaße entsprechend mit; die Dokumente zeigen jeweils die Werte der dargestellten Stellung. Beide Konstruktionsarten müssen im Build geprüft und in der Dokumentation der Kennzahlen getrennt beschrieben werden. `make dist` baut zusätzlich zu den Standarddateien für jede Variante ein Archiv `dist/hackbrettstaender-<name>.zip`; der CI-Workflow prüft alle Variantenmodelle und hängt diese Archive mit an das Release.
+Änderungen an den Kettenmaßen wirken jetzt unmittelbar auf Rahmenwinkel, Auflagenhöhen, Auflagenabstand, Standtiefe und Zuschnitt. Wird der Öffnungswinkel über die Kette verstellt, ändern sich die abgeleiteten Auflagenmaße entsprechend mit; die Dokumente zeigen jeweils die Werte der dargestellten Stellung. Beide Konstruktionsarten müssen im Build geprüft und in der Dokumentation der Kennzahlen getrennt beschrieben werden. `make dist` baut die gemeinsame `etiketten-legende.pdf` und für jede Variante die Dateien als `dist/variante-<name>_<datei>`; der CI-Workflow prüft alle Variantenmodelle und hängt diese Dateien an das Release.
 
 ## Quelle
 
@@ -37,5 +37,5 @@ Handschriftlich geändertes Blatt „Zweiter Hackbrettständer Maße“; `tools/
 - [Entscheidung 0004](0004-auflagen-neigung-und-gekoppelte-geometrie.md) — bisherige gekoppelte Geometrie aus Auflagen und Seitenvorgabe.
 - [Entscheidung 0013](0013-oeffnungsbegrenzung-mit-kette.md) — verstellbare Kette als Öffnungsbegrenzung.
 - [Entscheidung 0018](0018-parametrisches-modell-und-rezept-als-quelle.md) — Rezept und `tools/build_model.py` als gemeinsame Quelle.
-- [Entscheidung 0027](0027-reproduzierbare-assets-und-releases.md) — Asset-Sammlung und Release-Anhang; jetzt mit einem Archiv je Variante.
+- [Entscheidung 0027](0027-reproduzierbare-assets-und-releases.md) — Asset-Sammlung und Release-Anhang; jetzt mit Dateien je Variante.
 - [Entscheidung 0031](0031-varianten-als-delta-dateien.md) — Varianten als Delta-Dateien in TOML.
