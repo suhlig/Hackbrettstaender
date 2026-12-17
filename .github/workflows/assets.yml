@@ -1,6 +1,7 @@
 # Baut alles, was aus den Quellen entsteht, und hängt es an ein Release.
 #
-#   make clean && make dist   jede Datei aus den Quellen neu bauen, dann sammeln
+#   make clean && make dist   jede Datei aus den Quellen neu bauen, dann sammeln;
+#                             zusätzlich je Variante ein ZIP nach dist/ legen
 #   check_model               bricht ab, wenn das Modell nicht aufgeht
 #
 # Werkzeuge, die der Läufer nicht mitbringt: die BenchUp-CLI (aus dem
@@ -76,10 +77,14 @@ jobs:
       - name: Alles aus den Quellen bauen
         run: make clean && make dist
 
-      - name: Modell prüfen
+      - name: Modelle prüfen
         run: |
-          benchup call hackbrettstaender.bup check_model '{}' > check_model.json
-          jq -e '.passed == true' check_model.json > /dev/null
+          shopt -s nullglob
+          for bup in hackbrettstaender.bup varianten/*/hackbrettstaender.bup; do
+            echo "prüfe $bup"
+            benchup call "$bup" check_model '{}' > check_model.json
+            jq -e '.passed == true' check_model.json > /dev/null
+          done
 
       - uses: actions/upload-artifact@v7
         with:

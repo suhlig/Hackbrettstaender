@@ -21,3 +21,7 @@ Jeder Release-Anhang ist aus dem jeweiligen Commit und den gepinnten Tool-Versio
 ## Quelle
 
 `README.md`: „Assets bauen und veröffentlichen“, „Dateien“, `.gitignore`, `Makefile`.
+
+## Referenzen
+
+- [Entscheidung 0032](0032-konstruktionsarten-auflagen-oder-rahmen.md) — `make dist` legt zusätzlich für jede Variante ein eigenes Archiv in `dist/`; der Workflow prüft alle Variantenmodelle und hängt die Archive an das Release.

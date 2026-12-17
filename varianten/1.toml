@@ -1,6 +1,6 @@
-# Erste, bereits gebaute Variante des Hackbrettständers.
+# Variante 1, bereits gebaut.
 # Die Werte entsprechen den Standardwerten in tools/build_model.py; als eigene
-# Variante festgehalten, damit die zweite Variante nur ihre Abweichungen nennt.
+# Variante festgehalten, damit Variante 2 nur ihre Abweichungen nennt.
 
 # Auflagen und gekoppelte Geometrie
 AUFLAGE_VORN = 710.0

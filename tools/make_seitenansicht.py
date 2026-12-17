@@ -25,7 +25,7 @@ from build_model import (
     massdaten,
     seitenansicht_daten,
 )
-from variante import ausgabe_docs
+from variante import anzeige_name, ausgabe_docs
 from din_zeichnung import (
     BORDER,
     DASH_ADJACENT,
@@ -124,7 +124,7 @@ def render(path: Path) -> None:
     # --- Äußere Standflächentiefe unten -------------------------------------
     p_fuss_b_aussen = M(d["fuss_b"][1], 0.0)
     p_fuss_a_aussen = M(d["fuss_a"][0], 0.0)
-    sheet.dim_h(p_fuss_b_aussen, p_fuss_a_aussen, ground_y + 10.0,
+    sheet.dim_h(p_fuss_b_aussen, p_fuss_a_aussen, ground_y + 5.5,
                 m["stand_tiefe"], h=H_DIM)
 
     # --- Lochabstände entlang der Holme ab Mitte Fußgehrung -----------------
@@ -150,14 +150,16 @@ def render(path: Path) -> None:
         f"Kunststoffscheibe {m['scheibe_kunststoff_d']} × {m['scheibe_bohrung']} mm; "
         f"{m['kreuzung_scharf']} mm um die Kreuzung scharf",
     ]
-    ny = ground_y + 13.5
+    ny = ground_y + 9.0
     for i, line in enumerate(note_lines):
-        sheet.text(8.0, ny + i * 3.7, line, h=2.25, anchor="start")
+        sheet.text(8.0, ny + i * 3.2, line, h=2.25, anchor="start")
 
     # --- Schriftfeld ---------------------------------------------------------
+    anzeige = anzeige_name()
+    titel = f"Hackbrettständer – {anzeige} – Seitenansicht" if anzeige else "Hackbrettständer – Seitenansicht"
     sheet.title_block(
         150.0 - BORDER - 85.0, 238.0 - BORDER - 24.0, 85.0, 24.0,
-        title="Hackbrettständer – Seitenansicht", number="HBS-03",
+        title=titel, number="HBS-03",
         scale="1:5", material=f"Buche {MATERIAL_BREITE:.0f} × {MATERIAL_STAERKE:.0f} mm",
     )
 

@@ -32,6 +32,10 @@
       column-gutter: 3mm,
       [
         #text(size: 7pt)[Hackbrettständer]
+        #if e.variante != "" [
+          #linebreak()
+          #text(size: 7pt)[#e.variante]
+        ]
         #linebreak()
         #text(size: 9pt, weight: "bold")[#e.rahmen]
       ],

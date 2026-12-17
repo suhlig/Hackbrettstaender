@@ -9,6 +9,9 @@
     querschnitt: "40 × 18 mm",
     hinweis: "über die volle Rahmenbreite",
     benchup: "A Traverse oben",
+
+    variante: "",
+
   ),
   (
     kuerzel: "A",
@@ -18,6 +21,9 @@
     querschnitt: "40 × 18 mm",
     hinweis: "Fußgehrung, Sägeblatt 22°",
     benchup: "A Holm links",
+
+    variante: "",
+
   ),
   (
     kuerzel: "A",
@@ -27,6 +33,9 @@
     querschnitt: "40 × 18 mm",
     hinweis: "Fußgehrung, Sägeblatt 22°",
     benchup: "A Holm rechts",
+
+    variante: "",
+
   ),
   (
     kuerzel: "A",
@@ -36,6 +45,9 @@
     querschnitt: "40 × 18 mm",
     hinweis: "zwischen den Holmen, UK 136 mm",
     benchup: "A Riegel unten",
+
+    variante: "",
+
   ),
   (
     kuerzel: "B",
@@ -45,6 +57,9 @@
     querschnitt: "40 × 18 mm",
     hinweis: "über die volle Rahmenbreite",
     benchup: "B Traverse oben",
+
+    variante: "",
+
   ),
   (
     kuerzel: "B",
@@ -54,6 +69,9 @@
     querschnitt: "40 × 18 mm",
     hinweis: "Fußgehrung, Sägeblatt 24°",
     benchup: "B Holm links",
+
+    variante: "",
+
   ),
   (
     kuerzel: "B",
@@ -63,6 +81,9 @@
     querschnitt: "40 × 18 mm",
     hinweis: "Fußgehrung, Sägeblatt 24°",
     benchup: "B Holm rechts",
+
+    variante: "",
+
   ),
   (
     kuerzel: "B",
@@ -72,6 +93,9 @@
     querschnitt: "40 × 18 mm",
     hinweis: "zwischen den Holmen, UK 80 mm",
     benchup: "B Riegel unten",
+
+    variante: "",
+
   ),
   (
     kuerzel: "B",
@@ -81,6 +105,9 @@
     querschnitt: "40 × 18 mm",
     hinweis: "innen an den Holmen",
     benchup: "B Klotz links",
+
+    variante: "",
+
   ),
   (
     kuerzel: "B",
@@ -90,5 +117,8 @@
     querschnitt: "40 × 18 mm",
     hinweis: "innen an den Holmen",
     benchup: "B Klotz rechts",
+
+    variante: "",
+
   ),
 )

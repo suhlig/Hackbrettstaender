@@ -12,12 +12,12 @@ Zwei Bolzen halten den Ständer zusammen, je einer pro Kreuzung. Sie werden einm
 
 Die Beschläge je Ständer:
 
-- Gewindestange, auf 110 mm gekürzt, M8, verzinkt: 2 Stück
+- Gewindestange, auf 105 mm gekürzt, M8, verzinkt: 2 Stück
 - Kunststoffscheibe im 2-mm-Spalt: 17 × 8,4 mm, 2 Stück
 - Unterlegscheibe außen: 25 × 8,4 mm, 4 Stück
 - Stoppmutter M8, DIN 985: 4 Stück
 
-Der Bolzen läuft waagerecht durch 40 mm Holm A, den 2-mm-Spalt und 40 mm Holm B, also durch 82 mm Holz. Die Kunststoffscheibe mit 17 mm sitzt im 2-mm-Spalt; der Spalt ist 18 mm tief, es bleibt 0,5 mm Luft je Seite. Die Unterlegscheibe mit 25 mm steht seitlich über die 18-mm-Kante. Wer es bündig will, nimmt DIN-125-Scheiben (16 mm) vom Schraubenhändler.
+Der Bolzen läuft waagerecht durch 40 mm Holm A, den 2-mm-Spalt und 40 mm Holm B, also durch 82 mm Holz. Dazu kommen je Seite 1 mm Scheibe und 10 mm Mutternauflage, zusammen 105 mm. Die Kunststoffscheibe mit 17 mm sitzt im 2-mm-Spalt; der Spalt ist 18 mm tief, es bleibt 0,5 mm Luft je Seite. Die Unterlegscheibe mit 25 mm steht seitlich über die 18-mm-Kante. Wer es bündig will, nimmt DIN-125-Scheiben (16 mm) vom Schraubenhändler.
 
 Die Gewindestange wird als Meterware bei Bauhaus gekauft (1 m, Art. 24579829); daraus werden neun Bolzen, also vier Ständer. Scheiben und Muttern gibt es nur im Gebinde (Art. 10776932, 10826693, 30585133).
 

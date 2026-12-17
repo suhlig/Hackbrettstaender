@@ -32,6 +32,18 @@ def aktive_variante() -> str | None:
     return name
 
 
+def anzeige_name() -> str:
+    """Anzeigename der aktiven Variante, z. B. "Variante 1"; sonst leer."""
+    name = aktive_variante()
+    return f"Variante {name}" if name else ""
+
+
+def dokument_titel() -> str:
+    """Haupttitel des Dokuments mit Variante, sofern eine gewählt ist."""
+    anzeige = anzeige_name()
+    return f"Hackbrettständer – {anzeige}" if anzeige else "Hackbrettständer"
+
+
 def datei(name: str) -> Path:
     return VARIANTEN / f"{name}.toml"
 

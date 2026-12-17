@@ -28,18 +28,18 @@
   <line x1="33.127" y1="11.273" x2="35.673" y2="8.727" stroke="#000000" stroke-width="0.500" stroke-linecap="butt"/>
   <line x1="113.127" y1="11.273" x2="115.673" y2="8.727" stroke="#000000" stroke-width="0.500" stroke-linecap="butt"/>
   <text x="74.400" y="9.000" font-family="IBM Plex Sans, DejaVu Sans, Arial, sans-serif" font-size="3.500" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="alphabetic">400</text>
-  <line x1="34.400" y1="195.000" x2="34.400" y2="205.000" stroke="#000000" stroke-width="0.250" stroke-linecap="butt"/>
-  <line x1="42.400" y1="195.000" x2="42.400" y2="205.000" stroke="#000000" stroke-width="0.250" stroke-linecap="butt"/>
-  <line x1="106.400" y1="195.000" x2="106.400" y2="205.000" stroke="#000000" stroke-width="0.250" stroke-linecap="butt"/>
-  <line x1="114.400" y1="195.000" x2="114.400" y2="205.000" stroke="#000000" stroke-width="0.250" stroke-linecap="butt"/>
-  <line x1="34.400" y1="203.000" x2="114.400" y2="203.000" stroke="#000000" stroke-width="0.250" stroke-linecap="butt"/>
-  <line x1="33.127" y1="204.273" x2="35.673" y2="201.727" stroke="#000000" stroke-width="0.500" stroke-linecap="butt"/>
-  <line x1="41.127" y1="204.273" x2="43.673" y2="201.727" stroke="#000000" stroke-width="0.500" stroke-linecap="butt"/>
-  <line x1="105.127" y1="204.273" x2="107.673" y2="201.727" stroke="#000000" stroke-width="0.500" stroke-linecap="butt"/>
-  <line x1="113.127" y1="204.273" x2="115.673" y2="201.727" stroke="#000000" stroke-width="0.500" stroke-linecap="butt"/>
-  <text x="38.400" y="202.000" font-family="IBM Plex Sans, DejaVu Sans, Arial, sans-serif" font-size="3.500" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="alphabetic">40</text>
-  <text x="74.400" y="202.000" font-family="IBM Plex Sans, DejaVu Sans, Arial, sans-serif" font-size="3.500" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="alphabetic">320</text>
-  <text x="110.400" y="202.000" font-family="IBM Plex Sans, DejaVu Sans, Arial, sans-serif" font-size="3.500" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="alphabetic">40</text>
+  <line x1="34.400" y1="18.000" x2="34.400" y2="13.500" stroke="#000000" stroke-width="0.250" stroke-linecap="butt"/>
+  <line x1="42.400" y1="18.000" x2="42.400" y2="13.500" stroke="#000000" stroke-width="0.250" stroke-linecap="butt"/>
+  <line x1="106.400" y1="18.000" x2="106.400" y2="13.500" stroke="#000000" stroke-width="0.250" stroke-linecap="butt"/>
+  <line x1="114.400" y1="18.000" x2="114.400" y2="13.500" stroke="#000000" stroke-width="0.250" stroke-linecap="butt"/>
+  <line x1="34.400" y1="15.500" x2="114.400" y2="15.500" stroke="#000000" stroke-width="0.250" stroke-linecap="butt"/>
+  <line x1="33.127" y1="16.773" x2="35.673" y2="14.227" stroke="#000000" stroke-width="0.500" stroke-linecap="butt"/>
+  <line x1="41.127" y1="16.773" x2="43.673" y2="14.227" stroke="#000000" stroke-width="0.500" stroke-linecap="butt"/>
+  <line x1="105.127" y1="16.773" x2="107.673" y2="14.227" stroke="#000000" stroke-width="0.500" stroke-linecap="butt"/>
+  <line x1="113.127" y1="16.773" x2="115.673" y2="14.227" stroke="#000000" stroke-width="0.500" stroke-linecap="butt"/>
+  <text x="38.400" y="14.500" font-family="IBM Plex Sans, DejaVu Sans, Arial, sans-serif" font-size="3.500" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="alphabetic">40</text>
+  <text x="74.400" y="14.500" font-family="IBM Plex Sans, DejaVu Sans, Arial, sans-serif" font-size="3.500" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="alphabetic">320</text>
+  <text x="110.400" y="14.500" font-family="IBM Plex Sans, DejaVu Sans, Arial, sans-serif" font-size="3.500" font-weight="normal" fill="#000000" text-anchor="middle" dominant-baseline="alphabetic">40</text>
   <line x1="32.400" y1="193.000" x2="22.400" y2="193.000" stroke="#000000" stroke-width="0.250" stroke-linecap="butt"/>
   <line x1="32.400" y1="28.000" x2="22.400" y2="28.000" stroke="#000000" stroke-width="0.250" stroke-linecap="butt"/>
   <line x1="32.400" y1="20.000" x2="22.400" y2="20.000" stroke="#000000" stroke-width="0.250" stroke-linecap="butt"/>

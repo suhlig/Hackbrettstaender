@@ -6,7 +6,7 @@ enthält nur Geometrie. Dieses Skript trägt dieselben Werte ein, die in
 ``tools/build_model.py`` stehen, damit ein Neubau nicht ohne Schleifen und
 Ölen dasteht:
 
-* beide Rahmen schleifen mit 120, 180 und 240
+* beide Rahmen schleifen mit 180 und 240
 * eine Schicht Holzöl, 24 h Trocknung
 
 Der Schritt ist idempotent und arbeitet auf der Projektdatei.

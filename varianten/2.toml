@@ -1,0 +1,17 @@
+# Variante 2 des Hackbrettständers.
+# Konstruktionsart "rahmen": Rahmenbreiten und die Lage der Bohrung auf den
+# Holmen sind vorgegeben; Winkel, Auflagenhöhen und Zuschnitt folgen daraus.
+# Der Öffnungswinkel bleibt variabel und wird in der Werkstatt per Kette
+# eingestellt. Material wie bei Variante 1.
+
+KONSTRUKTIONSART = "rahmen"
+
+# Rahmenbreiten
+STAND_BREITE = 473.0
+RAHMEN_HINTEN_BREITE = 390.0
+
+# Kettenmaße entlang der Holmmitte ab Fußmitte
+LOCH_ABSTAND_VORN = 470.0
+LOCH_ABSTAND_HINTEN = 454.0
+LOCH_ABSTAND_OBEN_VORN = 463.0
+LOCH_ABSTAND_OBEN_HINTEN = 451.0

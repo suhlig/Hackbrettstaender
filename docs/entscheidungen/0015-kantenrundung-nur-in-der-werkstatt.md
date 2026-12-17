@@ -12,9 +12,9 @@ Die Kantenrundung R3 ist **nicht** im Modell. Sobald eine Domino-Tasche im Brett
 
 R3 wird nach dem Verleimen in der Werkstatt gefräst und steht in der Bauanleitung. 12 mm beiderseits jeder Fuge und 60 mm um die Kreuzung bleiben scharf (abkleben). An der Kreuzung und an den Stoßfugen bleibt es scharf. Die Ausnahme an den Stoßfugen ist durch [Entscheidung 0028](0028-stossfugen-mitrunden.md) abgelöst; es bleiben nur die 60 mm um die Kreuzung und die Gehrungsflächen der Füße scharf.
 
-`docs/kantenrundung.png` zeigt die Rundung über die Stoßfuge und die Eckennacharbeit; die Rahmenzeichnungen markieren die Abklebzone an der Kreuzung rot.
+Die Rahmenzeichnungen markieren die Abklebzone an der Kreuzung rot. Die separate Abbildung der Kantenrundung ist aus der Bauanleitung entfernt; die Abklebanleitung steht dort als Hinweis im Text.
 
-Implizit ist entschieden, die echten Domino-Verbindungen im Modell wichtiger zu nehmen als die gerundeten Kanten, die Modellabweichung sichtbar zu dokumentieren und die Rundung mit einer eigenen Figur und Abklebanleitung in die Werkstatt zu tragen.
+Implizit ist entschieden, die echten Domino-Verbindungen im Modell wichtiger zu nehmen als die gerundeten Kanten, die Modellabweichung sichtbar zu dokumentieren und die Rundung mit einer Abklebanleitung in die Werkstatt zu tragen.
 
 ## Konsequenzen
 

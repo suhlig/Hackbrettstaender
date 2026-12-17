@@ -22,12 +22,23 @@ Kennzahlen (alles mm):
       Äußere Breite der Standfläche auf dem Boden; zugleich die
       Außenbreite von Rahmen B. Rahmen A bleibt schmaler, damit er beim
       Klappen in B hineinpasst.
+  KONSTRUKTIONSART
+      "auflagen" (Standard): Die Auflagen und SEITENVORGABE legen die
+      Seitenansicht fest; Rahmenhöhen, Winkel und Lochabstände werden daraus
+      berechnet.
+      "rahmen": Rahmenbreiten und die Kettenmaße Fußmitte->Lochmitte
+      (LOCH_ABSTAND_VORN/HINTEN) sowie Lochmitte->Oberkante
+      (LOCH_ABSTAND_OBEN_VORN/HINTEN) sind vorgegeben. Winkel, Auflagen,
+      Auflagenabstand, Lochhöhe, Standtiefe und Zuschnitt folgen daraus.
+      Der Öffnungswinkel bleibt variabel (Kette); OEFFNUNG_DARSTELLUNG ist
+      nur die im Modell und in den Zeichnungen dargestellte Stellung.
   SEITENVORGABE / STAND_TIEFE / LOCH_HOEHE / LOCH_ABSTAND_VORN / _HINTEN
-      Seitenansicht: Äußere Standflächentiefe auf dem Boden, Höhe des
-      Bolzenlochs über dem Boden und Abstand des Lochs entlang der Holme
-      ab Mitte Fußgehrung. Diese vier Maße hängen über die Fußstellung
-      zusammen; SEITENVORGABE bestimmt, welches vorgegeben wird.
-      Füße weiter außen (tiefer) -> flachere Rahmen, höhere Kreuzung.
+      Seitenansicht in der Konstruktionsart "auflagen": Äußere
+      Standflächentiefe auf dem Boden, Höhe des Bolzenlochs über dem Boden
+      und Abstand des Lochs entlang der Holme ab Mitte Fußgehrung. Diese
+      vier Maße hängen über die Fußstellung zusammen; SEITENVORGABE
+      bestimmt, welches vorgegeben wird. Füße weiter außen (tiefer) ->
+      flachere Rahmen, höhere Kreuzung.
 
 Die Auflagen sind die Stellschraube: sie legen die Rahmenneigung und damit
 auch die Gelenk-(Bolzen-)Höhe fest.
@@ -37,9 +48,10 @@ from __future__ import annotations
 import math
 import json
 
-from variante import aktive_variante, lade_deltas
+from variante import aktive_variante, anzeige_name, dokument_titel, lade_deltas
 
 # --- Kennzahlen -------------------------------------------------------------
+KONSTRUKTIONSART = "auflagen"  # "auflagen" oder "rahmen"
 AUFLAGE_VORN = 710.0      # Klotz-Oberkante
 AUFLAGE_HINTEN = 800.0    # Oberkante hinterer Rahmen
 AUFLAGE_ABSTAND = 320.0   # waagerecht
@@ -58,6 +70,12 @@ STAND_TIEFE = 319.82      # entspricht dem bisherigen Fußversatz 0
 LOCH_HOEHE = 352.95
 LOCH_ABSTAND_VORN = 387.14
 LOCH_ABSTAND_HINTEN = 380.14
+# Nur Konstruktionsart "rahmen": Lochmitte bis Oberkante entlang der Holmmitte
+LOCH_ABSTAND_OBEN_VORN = 0.0
+LOCH_ABSTAND_OBEN_HINTEN = 0.0
+# Konstruktionsart "rahmen": dargestellter Öffnungswinkel in Grad; in der
+# Werkstatt ist die Öffnung variabel und wird über die Kette eingestellt.
+OEFFNUNG_DARSTELLUNG = 46.0
 
 MATERIAL_STAERKE = 18.0   # aus 19 mm gehobelt
 MATERIAL_BREITE = 40.0    # aus 43 mm gehobelt
@@ -90,7 +108,7 @@ KANTEN_RADIUS = 3.0       # R3 nach dem Verleimen
 # Beschläge an der Kreuzung
 BOHRUNG_DURCHMESSER = 8.5
 SPALT = 2.0               # Spalt zwischen den Rahmen
-BOLZEN_LAENGE = 110.0     # Gewindestange M8, gekürzt
+BOLZEN_LAENGE = 105.0     # Gewindestange M8, gekürzt
 SCHEIBE_KUNSTSTOFF_D = 17.0
 SCHEIBE_BOHRUNG = 8.4
 SCHEIBE_AUSSEN_D = 25.0
@@ -98,7 +116,7 @@ KETTE_GLIED = 3.0
 KETTE_LAENGE = 600.0
 
 # Oberfläche: nach dem Hobeln schleifen, einmal mit Holzöl behandeln.
-SANDING_GRITS = [120, 180, 240]
+SANDING_GRITS = [180, 240]
 OIL_COATS = 1
 OIL_MINUTES_PER_M2 = 6.0
 OIL_DRYING_HOURS = 24.0
@@ -119,10 +137,29 @@ def _variante_anwenden() -> None:
         "loch_abstand_vorn",
         "loch_abstand_hinten",
     )
-    for key, wert in lade_deltas(name).items():
+    deltas = lade_deltas(name)
+    konstruktionsarten = ("auflagen", "rahmen")
+    modus = deltas.get("KONSTRUKTIONSART", KONSTRUKTIONSART)
+    if not isinstance(modus, str) or modus not in konstruktionsarten:
+        raise SystemExit(
+            f"Variante {name!r}: KONSTRUKTIONSART muss eine von "
+            f"{', '.join(konstruktionsarten)} sein"
+        )
+    if modus == "rahmen":
+        verboten = {
+            "AUFLAGE_VORN", "AUFLAGE_HINTEN", "AUFLAGE_ABSTAND",
+            "SEITENVORGABE", "STAND_TIEFE", "LOCH_HOEHE",
+        }
+    else:
+        verboten = {"LOCH_ABSTAND_OBEN_VORN", "LOCH_ABSTAND_OBEN_HINTEN"}
+    for key, wert in deltas.items():
         if key in abgeleitet:
             raise SystemExit(
                 f"Variante {name!r}: {key} ist abgeleitet; setze {abgeleitet[key]} stattdessen"
+            )
+        if key in verboten:
+            raise SystemExit(
+                f"Variante {name!r}: {key} gilt nicht in Konstruktionsart {modus!r}"
             )
         if key not in globals() or not key.isupper():
             raise SystemExit(f"Variante {name!r}: unbekannte Kennzahl {key!r}")
@@ -149,6 +186,11 @@ def _variante_anwenden() -> None:
                     f"Variante {name!r}: SEITENVORGABE muss eine von "
                     f"{', '.join(seitenvorgaben)} sein"
                 )
+            if key == "KONSTRUKTIONSART" and wert not in konstruktionsarten:
+                raise SystemExit(
+                    f"Variante {name!r}: KONSTRUKTIONSART muss eine von "
+                    f"{', '.join(konstruktionsarten)} sein"
+                )
         elif isinstance(standard, list):
             if (
                 not isinstance(wert, list)
@@ -166,6 +208,17 @@ def _variante_anwenden() -> None:
 
 
 _variante_anwenden()
+if KONSTRUKTIONSART == "rahmen":
+    for _key in (
+        "LOCH_ABSTAND_VORN", "LOCH_ABSTAND_HINTEN",
+        "LOCH_ABSTAND_OBEN_VORN", "LOCH_ABSTAND_OBEN_HINTEN",
+    ):
+        if globals()[_key] <= 0:
+            raise SystemExit(
+                f"Konstruktionsart 'rahmen': {_key} muss positiv gesetzt sein"
+            )
+    if not 0 < OEFFNUNG_DARSTELLUNG < 180:
+        raise SystemExit("Konstruktionsart 'rahmen': OEFFNUNG_DARSTELLUNG muss zwischen 0 und 180 liegen")
 
 RAHMEN_VORN_BREITE = STAND_BREITE
 bt = MATERIAL_STAERKE
@@ -205,25 +258,12 @@ def _fuss_intervall(ty: float, tz: float, th: float) -> tuple[float, float]:
     return center - half, center + half
 
 
-def seitenriss(e: float) -> dict[str, float]:
-    """Komplette Seitenansicht für den symmetrischen Fußversatz e.
-
-    Liefert Winkel, Rahmenhöhen und Verschiebungen, die Auflagepunkte, die
-    äußere Standflächentiefe und die Bolzenlage (über dem Boden und entlang
-    beider Holme ab Mitte Fußgehrung).
-    """
-    D = AUFLAGE_ABSTAND
-    # Vorderer Rahmen trägt die vordere Auflage (Klotz), sein Fuß steht hinten;
-    # hinterer Rahmen trägt die Auflage bei x = D, sein Fuß steht vorn.
-    th_f, H_f, ty_f, tz_f = rahmen_kennzahlen(0.0, AUFLAGE_VORN, D + e, KLOTZ)
-    th_r, H_r, ty_r, tz_r = rahmen_kennzahlen(D, AUFLAGE_HINTEN, -e, 0.0)
-
-    # Der Klotz sitzt eine halbe Brettdicke hinter der Rahmenmitte (Oberkante
-    # bei lokalem y = +bt). Damit die Auflage trotzdem auf dem Sollmaß bleibt,
-    # wird der vordere Rahmen um (bt*cos, bt*sin) zurückgesetzt (Option 2).
-    ty_f -= bt * math.cos(th_f)
-    tz_f -= bt * math.sin(th_f)
-
+def _seitenriss_aus_rahmen(
+    th_f: float, H_f: float, ty_f: float, tz_f: float,
+    th_r: float, H_r: float, ty_r: float, tz_r: float,
+    e: float = 0.0,
+) -> dict[str, float]:
+    """Seitenansicht aus den fertigen Rahmenlagen (gemeinsam für beide Arten)."""
     uf = (-math.sin(th_f), math.cos(th_f))
     ur = (-math.sin(th_r), math.cos(th_r))
     cx, cz = schnittpunkt((ty_f, tz_f), uf, (ty_r, tz_r), ur)
@@ -258,8 +298,98 @@ def seitenriss(e: float) -> dict[str, float]:
     }
 
 
+def seitenriss_auflagen(e: float) -> dict[str, float]:
+    """Komplette Seitenansicht für den symmetrischen Fußversatz e.
+
+    Konstruktionsart "auflagen": Die Auflagepunkte und der Auflagenabstand
+    sind vorgegeben; Rahmenwinkel, Rahmenhöhen und Lochabstände folgen.
+    """
+    D = AUFLAGE_ABSTAND
+    # Vorderer Rahmen trägt die vordere Auflage (Klotz), sein Fuß steht hinten;
+    # hinterer Rahmen trägt die Auflage bei x = D, sein Fuß steht vorn.
+    th_f, H_f, ty_f, tz_f = rahmen_kennzahlen(0.0, AUFLAGE_VORN, D + e, KLOTZ)
+    th_r, H_r, ty_r, tz_r = rahmen_kennzahlen(D, AUFLAGE_HINTEN, -e, 0.0)
+
+    # Der Klotz sitzt eine halbe Brettdicke hinter der Rahmenmitte (Oberkante
+    # bei lokalem y = +bt). Damit die Auflage trotzdem auf dem Sollmaß bleibt,
+    # wird der vordere Rahmen um (bt*cos, bt*sin) zurückgesetzt (Option 2).
+    ty_f -= bt * math.cos(th_f)
+    tz_f -= bt * math.sin(th_f)
+
+    return _seitenriss_aus_rahmen(
+        th_f, H_f, ty_f, tz_f, th_r, H_r, ty_r, tz_r, e
+    )
+
+
+def seitenriss_rahmen(oeffnung_deg: float) -> dict[str, float]:
+    """Seitenansicht für die Konstruktionsart "rahmen".
+
+    Rahmenbreiten und Kettenmaße (Fußmitte -> Lochmitte -> Oberkante) sind
+    vorgegeben. Die Rahmen sind damit starr; die Öffnung bleibt ein freier
+    Parameter (Kette). Für den dargestellten Öffnungswinkel werden beide
+    Rahmen so gedreht, dass ihre Füße auf dem Boden stehen und die Lochmitten
+    zur Deckung kommen; alle Auflagen- und Stellmaße folgen.
+    """
+    s_a = LOCH_ABSTAND_HINTEN
+    s_b = LOCH_ABSTAND_VORN
+    t_a = LOCH_ABSTAND_OBEN_HINTEN
+    t_b = LOCH_ABSTAND_OBEN_VORN
+    ziel = math.radians(oeffnung_deg)
+
+    def summe(h: float) -> float:
+        ca = min(1.0, max(-1.0, h / s_a))
+        cb = min(1.0, max(-1.0, h / s_b))
+        return math.acos(ca) + math.acos(cb)
+
+    lo = 1e-7
+    hi = min(s_a, s_b) * (1.0 - 1e-12)
+    if not (summe(lo) > ziel > summe(hi)):
+        raise SystemExit(
+            f"Öffnungswinkel {oeffnung_deg:g}° ist mit den Kettenmaßen nicht erreichbar "
+            f"(möglich: {math.degrees(summe(hi)):.1f}° bis {math.degrees(summe(lo)):.1f}°)"
+        )
+    for _ in range(80):
+        mid = (lo + hi) / 2
+        if summe(mid) > ziel:
+            lo = mid
+        else:
+            hi = mid
+    h = (lo + hi) / 2
+    alpha = math.acos(min(1.0, h / s_a))
+    beta = math.acos(min(1.0, h / s_b))
+
+    # Rahmen A (hinten) neigt sich nach vorn (th_r negativ), Rahmen B (vorn)
+    # nach hinten (th_f positiv); dieselbe Vorzeichenkonvention wie bisher.
+    th_r = -alpha
+    th_f = beta
+    zl_a = (bt / 2) * abs(math.tan(th_r))
+    zl_b = (bt / 2) * abs(math.tan(th_f))
+    tz_r = -(bt / 2) * abs(math.sin(th_r))
+    tz_f = -(bt / 2) * abs(math.sin(th_f))
+    fuss_a_y = -s_a * math.sin(alpha)
+    fuss_b_y = s_b * math.sin(beta)
+    ty_r = fuss_a_y + zl_a * math.sin(th_r)
+    ty_f = fuss_b_y + zl_b * math.sin(th_f)
+    H_r = zl_a + s_a + t_a
+    H_f = zl_b + s_b + t_b
+    return _seitenriss_aus_rahmen(
+        th_f, H_f, ty_f, tz_f, th_r, H_r, ty_r, tz_r, 0.0
+    )
+
+
+def seitenriss(e: float | None = None) -> dict[str, float]:
+    """Seitenansicht der aktiven Konstruktionsart."""
+    if KONSTRUKTIONSART == "rahmen":
+        return seitenriss_rahmen(OEFFNUNG_DARSTELLUNG)
+    if e is None:
+        e = fussversatz()
+    return seitenriss_auflagen(e)
+
+
 def fussversatz() -> float:
     """Fußversatz E, der zur gewählten SEITENVORGABE passt."""
+    if KONSTRUKTIONSART != "auflagen":
+        raise SystemExit("Fußversatz gibt es nur in Konstruktionsart 'auflagen'")
     messungen = {
         "stand_tiefe": lambda r: r["stand_tiefe"],
         "loch_hoehe": lambda r: r["loch_hoehe"],
@@ -278,7 +408,7 @@ def fussversatz() -> float:
     ziel = ziele[SEITENVORGABE]
 
     def f(e: float) -> float:
-        return messwert(seitenriss(e)) - ziel
+        return messwert(seitenriss_auflagen(e)) - ziel
 
     if abs(f(0.0)) < 0.005:
         return 0.0
@@ -320,13 +450,11 @@ def riegel_licht_z(th: float, tz: float, licht: float) -> float:
     return (licht - tz + (bt / 2) * abs(math.sin(th))) / math.cos(th)
 
 
-def vordere_riegel_hoehe(e: float | None = None) -> float:
+def vordere_riegel_hoehe(riss: dict[str, float] | None = None) -> float:
     """Lokale Unterkante der Strebe von Rahmen A (unten vorn) für RIEGEL_LICHT_VORN."""
-    if e is None:
-        e = fussversatz()
-    th_r, _, _, tz_r = rahmen_kennzahlen(
-        AUFLAGE_ABSTAND, AUFLAGE_HINTEN, -e, 0.0)
-    return riegel_licht_z(th_r, tz_r, RIEGEL_LICHT_VORN)
+    if riss is None:
+        riss = seitenriss()
+    return riegel_licht_z(riss["th_r"], riss["tz_r"], RIEGEL_LICHT_VORN)
 
 
 def zahl(wert: float, stellen: int = 0) -> str:
@@ -349,13 +477,12 @@ def rahmen_daten() -> list[dict]:
     Grundlage für Zeichnungen (DIN), Etiketten und Stückliste. A ist der
     hintere, schmale Rahmen, B der vordere, breite mit den Klötzen.
     """
-    e = fussversatz()
-    riss = seitenriss(e)
+    riss = seitenriss()
     cz = riss["kreuzung_z"]
     daten = []
     for key, titel, breite, klotz, th_key, H_key, ty_key, tz_key, riegel_uk in [
         ("A", "Rahmen A (hinten)", RAHMEN_HINTEN_BREITE, False,
-         "th_r", "H_r", "ty_r", "tz_r", vordere_riegel_hoehe(e)),
+         "th_r", "H_r", "ty_r", "tz_r", vordere_riegel_hoehe(riss)),
         ("B", "Rahmen B (vorn)", RAHMEN_VORN_BREITE, True,
          "th_f", "H_f", "ty_f", "tz_f", RIEGEL_UNTEN_HOEHE),
     ]:
@@ -395,8 +522,7 @@ def seitenansicht_daten() -> dict:
     y für die Ansicht von links selbst. Die Rahmenpolygone sind die fertigen
     Umrisse mit waagerechter Fußfläche bei z = 0.
     """
-    e = fussversatz()
-    riss = seitenriss(e)
+    riss = seitenriss()
     cz = riss["kreuzung_z"]
 
     def poly(th, H, ty, tz):
@@ -482,8 +608,7 @@ def massdaten() -> dict[str, str]:
     Typst-Dokumente und Zeichnungen holen ihre Maßzahlen hierher, damit
     dieselbe Kennzahl überall gleich gerundet erscheint.
     """
-    e = fussversatz()
-    riss = seitenriss(e)
+    riss = seitenriss()
     ans = seitenansicht_daten()
     a, b = ans["rahmen"]["A"], ans["rahmen"]["B"]
     zugabe_a = bt * math.tan(math.radians(ans["winkel_a"]))
@@ -495,6 +620,8 @@ def massdaten() -> dict[str, str]:
         for f in (a, b)
     ]
     daten = {
+        "variante": anzeige_name(),
+        "variante_titel": dokument_titel(),
         "stellmass_b": zahl(ans["stellmass_breite"]),
         "stellmass_t": zahl(ans["stellmass_tiefe"]),
         "stellmass_h": zahl(ans["stellmass_hoehe"]),
@@ -510,9 +637,9 @@ def massdaten() -> dict[str, str]:
         "stollen_anzahl": zahl(STOLLEN_ANZAHL),
         "stollen_rest": zahl(STOLLEN_REST),
         "stollen_rest_m": zahl(STOLLEN_REST / 1000.0),
-        "auflage_vorn": zahl(AUFLAGE_VORN),
-        "auflage_hinten": zahl(AUFLAGE_HINTEN),
-        "auflage_abstand": zahl(AUFLAGE_ABSTAND),
+        "auflage_vorn": zahl(riss["z_auflage"]),
+        "auflage_hinten": zahl(riss["z_hinten"]),
+        "auflage_abstand": zahl(riss["y_hinten"] - riss["y_auflage"]),
         "kreuzung": zahl(riss["kreuzung_z"]),
         "loch_hoehe": zahl(riss["loch_hoehe"]),
         "loch_abstand_a": zahl(riss["loch_abstand_hinten"]),
@@ -583,8 +710,7 @@ def massdaten() -> dict[str, str]:
 
 
 def main() -> None:
-    e = fussversatz()
-    riss = seitenriss(e)
+    riss = seitenriss()
     th_f, H_f, ty_f, tz_f = (
         riss["th_f"], riss["H_f"], riss["ty_f"], riss["tz_f"])
     th_r, H_r, ty_r, tz_r = (
@@ -639,7 +765,7 @@ def main() -> None:
     board("A Holm links", -hw, -bt / 2, 0, bw, bt, H_r - bw + 0.2, "z")
     board("A Holm rechts", hw - bw, -bt / 2, 0, bw, bt, H_r - bw + 0.2, "z")
     board("A Traverse oben", -hw, -bt / 2, H_r - bw, W, bt, bw, "x")
-    board("A Riegel unten", -(hw - bw + UEBERDECKUNG_UNTEN), -bt / 2, vordere_riegel_hoehe(e),
+    board("A Riegel unten", -(hw - bw + UEBERDECKUNG_UNTEN), -bt / 2, vordere_riegel_hoehe(riss),
           W - 2 * bw + 2 * UEBERDECKUNG_UNTEN, bt, bw, "x")
     add("group", ids=["$9.created", "$10.created", "$11.created", "$12.created"],
         name="Rahmen A hinten (schmal, hoeher)", component=False)

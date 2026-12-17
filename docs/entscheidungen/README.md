@@ -19,7 +19,7 @@ Jede Entscheidung folgt dem einfachen Schema **Status / Kontext / Entscheidung /
 | [0011](0011-zuschnitt-aus-zwei-regalstollen.md) | Zuschnitt aus zwei Regalstollen (abgelöst durch 0030) |
 | [0012](0012-vordere-auflage-auf-zwei-kloetzen.md) | Vordere Auflage auf zwei Klötzen |
 | [0013](0013-oeffnungsbegrenzung-mit-kette.md) | Öffnungsbegrenzung mit verstellbarer Kette |
-| [0014](0014-oberflaeche-schleifen-und-oel.md) | Oberfläche: Schleifen 120/180/240 und eine Ölschicht |
+| [0014](0014-oberflaeche-schleifen-und-oel.md) | Oberfläche: Schleifen 180/240 und eine Ölschicht |
 | [0015](0015-kantenrundung-nur-in-der-werkstatt.md) | Kantenrundung R3 nur in der Werkstatt, nicht im Modell |
 | [0016](0016-holzton-als-farbflaeche.md) | Holzton als einfarbiger Ersatz für die Textur |
 | [0017](0017-modell-ueberdeckungen-als-workaround.md) | Modell-Überdeckungen als BenchUp-Workaround |
@@ -37,3 +37,4 @@ Jede Entscheidung folgt dem einfachen Schema **Status / Kontext / Entscheidung /
 | [0029](0029-din-gerechte-zeichnungen.md) | DIN-gerechte Zeichnungen nach DIN 919-1 |
 | [0030](0030-zuschnitt-aus-drei-regalstollen.md) | Zuschnitt aus drei Regalstollen |
 | [0031](0031-varianten-als-delta-dateien.md) | Varianten als Delta-Dateien in TOML |
+| [0032](0032-konstruktionsarten-auflagen-oder-rahmen.md) | Konstruktionsarten: Auflagen oder Rahmenmaße und Lochmitte vorgeben |

@@ -84,7 +84,7 @@ Die Kreuzung: zwei Bolzen aus einer Gewindestange, Kunststoffscheiben im Spalt, 
   [ 6,40 € ],
 )
 
-#hinweis[Gewindestange 20 Stück im Markt, Kunststoffscheiben 5, Unterlegscheiben 16. Aus 1 m Stange werden acht Bolzen, also vier Ständer; Scheiben und Muttern gibt es nur im Gebinde.]
+#hinweis[Gewindestange 20 Stück im Markt, Kunststoffscheiben 5, Unterlegscheiben 16. Aus 1 m Stange werden neun Bolzen, genug für vier Ständer; Scheiben und Muttern gibt es nur im Gebinde.]
 
 = Eisenwaren
 
@@ -127,7 +127,7 @@ Nur kaufen, was fehlt:
 #list(
   [#kasten#h(5pt)D3-Leim],
   [#kasten#h(5pt)Holzöl],
-  [#kasten#h(5pt)Schleifpapier 120, 180, 240],
+  [#kasten#h(5pt)Schleifpapier 180, 240],
   [#kasten#h(5pt)Holzbohrer #(masse.loch_dm) mm, mindestens #(masse.bolzen_len) mm lang],
   [#kasten#h(5pt)Dominos #(masse.domino_dicke) × #(masse.domino_len), #(masse.domino_anzahl) Stück – laut Bauanleitung vorhanden],
 )

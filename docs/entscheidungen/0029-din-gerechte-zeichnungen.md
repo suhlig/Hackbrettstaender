@@ -4,7 +4,7 @@
 
 ## Kontext
 
-Die Bauanleitung zeigt die beiden Rahmen (Abbildungen 2 und 3) und die Seitenansicht (Abbildung 6). Die Zeichnungen sollen technisch lesbar und nachvollziehbar sein, nicht nur schematische Illustrationen. Für Holzarbeiten und Möbelbau gibt es mehrere DIN-Normen; gefragt ist die, die für Holzkonstruktionen und Möbelbau gilt.
+Die Bauanleitung zeigt die beiden Rahmen (Abbildungen 2 und 3) und die Seitenansicht (Abbildung 5). Die Zeichnungen sollen technisch lesbar und nachvollziehbar sein, nicht nur schematische Illustrationen. Für Holzarbeiten und Möbelbau gibt es mehrere DIN-Normen; gefragt ist die, die für Holzkonstruktionen und Möbelbau gilt.
 
 ## Entscheidung
 

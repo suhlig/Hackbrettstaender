@@ -12,7 +12,7 @@ Die Materialkosten sind 16,80 € Holz (drei Stollen), 2,47 € Beschläge und 1
 
 Die Kundenschätzung ist nach der Rundungsregel auf **35 €** aufgerundet: immer nach oben, damit der Voranschlag die Einzelposten nicht unterschreitet; die Einzelposten bleiben die belegten Preise. Aufgerundet wird unter 50 € auf 5 €, unter 100 € auf 10 €, unter 500 € auf 50 €, darüber auf 100 € usw.
 
-Die Zeit steht getrennt im Dokument: 10,5 h bisher erfasst, ca. 8 h Fertigung als Erfahrungswert und eine Modellschätzung von 1,2 h Arbeit plus 24 h Trocknung für acht Dominos, drei Schleifgänge (120/180/240) und eine Ölschicht. Sie wird nicht in Geld umgerechnet.
+Die Zeit steht getrennt im Dokument: 10,5 h bisher erfasst, ca. 8 h Fertigung als Erfahrungswert und eine Modellschätzung von 1,2 h Arbeit plus 24 h Trocknung für acht Dominos, zwei Schleifgänge (180/240) und eine Ölschicht. Sie wird nicht in Geld umgerechnet.
 
 Implizit ist entschieden, Verbrauchsmaterial als Annahme zu kennzeichnen und nicht als belegten Preis auszugeben, die Rundung ausschließlich nach oben vorzunehmen und Arbeit nicht zu monetarisieren. Die Aufrundung schützt davor, dass der Voranschlag unter der Summe der Einzelposten liegt, während die Einzelposten selbst die belegten Preise bleiben.
 

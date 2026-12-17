@@ -18,19 +18,11 @@ Geschrieben wird ``docs/etiketten-daten.typ``; das PDF baut Typst::
 from __future__ import annotations
 
 import json
-import math
 from pathlib import Path
 
-from build_model import (
-    AUFLAGE_ABSTAND,
-    AUFLAGE_HINTEN,
-    AUFLAGE_VORN,
-    KLOTZ,
-    fussversatz,
-    rahmen_kennzahlen,
-)
+from build_model import rahmen_daten
 from make_kundenunterlagen import frames, parts_for
-from variante import ausgabe_docs
+from variante import anzeige_name, ausgabe_docs
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ausgabe_docs() / "etiketten-daten.typ"
@@ -40,16 +32,12 @@ def saegeblattwinkel(key: str) -> int:
     """Sägeblattneigung am Fußende, gerundet wie in der Bauanleitung.
 
     Die Neigung des Rahmens gegen die Senkrechte ist zugleich der Winkel, um
-    den das Sägeblatt für die Fußgehrung geschwenkt wird: vorn 24°, hinten 22°.
+    den das Sägeblatt für die Fußgehrung geschwenkt wird.
     """
-    e = fussversatz()
-    if key == "A":
-        theta, *_ = rahmen_kennzahlen(
-            AUFLAGE_ABSTAND, AUFLAGE_HINTEN, -e, 0.0)
-    else:
-        theta, *_ = rahmen_kennzahlen(
-            0.0, AUFLAGE_VORN, AUFLAGE_ABSTAND + e, KLOTZ)
-    return round(abs(math.degrees(theta)))
+    for frame in rahmen_daten():
+        if frame["key"] == key:
+            return frame["saegeblatt_deg"]
+    raise ValueError(f"Unbekannter Rahmen: {key!r}")
 
 
 def label(frame: dict, teil: str, laenge: str, querschnitt: str,
@@ -63,6 +51,7 @@ def label(frame: dict, teil: str, laenge: str, querschnitt: str,
         "querschnitt": querschnitt,
         "hinweis": hinweis,
         "benchup": benchup,
+        "variante": anzeige_name(),
     }
 
 
@@ -124,7 +113,8 @@ def write_data(entries: list[dict]) -> None:
             f"    laenge: {typst_string(entry['laenge'])},",
             f"    querschnitt: {typst_string(entry['querschnitt'])},",
             f"    hinweis: {typst_string(entry['hinweis'])},",
-            f"    benchup: {typst_string(entry['benchup'])},",
+            f"    benchup: {typst_string(entry['benchup'])},\n",
+            f"    variante: {typst_string(entry['variante'])},\n",
             "  ),",
         ])
     lines.extend([")", ""])

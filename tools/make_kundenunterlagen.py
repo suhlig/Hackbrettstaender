@@ -26,9 +26,6 @@ import sys
 from pathlib import Path
 
 from build_model import (
-    AUFLAGE_ABSTAND,
-    AUFLAGE_HINTEN,
-    AUFLAGE_VORN,
     DOMINO_ANZAHL,
     DOMINO_BREITE,
     DOMINO_DICKE,
@@ -48,14 +45,10 @@ from build_model import (
     ROH_STAERKE,
     STOCK_LANG,
     STOLLEN_ANZAHL,
-    fussversatz,
     massdaten,
     rahmen_daten,
-    rahmen_kennzahlen,
-    schnittpunkt,
-    vordere_riegel_hoehe,
 )
-from variante import ausgabe_docs, bup_datei
+from variante import anzeige_name, ausgabe_docs, bup_datei
 from din_zeichnung import (
     BORDER,
     DASH_HIDDEN,
@@ -389,12 +382,11 @@ def render_frame(frame: dict, path: Path) -> None:
         sheet.line((X(cx), Y(cy - arm)), (X(cx), Y(cy + arm)), width=THIN)
 
     # --- Maßlinien (schmale Volllinien, 45°-Schrägstrich) -------------------
-    # Gesamtbreite oben
+    # Gesamtbreite oben (außen) und Kettenmaß Holm/Riegel/Holm direkt darunter
     sheet.dim_h((X(0), Y(H)), (X(W), Y(H)), oy - 10.0, str(W), h=H_DIM)
-    # Kettenmaß unten: Holm, lichte Weite (Riegel), Holm
     sheet.dim_chain_h(
-        [(X(0), Y(0)), (X(board), Y(0)), (X(W - board), Y(0)), (X(W), Y(0))],
-        Y(0) + 10.0,
+        [(X(0), Y(H)), (X(board), Y(H)), (X(W - board), Y(H)), (X(W), Y(H))],
+        oy - 4.5,
         [str(board), str(W - 2 * board), str(board)],
         h=H_DIM,
     )
@@ -456,9 +448,11 @@ def render_frame(frame: dict, path: Path) -> None:
         sheet.text(nx, ny + i * 4.2, line, h=H_NOTE, anchor="start")
 
     # --- Schriftfeld --------------------------------------------------------
+    anzeige = anzeige_name()
+    titel = f"{frame['titel']} – {anzeige}" if anzeige else frame["titel"]
     sheet.title_block(
         150.0 - BORDER - 85.0, 238.0 - BORDER - 24.0, 85.0, 24.0,
-        title=frame["titel"], number=f"HBS-0{1 if frame['key'] == 'A' else 2}",
+        title=titel, number=f"HBS-0{1 if frame['key'] == 'A' else 2}",
         scale="1:5", material=f"Buche {board} × {int(round(MATERIAL_STAERKE))} mm",
     )
 

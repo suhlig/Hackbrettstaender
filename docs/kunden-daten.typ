@@ -110,7 +110,7 @@
   (
     posten: "Bolzen",
     produkt: "Gewindestange VZ",
-    menge: "2 × 110 mm",
+    menge: "2 × 105 mm",
     kosten: "0,46 €",
   ),
   (
@@ -135,7 +135,7 @@
 
 #let stunden_bisher = "11,5"
 #let stunden_fertigung = "8"
-#let modell_arbeit = "1,2 h"
+#let modell_arbeit = "1 h"
 #let modell_trocknung = "24 h"
-#let modell_detail = "40 min Dominos, 28 min Schleifen, 3,5 min Öl"
+#let modell_detail = "40 min Dominos, 19 min Schleifen, 3,5 min Öl"
 #let modell_fertig = "10"

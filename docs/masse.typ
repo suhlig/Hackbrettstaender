@@ -1,6 +1,8 @@
 // Erzeugt von tools/make_masse.py aus tools/build_model.py – nicht von Hand ändern.
 
 #let masse = (
+  variante: "",
+  variante_titel: "Hackbrettständer",
   stellmass_b: "484",
   stellmass_t: "369",
   stellmass_h: "803",
@@ -26,7 +28,7 @@
   loch_dm: "8,5",
   spalt: "2",
   bohrlaenge: "82",
-  bolzen_len: "110",
+  bolzen_len: "105",
   scheibe_kunststoff_d: "17",
   scheibe_aussen_d: "25",
   scheibe_bohrung: "8,4",

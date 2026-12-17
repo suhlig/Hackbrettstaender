@@ -50,7 +50,7 @@ Die beiden Bolzen werden einmal über die Stoppmuttern eingestellt; beim Falten 
 
 | Teil | Größe | Stück je Ständer |
 |---|---|---|
-| Gewindestange, auf 110 mm gekürzt | M8, verzinkt | 2 |
+| Gewindestange, auf 105 mm gekürzt | M8, verzinkt | 2 |
 | Kunststoffscheibe in den 2-mm-Spalt | 17 × 8,4 mm | 2 |
 | Unterlegscheibe außen | 25 × 8,4 mm | 4 |
 | Stoppmutter | M8, DIN 985 | 4 |
@@ -76,21 +76,21 @@ Alle Maße rechnet `tools/build_model.py` aus den Konstanten oben im Skript und 
 
 ## Varianten
 
-Eine zweite Ausführung mit geänderten Maßen entsteht als Delta-Datei `varianten/<name>.toml`; sie nennt nur die abweichenden Kennzahlen aus `tools/build_model.py`, alles andere und alle gekoppelten Maße folgen daraus. Die erste, bereits gebaute Ausführung steht als `varianten/erste.toml`; ihre Kennzahlen entsprechen den Standardwerten. Format und Regeln: [Entscheidung 0031](docs/entscheidungen/0031-varianten-als-delta-dateien.md).
+Eine weitere Ausführung entsteht als Delta-Datei `varianten/<name>.toml`; sie nennt nur die abweichenden Kennzahlen aus `tools/build_model.py`, alles andere und alle gekoppelten Maße folgen daraus. Variante 1 steht als `varianten/1.toml`; ihre Kennzahlen entsprechen den Standardwerten. Variante 2 (`varianten/2.toml`) verwendet die Konstruktionsart `"rahmen"`: Rahmenbreiten und die Kettenmaße Fußmitte→Lochmitte→Oberkante sind vorgegeben; Winkel, Auflagenhöhen, Auflagenabstand und Zuschnitt werden daraus berechnet, der Öffnungswinkel bleibt variabel und wird über die Kette eingestellt. Format und Regeln: [Entscheidung 0031](docs/entscheidungen/0031-varianten-als-delta-dateien.md) und [Entscheidung 0032](docs/entscheidungen/0032-konstruktionsarten-auflagen-oder-rahmen.md).
 
 ```toml
-# varianten/klein.toml
+# varianten/3.toml
 AUFLAGE_VORN = 700.0
 STAND_BREITE = 470.0
 ```
 
 ```sh
-make VARIANTE=klein          # oder: make variante NAME=klein
-make check VARIANTE=klein
-make clean VARIANTE=klein
+make VARIANTE=3              # oder: make variante NAME=3
+make check VARIANTE=3
+make clean VARIANTE=3
 ```
 
-Die Variante landet vollständig unter `varianten/klein/` mit `hackbrettstaender.bup`, Rezept und `docs/`; der Standard-Build mit `make` bleibt unverändert. Die Typst-Quellen und Vorlagen werden aus `docs/` in den Variantenordner kopiert und bleiben dieselbe Quelle. Unbekannte Kennzahlen, falsche Typen und nicht positive Werte brechen ab; `RAHMEN_VORN_BREITE` ist abgeleitet und folgt aus `STAND_BREITE`.
+Die Variante landet vollständig unter `varianten/<name>/` (also etwa `varianten/1/` oder `varianten/2/`) mit `hackbrettstaender.bup`, Rezept und `docs/`; der Standard-Build mit `make` bleibt unverändert. Die Typst-Quellen und Vorlagen werden aus `docs/` in den Variantenordner kopiert und bleiben dieselbe Quelle. Unbekannte Kennzahlen, falsche Typen und nicht positive Werte brechen ab; `RAHMEN_VORN_BREITE` ist abgeleitet und folgt aus `STAND_BREITE`.
 
 ## Dateien
 
@@ -100,8 +100,8 @@ Die Variante landet vollständig unter `varianten/klein/` mit `hackbrettstaender
 | `tools/add_dominoes.py`, `tools/set_display.py`, `tools/set_finish.py` | Nachbereitung nach dem Neuaufbau: Dominos, Anzeige, Oberfläche |
 | `tools/variante.py`, `varianten/<name>.toml` | Variantenwahl, Delta-Dateien und Ausgabepfade |
 | `Makefile`, `.github/workflows/assets.yml` | Build mit Abhängigkeiten; CI-Assets und Release-Anhang |
-| `docs/iso.png`, `docs/seite.png`, `docs/front.png`, `docs/fussgehrung.png`, `docs/kantenrundung.png` | Ansichten und schematische Figuren |
-| `docs/seite.svg` | Seitenansicht nach DIN 919-1 (Maßstab 1:5), Abbildung 6 der Bauanleitung |
+| `docs/iso.png`, `docs/seite.png`, `docs/front.png`, `docs/fussgehrung.png` | Ansichten und schematische Figuren |
+| `docs/seite.svg` | Seitenansicht nach DIN 919-1 (Maßstab 1:5), Abbildung 5 der Bauanleitung |
 | `docs/buche-textur.jpg` | Holzton-Vorlage |
 | `docs/regalstollen-bauhaus.{md,csv}`, `docs/regalstollen-verfuegbarkeit.csv` | Holzpreise, Gewichte und Bestand (generiert) |
 | `docs/beschlaege-bauhaus.{md,csv}`, `docs/beschlaege-verfuegbarkeit.csv` | Beschlagsdaten und Bestand (generiert) |
@@ -113,7 +113,7 @@ Die Variante landet vollständig unter `varianten/klein/` mit `hackbrettstaender
 | `docs/etiketten.{pdf,typ}`, `docs/etiketten-legende.{pdf,typ}`, `docs/etiketten-daten.typ` | Etiketten, Legende und Daten |
 | `docs/vorlagen/briefkopf.typ`, `docs/vorlagen/etikett.typ` | gemeinsame Kopf-/Fußzeile und Etikettenlayout |
 | `tools/din_zeichnung.py`, `tools/make_seitenansicht.py`, `tools/make_masse.py` | DIN-Zeichnungsbausteine, Seitenansicht und Maßdaten aus `tools/build_model.py` |
-| `tools/make_etiketten.py`, `tools/make_kundenunterlagen.py`, `tools/make_aufriss.py`, `tools/make_fussgehrung.py`, `tools/make_kantenrundung.py`, `tools/refresh_bauhaus.py` | Generatoren für Daten, Zeichnungen und Figuren |
+| `tools/make_etiketten.py`, `tools/make_kundenunterlagen.py`, `tools/make_aufriss.py`, `tools/make_fussgehrung.py`, `tools/refresh_bauhaus.py` | Generatoren für Daten, Zeichnungen und Figuren |
 
 ## Befehle
 
@@ -135,14 +135,14 @@ Alles auf einmal baut das `Makefile`; es erzeugt nur, was sich geändert hat:
 
 ```sh
 make            # .bup, die drei Ansichten, das PDF, die Kundenunterlagen, die Einkaufsliste und die Etiketten
-make VARIANTE=klein  # dasselbe für varianten/klein.toml unter varianten/klein/
+make VARIANTE=1  # dasselbe für varianten/1.toml unter varianten/1/
 make check      # check_model auf dem gebauten Modell
 make kunden     # Rahmenzeichnungen, Stückliste und Materialkosten neu
 make aufriss    # 1:1-Aufriss als A4-Kacheln neu
 make einkauf    # Einkaufsliste für den Baumarkt neu
 make etiketten  # Werkstatt-Etiketten und die Legende bauen
 make etiketten-drucken  # Etiketten ohne Skalierung an den Thermoking schicken
-make dist       # alle fertigen Dateien in dist/ sammeln (der Anhang eines Releases)
+make dist       # alle fertigen Dateien in dist/ sammeln, dazu je Variante ein ZIP
 make refresh    # Holz- und Beschlagslisten online neu holen
 make clean      # erzeugte Dateien löschen (alles aus den Quellen neu baubar)
 ```
@@ -162,7 +162,7 @@ python3 tools/set_finish.py hackbrettstaender.bup
 
 `hackbrettstaender.bup` ist ein Build-Produkt aus `build.bup.jsonl` und den Skripten; `make` baut und überschreibt sie, App-Zustand geht dabei verloren. Details: [Entscheidung 0019](docs/entscheidungen/0019-bup-ist-build-produkt.md).
 
-`make dist` sammelt die fertigen Dateien in `dist/`; `.github/workflows/assets.yml` baut dieselbe Sammlung und hängt sie an Releases. Details: [Entscheidung 0027](docs/entscheidungen/0027-reproduzierbare-assets-und-releases.md).
+`make dist` sammelt die fertigen Standarddateien in `dist/` und baut für jede Datei `varianten/*.toml` zusätzlich ein eigenes Archiv `dist/hackbrettstaender-<name>.zip`. `.github/workflows/assets.yml` baut dieselbe Sammlung, prüft alle Modelle und hängt sie an Releases. Details: [Entscheidung 0027](docs/entscheidungen/0027-reproduzierbare-assets-und-releases.md) und [Entscheidung 0032](docs/entscheidungen/0032-konstruktionsarten-auflagen-oder-rahmen.md).
 
 ## Annahmen und offene Punkte
 

@@ -15,7 +15,7 @@ Die App-Preise sind Geräte-Einstellungen, keine Projektdaten. `get_estimate` (C
 - **Leim:** beide Rahmen auswählen → Tools → Glue Selected Contact Surfaces. Das Leimwerkzeug gibt es nur in der App, nicht im CLI/MCP.
 - **Zuschnitt:** Das Panel rechnet 2 Stollen (11,20 €); der tatsächliche Zuschnitt braucht drei Stollen (16,80 €), wobei vom dritten rund 2 m übrig bleiben (Entscheidung 0030). Die Gehrungszugabe, das Putzen und die Sägekerben sind nicht im Modell, was als #41 nachverfolgt wird.
 
-Mit dem eingerichteten Materialkatalog zeigt das Panel **11,20 € (partial)** für zwei Stollen, **1 h 12 min** Arbeit und **24 h 0 min** Trocknung (acht Dominos, Schleifen 120/180/240, eine Ölschicht). „partial“ heißt, dass Beschläge und Verbrauchsmaterial nicht im Modell stehen. Die Kundenkalkulation nutzt die belegten Bauhaus-Preise und rechnet drei Stollen, damit sie den tatsächlichen Bedarf abbildet.
+Mit dem eingerichteten Materialkatalog zeigt das Panel **11,20 € (partial)** für zwei Stollen, **1 h 12 min** Arbeit und **24 h 0 min** Trocknung (acht Dominos, Schleifen 180/240, eine Ölschicht). „partial“ heißt, dass Beschläge und Verbrauchsmaterial nicht im Modell stehen. Die Kundenkalkulation nutzt die belegten Bauhaus-Preise und rechnet drei Stollen, damit sie den tatsächlichen Bedarf abbildet.
 
 `tools/set_finish.py` ist der einzige Teil davon, der im Build steckt. Materialzuordnung und Leim sind App-Änderungen und überleben `make` nicht; für das Kundendokument sind sie nicht nötig.
 

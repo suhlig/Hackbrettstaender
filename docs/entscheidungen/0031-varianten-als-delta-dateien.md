@@ -8,10 +8,10 @@ Es soll eine zweite Ausführung des Ständers mit leicht geänderten Maßen ents
 
 ## Entscheidung
 
-Eine Variante ist eine TOML-Datei unter `varianten/<name>.toml` und nennt nur die Kennzahlen, die von den Standardwerten in `tools/build_model.py` abweichen. Die erste, bereits gebaute Ausführung ist als `varianten/erste.toml` festgehalten; ihre Kennzahlen entsprechen den Standardwerten, und ein Build mit dieser Variante ergibt denselben Stand.
+Eine Variante ist eine TOML-Datei unter `varianten/<name>.toml` und nennt nur die Kennzahlen, die von den Standardwerten in `tools/build_model.py` abweichen. Variante 1 ist als `varianten/1.toml` festgehalten; ihre Kennzahlen entsprechen den Standardwerten, und ein Build mit dieser Variante ergibt denselben Stand. Variante 2 (`varianten/2.toml`) nutzt die Konstruktionsart `"rahmen"` nach Entscheidung 0032.
 
 ```toml
-# varianten/klein.toml
+# varianten/3.toml
 AUFLAGE_VORN = 700.0
 STAND_BREITE = 470.0
 ```

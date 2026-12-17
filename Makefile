@@ -4,7 +4,7 @@
 #   make            alles: .bup, drei Ansichten, PDF, Kundenunterlagen, Einkaufsliste, Etiketten
 #   make VARIANTE=<name>  dieselben Produkte für varianten/<name>.toml in varianten/<name>/
 #   make variante NAME=<name>  dasselbe, als eigenes Ziel
-#   make dist       dieselben Dateien gesammelt in dist/ (das hängt der Release an)
+#   make dist       Standarddateien sammeln und für jede Variante ein ZIP in dist/ bauen
 #   make check      Modell prüfen (check_model)
 #   make kunden     Rahmenzeichnungen, Stückliste und Materialkosten neu bauen
 #   make aufriss    1:1-Aufriss für die Werkstatt als A4-Kacheln (PDF) neu bauen
@@ -16,6 +16,7 @@
 .DEFAULT_GOAL := all
 
 VARIANTE := $(strip $(VARIANTE))
+VARIANTEN := $(sort $(basename $(notdir $(wildcard varianten/*.toml))))
 VDIR    := varianten/$(VARIANTE)
 BUP     := hackbrettstaender.bup
 RECIPE  := build.bup.jsonl
@@ -40,7 +41,6 @@ SEITE   := $(DOCS)/seite.png
 SEITE_SVG := $(DOCS)/seite.svg
 VIEWS   := $(ISO) $(FRONT) $(SEITE)
 FIG     := $(DOCS)/fussgehrung.png
-KANTEN  := $(DOCS)/kantenrundung.png
 PDF     := $(DOCS)/bauanleitung.pdf
 KUNDENDATEN := $(DOCS)/kunden-daten.typ
 MASSE   := $(DOCS)/masse.typ
@@ -54,7 +54,7 @@ ETIKETTEN := $(DOCS)/etiketten.pdf
 ETIKETTEN_DATEN := $(DOCS)/etiketten-daten.typ
 LEGENDE := $(DOCS)/etiketten-legende.pdf
 # Was ein Release als Anhang bekommt: fertige Dokumente, Bilder und das Projekt
-ASSETS  := $(BUP) $(VIEWS) $(FIG) $(KANTEN) $(PDF) $(RAHMEN_A) $(RAHMEN_B) $(SEITE_SVG) $(KUNDE) $(AUFRISS) $(EINKAUF) $(ETIKETTEN) $(LEGENDE)
+ASSETS  := $(BUP) $(VIEWS) $(FIG) $(PDF) $(RAHMEN_A) $(RAHMEN_B) $(SEITE_SVG) $(KUNDE) $(AUFRISS) $(EINKAUF) $(ETIKETTEN) $(LEGENDE)
 # Muss zu den Maßen oben in docs/vorlagen/etikett.typ passen
 ETIKETT_SEITE := 57.86x64.21mm
 
@@ -72,9 +72,9 @@ $(patsubst docs/%,$(DOCS)/%,$(TYPST_VORLAGEN)): $(DOCS)/%: docs/%
 	cp $< $@
 endif
 
-.PHONY: all check kunden aufriss einkauf etiketten etiketten-drucken refresh clean dist variante
+.PHONY: all check kunden aufriss einkauf etiketten etiketten-drucken refresh clean dist dist-varianten variante
 
-all: $(BUP) $(VIEWS) $(FIG) $(KANTEN) $(PDF) $(KUNDE) $(AUFRISS) $(EINKAUF) $(ETIKETTEN) $(LEGENDE)
+all: $(BUP) $(VIEWS) $(FIG) $(PDF) $(KUNDE) $(AUFRISS) $(EINKAUF) $(ETIKETTEN) $(LEGENDE)
 
 variante:
 	@test -n "$(NAME)" || { echo "Aufruf: make variante NAME=<name>  (erwartet varianten/<name>.toml)"; exit 1; }
@@ -114,12 +114,7 @@ $(FIG): tools/make_fussgehrung.py tools/build_model.py tools/variante.py $(VARIA
 	@mkdir -p $(dir $@)
 	python3 tools/make_fussgehrung.py $@
 
-# Kantenrundung R3 und Eckennacharbeit
-$(KANTEN): tools/make_kantenrundung.py tools/build_model.py tools/variante.py $(VARIANTE_DATEI)
-	@mkdir -p $(dir $@)
-	python3 tools/make_kantenrundung.py $@
-
-# DIN-gerechte Seitenansicht (Abbildung 6) aus den Modellkennzahlen
+# DIN-gerechte Seitenansicht (Abbildung 5) aus den Modellkennzahlen
 $(SEITE_SVG): tools/make_seitenansicht.py tools/din_zeichnung.py tools/build_model.py tools/variante.py $(VARIANTE_DATEI)
 	@mkdir -p $(dir $@)
 	python3 tools/make_seitenansicht.py
@@ -130,7 +125,7 @@ $(MASSE): tools/make_masse.py tools/build_model.py tools/variante.py $(VARIANTE_
 	python3 tools/make_masse.py
 
 # PDF aus der Typst-Quelle und genau den Bildern, die sie einbindet
-$(PDF): $(DOCS)/bauanleitung.typ $(DOCS)/vorlagen/briefkopf.typ $(ISO) $(FIG) $(KANTEN) $(RAHMEN_A) $(RAHMEN_B) $(SEITE_SVG) $(MASSE)
+$(PDF): $(DOCS)/bauanleitung.typ $(DOCS)/vorlagen/briefkopf.typ $(ISO) $(FIG) $(RAHMEN_A) $(RAHMEN_B) $(SEITE_SVG) $(MASSE)
 	@mkdir -p $(dir $@)
 	typst compile $(DOCS)/bauanleitung.typ $@
 
@@ -193,18 +188,39 @@ etiketten-drucken: $(ETIKETTEN)
 refresh:
 	python3 tools/refresh_bauhaus.py --refresh
 
-# Alles Fertige an einem Ort, flach und ohne Zwischendateien
-# (Typst-Daten, Rezept). Das ist der Anhang eines Releases.
+# Alles Fertige an einem Ort, flach und ohne Zwischendateien (Typst-Daten,
+# Rezept). Ohne VARIANTE kommen zusätzlich für jede varianten/*.toml die
+# fertigen Dateien als hackbrettstaender-<name>.zip in dist/. Das ist der
+# Anhang eines Releases.
+ifeq ($(VARIANTE),)
 dist: $(ASSETS)
 	rm -rf $(DIST)
 	mkdir -p $(DIST)
 	cp $(ASSETS) $(DIST)/
+	@$(MAKE) --no-print-directory dist-varianten
+else
+dist: $(ASSETS)
+	rm -rf $(DIST)
+	mkdir -p $(DIST)
+	cp $(ASSETS) $(DIST)/
+endif
+
+dist-varianten:
+	@mkdir -p $(DIST)
+	@for v in $(VARIANTEN); do \
+		echo "Variante $$v: Assets bauen"; \
+		$(MAKE) --no-print-directory VARIANTE=$$v dist || exit 1; \
+		zip="$(CURDIR)/$(DIST)/hackbrettstaender-$$v.zip"; \
+		rm -f "$$zip"; \
+		(cd "varianten/$$v/dist" && python3 -m zipfile -c "$$zip" *) || exit 1; \
+	done
 
 ifeq ($(VARIANTE),)
 clean:
-	rm -f $(RECIPE) $(BUP) $(VIEWS) $(FIG) $(KANTEN) $(PDF) $(KUNDENDATEN) $(MASSE) $(RAHMEN_A) $(RAHMEN_B) $(SEITE_SVG) $(KUNDE) $(AUFRISS) $(AUFRISS_TYP) $(EINKAUF) $(ETIKETTEN) $(ETIKETTEN_DATEN) $(LEGENDE) $(KUNDEN_STAMP)
+	rm -f $(RECIPE) $(BUP) $(VIEWS) $(FIG) $(PDF) $(KUNDENDATEN) $(MASSE) $(RAHMEN_A) $(RAHMEN_B) $(SEITE_SVG) $(KUNDE) $(AUFRISS) $(AUFRISS_TYP) $(EINKAUF) $(ETIKETTEN) $(ETIKETTEN_DATEN) $(LEGENDE) $(KUNDEN_STAMP)
 	rm -rf $(DOCS)/aufriss-kacheln
 	rm -rf $(DIST)
+	rm -rf varianten/*/
 else
 clean:
 	rm -rf $(VDIR)

@@ -54,6 +54,7 @@ PASS = "#1B7F5A"
 # --- Geometrie aus tools/build_model.py (Modell-Koordinaten, mm, v nach oben)
 SEITEN = seitenansicht_daten()
 MASSE = massdaten()
+DOKUMENT_TITEL = MASSE.get("variante_titel", "Hackbrettständer")
 
 
 def _bild(p) -> tuple[float, float]:
@@ -373,7 +374,7 @@ class Tile:
         # Kopfzeile
         self.top.append(
             f'<text x="9" y="12.6" font-family="IBM Plex Sans" font-size="3.4" '
-            f'font-weight="700" fill="{INK}">Hackbrettständer · Aufriss 1:1 · Seitenansicht X-Bock</text>'
+            f'font-weight="700" fill="{INK}">{DOKUMENT_TITEL} · Aufriss 1:1 · Seitenansicht X-Bock</text>'
             f'<text x="9" y="17.2" font-family="IBM Plex Sans" font-size="2.15" '
             f'fill="{GREY}">Maße in mm · Rahmen A hinten {MASSE["rahmen_a_b"]} × {MASSE["rahmen_a_h"]} · '
             f'Rahmen B vorn {MASSE["rahmen_b_b"]} × {MASSE["rahmen_b_h"]} · '
@@ -474,14 +475,16 @@ def overview_svg() -> str:
     parts.append(f'<rect x="0" y="0" width="{A4_W}" height="{A4_H}" fill="#ffffff"/>')
     # Kopf
     parts.append(
-        f'<text x="14" y="22" font-family="IBM Plex Sans" font-size="7" font-weight="700" fill="{INK}">'
-        f'Hackbrettständer — Aufriss 1:1 für die Werkstatt</text>'
-        f'<text x="14" y="29.5" font-family="IBM Plex Sans" font-size="3.1" fill="{GREY}">'
+        f'<text x="14" y="20" font-family="IBM Plex Sans" font-size="7" font-weight="700" fill="{INK}">'
+        f'{DOKUMENT_TITEL}</text>'
+        f'<text x="14" y="26.2" font-family="IBM Plex Sans" font-size="4.2" font-weight="700" fill="{INK}">'
+        f'Aufriss 1:1 für die Werkstatt</text>'
+        f'<text x="14" y="31.6" font-family="IBM Plex Sans" font-size="3.1" fill="{GREY}">'
         f'Seitenansicht (X-Bock) · 16 A4-Kacheln (4 × 4) · Überlappung 16 mm · Blatt 0: Übersicht, nicht Teil des 1:1-Risses</text>'
-        f'<line x1="14" y1="33.5" x2="192" y2="33.5" stroke="#bbbbbb" stroke-width="0.3"/>'
+        f'<line x1="14" y1="34.5" x2="192" y2="34.5" stroke="#bbbbbb" stroke-width="0.3"/>'
     )
     # Kachelplan 4x4
-    left, top, cw, ch, gap = 14.0, 42.0, 24.0, 16.0, 2.0
+    left, top, cw, ch, gap = 14.0, 46.0, 24.0, 16.0, 2.0
     parts.append(f'<text x="{left}" y="{top - 4}" font-family="IBM Plex Sans" font-size="3.6" '
                  f'font-weight="700" fill="{INK}">Kachelplan (Reihen von oben, Spalten von links)</text>')
     for r in range(ROWS):
@@ -498,7 +501,7 @@ def overview_svg() -> str:
             )
     # Anleitung rechts
     tx = 128.0
-    ty = 38.5
+    ty = 42.0
     steps = [
         ("Drucken", "Alle 16 Kachelseiten auf A4 mit 100 % / „Tatsächliche Größe“ drucken. Kein „Fit to page“, keine Randeinstellung „Anpassen“."),
         ("Kontrollmaß", "Auf jeder Seite rechts die 200-mm-Strecke mit dem Lineal prüfen. Misst sie nicht genau 200 mm, den Drucker auf 100 % stellen."),
@@ -633,7 +636,7 @@ def main() -> None:
 
     lines = [
         "// Erzeugt von tools/make_aufriss.py – nicht von Hand ändern.",
-        '#set document(title: "Hackbrettständer – Aufriss 1:1 (A4-Kacheln)")',
+        f'#set document(title: "{DOKUMENT_TITEL} – Aufriss 1:1 (A4-Kacheln)")',
         "#set page(width: 210mm, height: 297mm, margin: 0pt)",
     ]
     for i, name in enumerate(images):

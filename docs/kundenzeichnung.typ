@@ -1,7 +1,7 @@
-#set document(title: "Hackbrettständer – Zeichnung, Stückliste und Materialkosten")
-#import "vorlagen/briefkopf.typ": geschaeftsbogen
 #import "masse.typ": masse
-#show: geschaeftsbogen.with(titel: "Hackbrettständer – Zeichnung, Stückliste und Materialkosten")
+#set document(title: masse.variante_titel + " – Zeichnung, Stückliste und Materialkosten")
+#import "vorlagen/briefkopf.typ": geschaeftsbogen
+#show: geschaeftsbogen.with(titel: masse.variante_titel + " – Zeichnung, Stückliste und Materialkosten")
 #set par(leading: 0.62em, spacing: 1.05em)
 #set heading(numbering: "1.")
 
@@ -25,7 +25,7 @@
 #let rahmen_b = rahmen.at(1)
 
 #align(center)[
-  #text(size: 22pt, weight: "bold")[Hackbrettständer]
+  #text(size: 22pt, weight: "bold")[#(masse.variante_titel)]
   #v(0.2em)
   #text(size: 13pt)[Zeichnung, Stückliste und Materialkosten]
 ]
@@ -55,7 +55,7 @@ Die bemaßten Zeichnungen von der Seitenansicht und den beiden Rahmen stehen am 
   [Kreuzung], [#(masse.kreuzung) mm über dem Boden, 2 × Gewindestange M8],
   [Ecken], [#(masse.domino_anzahl) × Domino #(masse.domino_dicke) × #(masse.domino_len) mm, je #(masse.domino_einbind) mm in beiden Teilen],
   [Untere Streben], [Rahmen A UK #rahmen_a.riegel_uk mm, Rahmen B UK #rahmen_b.riegel_uk mm über dem Fuß (Rahmen A im Ständer #(masse.riegel_a_licht) mm über dem Boden)],
-  [Oberfläche], [geschliffen 120/180/240, 1× Holzöl (matt)],
+  [Oberfläche], [geschliffen 180/240, 1× Holzöl (matt)],
   [Kanten], [Nach dem Verleimen #(masse.kanten_r_text) gerundet; #(masse.kreuzung_scharf) mm um die Kreuzung und die Gehrungsflächen der Füße scharf, dort abkleben],
 )
 
@@ -65,13 +65,9 @@ Die bemaßten Zeichnungen von der Seitenansicht und den beiden Rahmen stehen am 
   Die Einzelposten ergeben #kosten_exakt. Die Summe ist auf die nächsten #kosten_rundung aufgerundet. Darin sind #kosten_belegt belegte Preise für Holz und Beschläge (Stand #preisstand) und eine Pauschale für Werkstattverbrauch enthalten. Die Arbeitszeit wird ausgewiesen, aber nicht in Geld umgerechnet.
 ]
 
-#pagebreak()
-
 = Rahmen A (hinten)
 
 Rahmen A ist #rahmen_a.breite mm breit und #rahmen_a.hoehe mm hoch. Die Holme laufen vom Fuß bis unter die obere Traverse und sind #(masse.holm_a) mm lang; die untere Strebe sitzt #rahmen_a.riegel_uk mm über dem Fuß und damit im aufgestellten Ständer #(masse.riegel_a_licht) mm über dem Boden (Rahmen A steht unten vorn, die Füße haben darunter Platz); sie ist #(masse.riegel_a_len) mm lang und #(masse.breite) mm hoch. Die obere Traverse läuft über die volle Rahmenbreite.
-
-#pagebreak()
 
 = Rahmen B (vorn)
 
@@ -79,10 +75,8 @@ Rahmen B ist #rahmen_b.breite mm breit und #rahmen_b.hoehe mm hoch. Die Holme si
 
 #v(0.8em)
 #hinweis[
-  *Gemeinsame Angaben.* Alle Teile sind #(masse.breite) × #(masse.staerke) mm, aus #(masse.rohbreite) × #(masse.rohstaerke) mm gehobelt. #(masse.domino_anzahl) Dominos #(masse.domino_dicke) × #(masse.domino_len) mm, je #(masse.domino_einbind) mm in beiden Teilen: an den oberen Ecken #(masse.domino_einbind) mm vom Traversenende, unten #(masse.domino_einbind) mm über der Riegelunterkante (Rahmen A also #(masse.riegel_a_domino) mm, Rahmen B #(masse.riegel_b_domino) mm über dem Fuß). Die unteren Holmenden werden auf Gehrung geschnitten (A #(masse.saege_a)°, B #(masse.saege_b)°); die Zeichnung zeigt die Fertigmaße bis zur kurzen Gehrungsseite. Oberfläche: geschliffen 120/180/240, einmal Holzöl (matt). Die Kanten werden nach dem Verleimen mit #(masse.kanten_r_text) gerundet, auch über die Stoßfugen; #(masse.kreuzung_scharf) mm um die Kreuzung und die Gehrungsflächen der Füße bleiben scharf (abkleben bzw. nur entgraten).
+  *Gemeinsame Angaben.* Alle Teile sind #(masse.breite) × #(masse.staerke) mm, aus #(masse.rohbreite) × #(masse.rohstaerke) mm gehobelt. #(masse.domino_anzahl) Dominos #(masse.domino_dicke) × #(masse.domino_len) mm, je #(masse.domino_einbind) mm in beiden Teilen: an den oberen Ecken #(masse.domino_einbind) mm vom Traversenende, unten #(masse.domino_einbind) mm über der Riegelunterkante (Rahmen A also #(masse.riegel_a_domino) mm, Rahmen B #(masse.riegel_b_domino) mm über dem Fuß). Die unteren Holmenden werden auf Gehrung geschnitten (A #(masse.saege_a)°, B #(masse.saege_b)°); die Zeichnung zeigt die Fertigmaße bis zur kurzen Gehrungsseite. Oberfläche: geschliffen 180/240, einmal Holzöl (matt). Die Kanten werden nach dem Verleimen mit #(masse.kanten_r_text) gerundet, auch über die Stoßfugen; #(masse.kreuzung_scharf) mm um die Kreuzung und die Gehrungsflächen der Füße bleiben scharf (abkleben bzw. nur entgraten).
 ]
-
-#pagebreak()
 
 = Stückliste
 
@@ -108,9 +102,9 @@ Zusammen zehn Holzteile aus #(masse.stollen_anzahl) Stollen à #(masse.stock_lan
   ..beschlaege.map(b => (b.posten, b.produkt, b.menge, b.kosten)).flatten(),
 )
 
-Dazu #(masse.domino_anzahl) Dominos #(masse.domino_dicke) × #(masse.domino_len) mm, eine Kette mit Haken sowie Leim, Hartöl und Schleifmittel; sie stecken in der Verbrauchspauschale. Die Gewindestange ist Meterware; für einen Ständer werden zwei Bolzen à #(masse.bolzen_len) mm abgelängt. Scheiben und Muttern kommen aus Gebinden; die Kosten sind anteilig aus den Gebinden gerechnet, inklusive Verschnitt.
-
-#pagebreak()
+#block(breakable: false)[
+  Dazu #(masse.domino_anzahl) Dominos #(masse.domino_dicke) × #(masse.domino_len) mm, eine Kette mit Haken sowie Leim, Hartöl und Schleifmittel; sie stecken in der Verbrauchspauschale. Die Gewindestange ist Meterware; für einen Ständer werden zwei Bolzen à #(masse.bolzen_len) mm abgelängt. Scheiben und Muttern kommen aus Gebinden; die Kosten sind anteilig aus den Gebinden gerechnet, inklusive Verschnitt.
+]
 
 = Materialkosten
 
