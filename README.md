@@ -101,7 +101,7 @@ Die Variante landet vollständig unter `varianten/<name>/` (also etwa `varianten
 | `tools/variante.py`, `varianten/<name>.toml` | Variantenwahl, Delta-Dateien und Ausgabepfade |
 | `Makefile`, `.github/workflows/assets.yml` | Build mit Abhängigkeiten; CI-Assets und Release-Anhang |
 | `docs/iso.png`, `docs/seite.png`, `docs/front.png`, `docs/fussgehrung.png` | Ansichten und schematische Figuren |
-| `docs/seite.svg` | Seitenansicht nach DIN 919-1 (Maßstab 1:5), Abbildung 5 der Bauanleitung |
+| `docs/seite.svg` | Seitenansicht nach DIN 919-1 (Maßstab 1:5), Zeichnung HBS-03 der Bauanleitung |
 | `docs/buche-textur.jpg` | Holzton-Vorlage |
 | `docs/regalstollen-bauhaus.{md,csv}`, `docs/regalstollen-verfuegbarkeit.csv` | Holzpreise, Gewichte und Bestand (generiert) |
 | `docs/beschlaege-bauhaus.{md,csv}`, `docs/beschlaege-verfuegbarkeit.csv` | Beschlagsdaten und Bestand (generiert) |

@@ -262,9 +262,6 @@ Die Zeichnungen folgen am Ende des Anhangs als eigene Blätter.
   numbering: none,
 )
 
-#pagebreak()
-#figure(
-  image("seite.svg", width: 150mm),
-  caption: [Abbildung 5: Der Ständer von der Seite, nach DIN 919-1 bemaßt (Maßstab 1:5): Kreuzung bei #(masse.kreuzung) mm, Auflagen #(masse.auflage_abstand) mm auseinander. Am Holm bleibt die Innenkante #(masse.kreuzung_scharf) mm um die Kreuzung scharf.],
-  numbering: none,
-)
+#page(width: 150mm, height: 238mm, margin: 0pt, header: none, footer: none, numbering: none)[
+  #image("seite.svg", width: 150mm, height: 238mm)
+]

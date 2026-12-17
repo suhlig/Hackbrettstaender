@@ -117,7 +117,7 @@ $(FIG): tools/make_fussgehrung.py tools/build_model.py tools/variante.py $(VARIA
 	@mkdir -p $(dir $@)
 	python3 tools/make_fussgehrung.py $@
 
-# DIN-gerechte Seitenansicht (Abbildung 5) aus den Modellkennzahlen
+# DIN-gerechte Seitenansicht (HBS-03) aus den Modellkennzahlen
 $(SEITE_SVG): tools/make_seitenansicht.py tools/din_zeichnung.py tools/build_model.py tools/variante.py $(VARIANTE_DATEI)
 	@mkdir -p $(dir $@)
 	python3 tools/make_seitenansicht.py
