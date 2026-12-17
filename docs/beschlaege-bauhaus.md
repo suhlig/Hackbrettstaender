@@ -56,6 +56,8 @@ Ohne Zahlen: Stoppmutter – dafür gibt der Markt keinen Bestand an, der Artike
 
 Die Gewindestange ist Meterware: 1 m ergibt neun Bolzen à 105 mm, genug für vier Ständer. Scheiben und Muttern gibt es nur im Gebinde, und davon braucht ein Ständer so wenig, dass ein zweiter oder dritter praktisch ohne Mehrkosten an Beschlägen dazukommt.
 
+Für den aktuellen Bau von zwei Ständern der Variante 2 sind die Beschläge bereits eingekauft: 4 Bolzen aus 1 m Gewindestange, 4 Kunststoffscheiben, 8 Unterlegscheiben, 8 Stoppmuttern, 2 Ketten, 2 Haken und 4 Ösenschrauben. Davon ist nichts nachzukaufen.
+
 Die Stoppmuttern sind A4, also Edelstahl. Beim Kürzen der Stange darauf achten, dass das Gewinde an der Stelle durchgeht, an der später die Mutter sitzt – bei einer Schlossschraube wäre genau das der Haken, denn dort beginnt das Gewinde erst hinter dem glatten Schaft.
 
 ## Hinweise

@@ -38,3 +38,4 @@ Jede Entscheidung folgt dem einfachen Schema **Status / Kontext / Entscheidung /
 | [0030](0030-zuschnitt-aus-drei-regalstollen.md) | Zuschnitt aus drei Regalstollen |
 | [0031](0031-varianten-als-delta-dateien.md) | Varianten als Delta-Dateien in TOML |
 | [0032](0032-konstruktionsarten-auflagen-oder-rahmen.md) | Konstruktionsarten: Auflagen oder Rahmenmaße und Lochmitte vorgeben |
+| [0033](0033-zuschnitt-fuer-zwei-stander-variante-2.md) | Zuschnitt für zwei Ständer der Variante 2 |

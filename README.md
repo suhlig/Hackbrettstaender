@@ -32,7 +32,9 @@ Die Bretter sind im Modell im warmen Buchenton RGB 208/168/150 eingefärbt; die 
 
 ## Zuschnitt
 
-Fertigmaße, gemessen an der kurzen Seite der Gehrung; geschnitten wird mit geneigtem Sägeblatt direkt auf dieses Maß. Winkel, Gehrungszugabe und Überdeckung im Modell: [Entscheidung 0005](docs/entscheidungen/0005-saegeblattwinkel-und-fussgehrung.md) und [Entscheidung 0017](docs/entscheidungen/0017-modell-ueberdeckungen-als-workaround.md). Aufteilung auf drei Stollen (rund 2 m Rest): [Entscheidung 0030](docs/entscheidungen/0030-zuschnitt-aus-drei-regalstollen.md).
+Fertigmaße, gemessen an der kurzen Seite der Gehrung; geschnitten wird mit geneigtem Sägeblatt direkt auf dieses Maß. Winkel, Gehrungszugabe und Überdeckung im Modell: [Entscheidung 0005](docs/entscheidungen/0005-saegeblattwinkel-und-fussgehrung.md) und [Entscheidung 0017](docs/entscheidungen/0017-modell-ueberdeckungen-als-workaround.md). Die Tabelle zeigt die Standardvariante (Variante 1); Aufteilung auf drei Stollen (rund 2 m Rest): [Entscheidung 0030](docs/entscheidungen/0030-zuschnitt-aus-drei-regalstollen.md).
+
+Für den aktuellen Bau von zwei Ständern der Variante 2 werden beide Sätze gemeinsam zugeschnitten: 4 neue Regalstollen plus der rund 2 m lange Rest aus Variante 1 ergeben 12 m für 10,42 m Rohzuschnitt (20 Holzteile). Selbst mit 20 mm Putz je Stollen und 5 mm Sägekerbe je Schnitt bleiben rund 1,38 m Reserve. Aufteilung und Rechnung: [Entscheidung 0033](docs/entscheidungen/0033-zuschnitt-fuer-zwei-stander-variante-2.md).
 
 | Teil | Länge | Stück |
 |---|---|---|

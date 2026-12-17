@@ -66,7 +66,7 @@ Ein faltbarer X-Bock für ein Hackbrett: zwei geschlossene Rahmen aus gehobeltem
 
 == Holz
 
-#(masse.stollen_anzahl) Regalstollen Buche, #(masse.stock_lang) × #(masse.rohbreite) × #(masse.rohstaerke) mm, zusammen 16,80 €. Vom letzten Stollen bleiben nach dem Zuschnitt rund #(masse.stollen_rest_m) m übrig. Preise und Bestand: `docs/regalstollen-bauhaus.md`.
+Für einen Ständer aus Neumaterial: #(masse.stollen_anzahl) Regalstollen Buche, #(masse.stock_lang) × #(masse.rohbreite) × #(masse.rohstaerke) mm, zusammen 16,80 €. #if masse.variante == "Variante 2" [Für den aktuellen Bau von zwei Ständern der Variante 2 kommen 4 neue Regalstollen plus der rund 2 m lange Rest aus Variante 1 zum Einsatz; der Einkauf steht in der Einkaufsliste.] else [Vorhandene Reste werden zuerst verwendet; der Einkauf für den aktuellen Bau steht in der Einkaufsliste.] Preise und Bestand: `docs/regalstollen-bauhaus.md`.
 
 == Beschläge und Kleinteile
 
@@ -85,7 +85,7 @@ Ein faltbarer X-Bock für ein Hackbrett: zwei geschlossene Rahmen aus gehobeltem
   [Ringschraube oder Ösenschraube Ø 4 × 40], [2], [Eisenwaren],
 )
 
-Produktlinks, Preise und Bestand: `docs/beschlaege-bauhaus.md`. Rund 2,50 € Beschläge je Ständer.
+Produktlinks, Preise und Bestand: `docs/beschlaege-bauhaus.md`. Rund 2,50 € Beschläge je Ständer. #if masse.variante == "Variante 2" [Für den aktuellen Bau von zwei Ständern sind die Beschläge, Kette und Muttern bereits eingekauft.]
 
 == Werkzeug
 
@@ -99,7 +99,7 @@ Produktlinks, Preise und Bestand: `docs/beschlaege-bauhaus.md`. Rund 2,50 € Be
 
 = Aushobeln
 
-Die #(masse.stollen_anzahl) Stollen auf #(masse.breite) × #(masse.staerke) mm aushobeln. Krumme oder verdrehte Stollen aussortieren.
+Die Stollen auf #(masse.breite) × #(masse.staerke) mm aushobeln. Krumme oder verdrehte Stollen aussortieren.
 
 = Zuschnitt
 
@@ -117,11 +117,24 @@ Die #(masse.stollen_anzahl) Stollen auf #(masse.breite) × #(masse.staerke) mm a
   [Klötze, aus demselben Stollen], [#(masse.klotz) × #(masse.klotz) mm], [#(masse.breite) × #(masse.staerke) mm], [2],
 )
 
-Aufteilung auf #(masse.stollen_anzahl) Stollen, jeweils erst ein Ende putzen:
+Aufteilung der zehn Teile eines Ständers aus Neumaterial auf #(masse.stollen_anzahl) Stollen, jeweils erst ein Ende putzen:
 
-- Stollen 1: #(masse.holm_a_roh) (Holm A, #(masse.holm_a) + #(masse.gehrung_zugabe_a) mm Gehrung) + #(masse.holm_b_roh) (Holm B, #(masse.holm_b) + #(masse.gehrung_zugabe_b) mm Gehrung) + #(masse.rahmen_b_b) (Traverse B) + #(masse.riegel_a_len) (Riegel A) + #(masse.klotz) (Klotz)
+- Stollen 1: #(masse.holm_a_roh) (Holm A, #(masse.holm_a) + #(masse.gehrung_zugabe_a) mm Gehrung) + #(masse.holm_b_roh) (Holm B, #(masse.holm_b) + #(masse.gehrung_zugabe_b) mm Gehrung) + #(masse.rahmen_b_b) (Traverse B)
 - Stollen 2: #(masse.holm_a_roh) (Holm A) + #(masse.holm_b_roh) (Holm B) + #(masse.riegel_b_len) (Riegel B)
-- Stollen 3: #(masse.rahmen_a_b) (Traverse A) + #(masse.klotz) (Klotz)
+- Stollen 3: #(masse.rahmen_a_b) (Traverse A) + #(masse.riegel_a_len) (Riegel A) + 2 × #(masse.klotz) (Klötze)
+
+Der Plan gilt für einen Ständer aus Neumaterial. Wer mehrere Ständer baut oder Reste aus einem früheren Bau hat, verteilt die Teile gemeinsam; der aktuelle Zuschnitt steht in der Einkaufsliste.
+
+#if masse.variante == "Variante 2" [
+  #hinweis[
+    *Aktueller Bau: zwei Ständer der Variante 2.* Beide Sätze gemeinsam auf den vorhandenen 2-m-Rest aus Variante 1 und vier neue Stollen verteilen; gerechnet mit 20 mm Putz je Stollen (10 mm je Ende) und 5 mm Sägekerbe je Schnitt, bleiben rund 1,38 m Reserve:
+    - Rest 2 m: #(masse.holm_b_roh) (Holm B) + #(masse.holm_a_roh) (Holm A) = 1781 mm
+    - neu 1: #(masse.holm_b_roh) + #(masse.holm_b_roh) + #(masse.rahmen_b_b) (Traverse B) = 2285 mm
+    - neu 2: #(masse.holm_a_roh) + #(masse.holm_a_roh) + #(masse.riegel_b_len) (Riegel B) + #(masse.klotz) (Klotz) = 2183 mm
+    - neu 3: #(masse.holm_b_roh) + #(masse.holm_a_roh) + #(masse.riegel_a_len) (Riegel A) + #(masse.klotz) (Klotz) = 2131 mm
+    - neu 4: #(masse.rahmen_b_b) (Traverse B) + #(masse.riegel_b_len) (Riegel B) + 2 × #(masse.rahmen_a_b) (Traverse A) + #(masse.riegel_a_len) (Riegel A) + 2 × #(masse.klotz) (Klötze) = 2036 mm
+  ]
+]
 
 Teile beschriften: A oder B, an den Holmen das Fußende und die Neigung (A hinten #(masse.saege_a)°, B vorn #(masse.saege_b)°). Die Längen in der Tabelle sind die Fertigmaße; die Gehrung wird direkt auf dieses Maß geschnitten. Rohlängen und Aufteilung enthalten die Gehrungszugabe.
 
