@@ -1,59 +1,59 @@
 wood,width_mm,thickness_mm,market,market_zip,distance_km,quantity,status
-Buche,19.0,43.0,Nagold,72202,7.6,0,OUT_OF_STOCK
-Buche,19.0,43.0,Reutlingen,72770,24.6,75,AVAILABLE
+Buche,19.0,43.0,Nagold,72202,7.4,36,AVAILABLE
+Buche,19.0,43.0,Reutlingen,72770,24.6,85,AVAILABLE
 Buche,19.0,43.0,Balingen,72336,28.9,25,AVAILABLE
-Buche,19.0,43.0,Freudenstadt,72250,30.8,24,AVAILABLE
-Buche,19.0,43.0,Stuttgart-Möhringen,70565,31.5,62,AVAILABLE
+Buche,19.0,43.0,Freudenstadt,72250,30.8,22,AVAILABLE
+Buche,19.0,43.0,Stuttgart-Möhringen,70565,31.5,58,AVAILABLE
 Buche,19.0,43.0,Stuttgart,70178,37.6,0,OUT_OF_STOCK
-Buche,19.0,43.0,Stuttgart-Untertürkheim,70327,42.4,22,AVAILABLE
+Buche,19.0,43.0,Stuttgart-Untertürkheim,70327,42.4,33,AVAILABLE
 Buche,19.0,43.0,Zimmern ob Rottweil,78658,43.3,0,OUT_OF_STOCK
-Buche,19.0,43.0,Pforzheim,75179,43.4,19,AVAILABLE
-Buche,19.0,94.0,Nagold,72202,7.6,0,OUT_OF_STOCK
-Buche,19.0,94.0,Reutlingen,72770,24.6,21,AVAILABLE
-Buche,19.0,94.0,Balingen,72336,28.9,15,AVAILABLE
-Buche,19.0,94.0,Freudenstadt,72250,30.8,21,AVAILABLE
-Buche,19.0,94.0,Stuttgart-Möhringen,70565,31.5,20,AVAILABLE
+Buche,19.0,43.0,Pforzheim,75179,43.4,26,AVAILABLE
+Buche,19.0,94.0,Nagold,72202,7.4,36,AVAILABLE
+Buche,19.0,94.0,Reutlingen,72770,24.6,27,AVAILABLE
+Buche,19.0,94.0,Balingen,72336,28.9,14,AVAILABLE
+Buche,19.0,94.0,Freudenstadt,72250,30.8,19,AVAILABLE
+Buche,19.0,94.0,Stuttgart-Möhringen,70565,31.5,17,AVAILABLE
 Buche,19.0,94.0,Stuttgart,70178,37.6,0,OUT_OF_STOCK
-Buche,19.0,94.0,Stuttgart-Untertürkheim,70327,42.4,12,AVAILABLE
+Buche,19.0,94.0,Stuttgart-Untertürkheim,70327,42.4,21,AVAILABLE
 Buche,19.0,94.0,Zimmern ob Rottweil,78658,43.3,0,OUT_OF_STOCK
-Buche,19.0,94.0,Pforzheim,75179,43.4,23,AVAILABLE
-Buche,32.0,38.0,Nagold,72202,7.6,0,OUT_OF_STOCK
-Buche,32.0,38.0,Reutlingen,72770,24.6,30,AVAILABLE
+Buche,19.0,94.0,Pforzheim,75179,43.4,18,AVAILABLE
+Buche,32.0,38.0,Nagold,72202,7.4,27,AVAILABLE
+Buche,32.0,38.0,Reutlingen,72770,24.6,37,AVAILABLE
 Buche,32.0,38.0,Balingen,72336,28.9,13,AVAILABLE
-Buche,32.0,38.0,Freudenstadt,72250,30.8,13,AVAILABLE
-Buche,32.0,38.0,Stuttgart-Möhringen,70565,31.5,27,AVAILABLE
+Buche,32.0,38.0,Freudenstadt,72250,30.8,11,AVAILABLE
+Buche,32.0,38.0,Stuttgart-Möhringen,70565,31.5,25,AVAILABLE
 Buche,32.0,38.0,Stuttgart,70178,37.6,0,OUT_OF_STOCK
-Buche,32.0,38.0,Stuttgart-Untertürkheim,70327,42.4,14,AVAILABLE
+Buche,32.0,38.0,Stuttgart-Untertürkheim,70327,42.4,17,AVAILABLE
 Buche,32.0,38.0,Zimmern ob Rottweil,78658,43.3,0,OUT_OF_STOCK
 Buche,32.0,38.0,Pforzheim,75179,43.4,20,AVAILABLE
-Buche,38.0,58.0,Nagold,72202,7.6,0,OUT_OF_STOCK
-Buche,38.0,58.0,Reutlingen,72770,24.6,32,AVAILABLE
+Buche,38.0,58.0,Nagold,72202,7.4,18,AVAILABLE
+Buche,38.0,58.0,Reutlingen,72770,24.6,41,AVAILABLE
 Buche,38.0,58.0,Balingen,72336,28.9,4,AVAILABLE
-Buche,38.0,58.0,Freudenstadt,72250,30.8,5,AVAILABLE
-Buche,38.0,58.0,Stuttgart-Möhringen,70565,31.5,11,AVAILABLE
+Buche,38.0,58.0,Freudenstadt,72250,30.8,4,AVAILABLE
+Buche,38.0,58.0,Stuttgart-Möhringen,70565,31.5,10,AVAILABLE
 Buche,38.0,58.0,Stuttgart,70178,37.6,0,OUT_OF_STOCK
-Buche,38.0,58.0,Stuttgart-Untertürkheim,70327,42.4,4,AVAILABLE
+Buche,38.0,58.0,Stuttgart-Untertürkheim,70327,42.4,13,AVAILABLE
 Buche,38.0,58.0,Zimmern ob Rottweil,78658,43.3,0,OUT_OF_STOCK
-Buche,38.0,58.0,Pforzheim,75179,43.4,10,AVAILABLE
-Buche,45.0,45.0,Nagold,72202,7.6,0,OUT_OF_STOCK
-Buche,45.0,45.0,Reutlingen,72770,24.6,25,AVAILABLE
-Buche,45.0,45.0,Balingen,72336,28.9,17,AVAILABLE
-Buche,45.0,45.0,Freudenstadt,72250,30.8,5,AVAILABLE
+Buche,38.0,58.0,Pforzheim,75179,43.4,9,AVAILABLE
+Buche,45.0,45.0,Nagold,72202,7.4,18,AVAILABLE
+Buche,45.0,45.0,Reutlingen,72770,24.6,33,AVAILABLE
+Buche,45.0,45.0,Balingen,72336,28.9,14,AVAILABLE
+Buche,45.0,45.0,Freudenstadt,72250,30.8,14,AVAILABLE
 Buche,45.0,45.0,Stuttgart-Möhringen,70565,31.5,14,AVAILABLE
 Buche,45.0,45.0,Stuttgart,70178,37.6,0,OUT_OF_STOCK
 Buche,45.0,45.0,Stuttgart-Untertürkheim,70327,42.4,13,AVAILABLE
 Buche,45.0,45.0,Zimmern ob Rottweil,78658,43.3,0,OUT_OF_STOCK
-Buche,45.0,45.0,Pforzheim,75179,43.4,7,AVAILABLE
-Buche,58.0,58.0,Nagold,72202,7.6,0,OUT_OF_STOCK
+Buche,45.0,45.0,Pforzheim,75179,43.4,16,AVAILABLE
+Buche,58.0,58.0,Nagold,72202,7.4,17,AVAILABLE
 Buche,58.0,58.0,Reutlingen,72770,24.6,23,AVAILABLE
-Buche,58.0,58.0,Balingen,72336,28.9,5,AVAILABLE
+Buche,58.0,58.0,Balingen,72336,28.9,14,AVAILABLE
 Buche,58.0,58.0,Freudenstadt,72250,30.8,20,AVAILABLE
 Buche,58.0,58.0,Stuttgart-Möhringen,70565,31.5,20,AVAILABLE
 Buche,58.0,58.0,Stuttgart,70178,37.6,0,OUT_OF_STOCK
-Buche,58.0,58.0,Stuttgart-Untertürkheim,70327,42.4,10,AVAILABLE
+Buche,58.0,58.0,Stuttgart-Untertürkheim,70327,42.4,9,AVAILABLE
 Buche,58.0,58.0,Zimmern ob Rottweil,78658,43.3,0,OUT_OF_STOCK
 Buche,58.0,58.0,Pforzheim,75179,43.4,11,AVAILABLE
-Buche,80.0,80.0,Nagold,72202,7.6,0,OUT_OF_STOCK
+Buche,80.0,80.0,Nagold,72202,7.4,10,AVAILABLE
 Buche,80.0,80.0,Reutlingen,72770,24.6,8,AVAILABLE
 Buche,80.0,80.0,Balingen,72336,28.9,10,AVAILABLE
 Buche,80.0,80.0,Freudenstadt,72250,30.8,0,OUT_OF_STOCK
@@ -62,17 +62,17 @@ Buche,80.0,80.0,Stuttgart,70178,37.6,0,OUT_OF_STOCK
 Buche,80.0,80.0,Stuttgart-Untertürkheim,70327,42.4,6,AVAILABLE
 Buche,80.0,80.0,Zimmern ob Rottweil,78658,43.3,0,OUT_OF_STOCK
 Buche,80.0,80.0,Pforzheim,75179,43.4,10,AVAILABLE
-Eiche,32.0,38.0,Nagold,72202,7.6,1,LIMITED_STOCK
-Eiche,32.0,38.0,Reutlingen,72770,24.6,24,AVAILABLE
+Eiche,32.0,38.0,Nagold,72202,7.4,18,AVAILABLE
+Eiche,32.0,38.0,Reutlingen,72770,24.6,16,AVAILABLE
 Eiche,32.0,38.0,Balingen,72336,28.9,19,AVAILABLE
 Eiche,32.0,38.0,Freudenstadt,72250,30.8,12,AVAILABLE
-Eiche,32.0,38.0,Stuttgart-Möhringen,70565,31.5,31,AVAILABLE
+Eiche,32.0,38.0,Stuttgart-Möhringen,70565,31.5,29,AVAILABLE
 Eiche,32.0,38.0,Stuttgart,70178,37.6,0,UNKNOWN
-Eiche,32.0,38.0,Stuttgart-Untertürkheim,70327,42.4,8,AVAILABLE
+Eiche,32.0,38.0,Stuttgart-Untertürkheim,70327,42.4,18,AVAILABLE
 Eiche,32.0,38.0,Zimmern ob Rottweil,78658,43.3,0,OUT_OF_STOCK
 Eiche,32.0,38.0,Pforzheim,75179,43.4,12,AVAILABLE
-Eiche,38.0,58.0,Nagold,72202,7.6,1,LIMITED_STOCK
-Eiche,38.0,58.0,Reutlingen,72770,24.6,19,AVAILABLE
+Eiche,38.0,58.0,Nagold,72202,7.4,9,AVAILABLE
+Eiche,38.0,58.0,Reutlingen,72770,24.6,12,AVAILABLE
 Eiche,38.0,58.0,Balingen,72336,28.9,11,AVAILABLE
 Eiche,38.0,58.0,Freudenstadt,72250,30.8,5,AVAILABLE
 Eiche,38.0,58.0,Stuttgart-Möhringen,70565,31.5,30,AVAILABLE
@@ -80,12 +80,12 @@ Eiche,38.0,58.0,Stuttgart,70178,37.6,0,UNKNOWN
 Eiche,38.0,58.0,Stuttgart-Untertürkheim,70327,42.4,15,AVAILABLE
 Eiche,38.0,58.0,Zimmern ob Rottweil,78658,43.3,0,OUT_OF_STOCK
 Eiche,38.0,58.0,Pforzheim,75179,43.4,15,AVAILABLE
-Eiche,58.0,58.0,Nagold,72202,7.6,9,AVAILABLE
-Eiche,58.0,58.0,Reutlingen,72770,24.6,12,AVAILABLE
+Eiche,58.0,58.0,Nagold,72202,7.4,9,AVAILABLE
+Eiche,58.0,58.0,Reutlingen,72770,24.6,21,AVAILABLE
 Eiche,58.0,58.0,Balingen,72336,28.9,11,AVAILABLE
 Eiche,58.0,58.0,Freudenstadt,72250,30.8,10,AVAILABLE
 Eiche,58.0,58.0,Stuttgart-Möhringen,70565,31.5,5,AVAILABLE
 Eiche,58.0,58.0,Stuttgart,70178,37.6,0,UNKNOWN
-Eiche,58.0,58.0,Stuttgart-Untertürkheim,70327,42.4,5,AVAILABLE
+Eiche,58.0,58.0,Stuttgart-Untertürkheim,70327,42.4,12,AVAILABLE
 Eiche,58.0,58.0,Zimmern ob Rottweil,78658,43.3,0,OUT_OF_STOCK
 Eiche,58.0,58.0,Pforzheim,75179,43.4,15,AVAILABLE

@@ -1,32 +1,32 @@
 purpose,article_no,market,market_zip,distance_km,quantity,status
-Bolzen,24579829,Nagold,72202,7.6,0,OUT_OF_STOCK
-Bolzen,24579829,Reutlingen,72770,24.6,20,AVAILABLE
+Bolzen,24579829,Nagold,72202,7.4,30,AVAILABLE
+Bolzen,24579829,Reutlingen,72770,24.6,17,AVAILABLE
 Bolzen,24579829,Balingen,72336,28.9,25,AVAILABLE
-Bolzen,24579829,Freudenstadt,72250,30.8,31,AVAILABLE
+Bolzen,24579829,Freudenstadt,72250,30.8,29,AVAILABLE
 Bolzen,24579829,Stuttgart-Möhringen,70565,31.5,24,AVAILABLE
 Bolzen,24579829,Stuttgart,70178,37.6,0,OUT_OF_STOCK
-Bolzen,24579829,Stuttgart-Untertürkheim,70327,42.4,31,AVAILABLE
-Bolzen,24579829,Zimmern ob Rottweil,78658,43.3,17,AVAILABLE
-Bolzen,24579829,Pforzheim,75179,43.4,32,AVAILABLE
-Gleitscheibe im Spalt,10776932,Nagold,72202,7.6,0,OUT_OF_STOCK
+Bolzen,24579829,Stuttgart-Untertürkheim,70327,42.4,28,AVAILABLE
+Bolzen,24579829,Zimmern ob Rottweil,78658,43.3,26,AVAILABLE
+Bolzen,24579829,Pforzheim,75179,43.4,26,AVAILABLE
+Gleitscheibe im Spalt,10776932,Nagold,72202,7.4,0,UNKNOWN
 Gleitscheibe im Spalt,10776932,Reutlingen,72770,24.6,5,AVAILABLE
 Gleitscheibe im Spalt,10776932,Balingen,72336,28.9,6,AVAILABLE
-Gleitscheibe im Spalt,10776932,Freudenstadt,72250,30.8,8,AVAILABLE
+Gleitscheibe im Spalt,10776932,Freudenstadt,72250,30.8,7,AVAILABLE
 Gleitscheibe im Spalt,10776932,Stuttgart-Möhringen,70565,31.5,4,AVAILABLE
 Gleitscheibe im Spalt,10776932,Stuttgart,70178,37.6,9,AVAILABLE
 Gleitscheibe im Spalt,10776932,Stuttgart-Untertürkheim,70327,42.4,6,AVAILABLE
 Gleitscheibe im Spalt,10776932,Zimmern ob Rottweil,78658,43.3,11,AVAILABLE
 Gleitscheibe im Spalt,10776932,Pforzheim,75179,43.4,0,OUT_OF_STOCK
-Unterlegscheibe außen,10826693,Nagold,72202,7.6,0,OUT_OF_STOCK
-Unterlegscheibe außen,10826693,Reutlingen,72770,24.6,16,AVAILABLE
+Unterlegscheibe außen,10826693,Nagold,72202,7.4,29,AVAILABLE
+Unterlegscheibe außen,10826693,Reutlingen,72770,24.6,15,AVAILABLE
 Unterlegscheibe außen,10826693,Balingen,72336,28.9,5,AVAILABLE
 Unterlegscheibe außen,10826693,Freudenstadt,72250,30.8,3,AVAILABLE
-Unterlegscheibe außen,10826693,Stuttgart-Möhringen,70565,31.5,9,AVAILABLE
-Unterlegscheibe außen,10826693,Stuttgart,70178,37.6,5,AVAILABLE
+Unterlegscheibe außen,10826693,Stuttgart-Möhringen,70565,31.5,8,AVAILABLE
+Unterlegscheibe außen,10826693,Stuttgart,70178,37.6,3,AVAILABLE
 Unterlegscheibe außen,10826693,Stuttgart-Untertürkheim,70327,42.4,22,AVAILABLE
-Unterlegscheibe außen,10826693,Zimmern ob Rottweil,78658,43.3,5,AVAILABLE
+Unterlegscheibe außen,10826693,Zimmern ob Rottweil,78658,43.3,4,AVAILABLE
 Unterlegscheibe außen,10826693,Pforzheim,75179,43.4,11,AVAILABLE
-Stoppmutter,30585133,Nagold,72202,7.6,0,UNKNOWN
+Stoppmutter,30585133,Nagold,72202,7.4,0,UNKNOWN
 Stoppmutter,30585133,Reutlingen,72770,24.6,0,UNKNOWN
 Stoppmutter,30585133,Balingen,72336,28.9,0,UNKNOWN
 Stoppmutter,30585133,Freudenstadt,72250,30.8,0,UNKNOWN
@@ -35,7 +35,7 @@ Stoppmutter,30585133,Stuttgart,70178,37.6,0,UNKNOWN
 Stoppmutter,30585133,Stuttgart-Untertürkheim,70327,42.4,0,UNKNOWN
 Stoppmutter,30585133,Zimmern ob Rottweil,78658,43.3,0,UNKNOWN
 Stoppmutter,30585133,Pforzheim,75179,43.4,0,UNKNOWN
-Schlossschraube,23660289,Nagold,72202,7.6,0,UNKNOWN
+Schlossschraube,23660289,Nagold,72202,7.4,0,UNKNOWN
 Schlossschraube,23660289,Reutlingen,72770,24.6,0,OUT_OF_STOCK
 Schlossschraube,23660289,Balingen,72336,28.9,0,UNKNOWN
 Schlossschraube,23660289,Freudenstadt,72250,30.8,0,OUT_OF_STOCK

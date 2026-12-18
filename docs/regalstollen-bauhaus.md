@@ -3,7 +3,7 @@
 Preis-, Gewichts- und Bestandsliste der keilgezinkten Regalstollen, alle 2,5 m lang. Die Tabellen holt `tools/refresh_bauhaus.py` direkt von bauhaus.info – nach einer Preisänderung oder wenn der Bestand interessiert, genügt ein Lauf mit `--refresh`. Aus diesem Sortiment kommen die Regalstollen, aus denen der Ständer gebaut wird.
 
 <!-- generated:start -->
-Stand: 2026-12-12
+Stand: 2026-12-18
 
 | Holz | Querschnitt (B × S) | Preis je 2,5 m | €/m | €/m² | €/m³ | Gewicht | kg/m | kg/m³ |
 |---|---|---|---|---|---|---|---|---|
@@ -39,7 +39,7 @@ Ein Ständer braucht zehn Holzteile; bei Variante 2 sind das zusammen 5,208 m Ro
 Der Bestand hängt am Markt und ändert sich täglich; die Tabellen sind eine Momentaufnahme vom Abruf. Für einen Ständer aus Neumaterial braucht es drei Stollen à 19 × 43 mm, für den aktuellen Bau von zwei Ständern der Variante 2 genügen vier neue Stollen, weil der rund 2 m lange Rest aus Variante 1 dazukommt: ein Markt mit weniger als vier Stück taugt nur als zweite Adresse, und online ist dieser Querschnitt nicht immer lieferbar (dann steht dort „Benachrichtigen sobald verfügbar“). Die anderen Querschnitte, auch die Eiche, sind meist online zu haben.
 
 <!-- availability:start -->
-Stand: 2026-12-12. Entfernungen ab 71149 Bondorf, höchstens 50 km.
+Stand: 2026-12-18. Entfernungen ab 71149 Bondorf, höchstens 50 km.
 
 Die Zahlen sind der Bestand, den der Markt beim Abruf hatte; „–“ heißt nichts vorrätig.
 
@@ -47,22 +47,22 @@ Die Zahlen sind der Bestand, den der Markt beim Abruf hatte; „–“ heißt ni
 
 | Holz | Querschnitt | Bestand online | Lieferzeit |
 |---|---|---|---|
-| Buche | 19 × 43 mm | Benachrichtigen sobald verfügbar | – |
-| Buche | 19 × 94 mm | 20 Stück verfügbar | 2-4 Arbeitstage |
-| Buche | 32 × 38 mm | 9 Stück verfügbar | 2-4 Arbeitstage |
-| Buche | 38 × 58 mm | 18 Stück verfügbar | 2-4 Arbeitstage |
-| Buche | 45 × 45 mm | 23 Stück verfügbar | 2-4 Arbeitstage |
-| Buche | 58 × 58 mm | 38 Stück verfügbar | 2-4 Arbeitstage |
-| Buche | 80 × 80 mm | 99+ Stück verfügbar | 2-4 Arbeitstage |
-| Eiche | 32 × 38 mm | 17 Stück verfügbar | 2-4 Arbeitstage |
-| Eiche | 38 × 58 mm | 99+ Stück verfügbar | 2-4 Arbeitstage |
-| Eiche | 58 × 58 mm | 23 Stück verfügbar | 2-4 Arbeitstage |
+| Buche | 19 × 43 mm | 99+ Stück verfügbar | 4-7 Arbeitstage |
+| Buche | 19 × 94 mm | 20 Stück verfügbar | 4-7 Arbeitstage |
+| Buche | 32 × 38 mm | 45 Stück verfügbar | 4-7 Arbeitstage |
+| Buche | 38 × 58 mm | 72 Stück verfügbar | 4-7 Arbeitstage |
+| Buche | 45 × 45 mm | 19 Stück verfügbar | 4-7 Arbeitstage |
+| Buche | 58 × 58 mm | 56 Stück verfügbar | 4-7 Arbeitstage |
+| Buche | 80 × 80 mm | 99+ Stück verfügbar | 4-7 Arbeitstage |
+| Eiche | 32 × 38 mm | 99+ Stück verfügbar | 4-7 Arbeitstage |
+| Eiche | 38 × 58 mm | 84 Stück verfügbar | 4-7 Arbeitstage |
+| Eiche | 58 × 58 mm | 38 Stück verfügbar | 4-7 Arbeitstage |
 
 **Märkte im Umkreis**
 
 | Markt | PLZ | Entfernung |
 |---|---|---|
-| Nagold | 72202 | 7,6 km |
+| Nagold | 72202 | 7,4 km |
 | Reutlingen | 72770 | 24,6 km |
 | Balingen | 72336 | 28,9 km |
 | Freudenstadt | 72250 | 30,8 km |
@@ -76,27 +76,27 @@ Die Zahlen sind der Bestand, den der Markt beim Abruf hatte; „–“ heißt ni
 
 | Markt | 19 × 43 | 19 × 94 | 32 × 38 | 38 × 58 | 45 × 45 | 58 × 58 | 80 × 80 |
 |---|---|---|---|---|---|---|---|
-| Nagold | – | – | – | – | – | – | – |
-| Reutlingen | 75 | 21 | 30 | 32 | 25 | 23 | 8 |
-| Balingen | 25 | 15 | 13 | 4 | 17 | 5 | 10 |
-| Freudenstadt | 24 | 21 | 13 | 5 | 5 | 20 | – |
-| Stuttgart-Möhringen | 62 | 20 | 27 | 11 | 14 | 20 | – |
+| Nagold | 36 | 36 | 27 | 18 | 18 | 17 | 10 |
+| Reutlingen | 85 | 27 | 37 | 41 | 33 | 23 | 8 |
+| Balingen | 25 | 14 | 13 | 4 | 14 | 14 | 10 |
+| Freudenstadt | 22 | 19 | 11 | 4 | 14 | 20 | – |
+| Stuttgart-Möhringen | 58 | 17 | 25 | 10 | 14 | 20 | – |
 | Stuttgart | – | – | – | – | – | – | – |
-| Stuttgart-Untertürkheim | 22 | 12 | 14 | 4 | 13 | 10 | 6 |
+| Stuttgart-Untertürkheim | 33 | 21 | 17 | 13 | 13 | 9 | 6 |
 | Zimmern ob Rottweil | – | – | – | – | – | – | – |
-| Pforzheim | 19 | 23 | 20 | 10 | 7 | 11 | 10 |
+| Pforzheim | 26 | 18 | 20 | 9 | 16 | 11 | 10 |
 
 **Eiche** (Stück je Markt, Querschnitt in mm)
 
 | Markt | 32 × 38 | 38 × 58 | 58 × 58 |
 |---|---|---|---|
-| Nagold | 1 | 1 | 9 |
-| Reutlingen | 24 | 19 | 12 |
+| Nagold | 18 | 9 | 9 |
+| Reutlingen | 16 | 12 | 21 |
 | Balingen | 19 | 11 | 11 |
 | Freudenstadt | 12 | 5 | 10 |
-| Stuttgart-Möhringen | 31 | 30 | 5 |
+| Stuttgart-Möhringen | 29 | 30 | 5 |
 | Stuttgart | – | – | – |
-| Stuttgart-Untertürkheim | 8 | 15 | 5 |
+| Stuttgart-Untertürkheim | 18 | 15 | 12 |
 | Zimmern ob Rottweil | – | – | – |
 | Pforzheim | 12 | 15 | 15 |
 <!-- availability:end -->

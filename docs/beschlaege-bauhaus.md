@@ -5,7 +5,7 @@ Die Teile, die an der Kreuzung stecken: zwei Bolzen aus Gewindestange M8, je ein
 Jede Zeile nennt die Variante mit, die zum Ständer passt: M 8 mit 1 m Länge, 17 mm Kunststoffscheibe, 25 mm Unterlegscheibe, M 8 Stoppmutter. Der Link führt auf genau diese Variante, nicht auf die Produktfamilie; die Art.-Nr. ist der Schlüssel, unter dem der Markt sie findet.
 
 <!-- hardware:start -->
-Stand: 2026-12-12. Entfernungen ab 71149 Bondorf, höchstens 50 km.
+Stand: 2026-12-18. Entfernungen ab 71149 Bondorf, höchstens 50 km.
 
 | Verwendung | Produkt und Variante | Art.-Nr. | Packung | Gewicht | Preis | je Ständer | Kosten je Ständer |
 |---|---|---|---|---|---|---|---|
@@ -21,25 +21,25 @@ Zusammen **2,47 €** je Ständer.
 
 | Verwendung | Bestand online | Lieferzeit |
 |---|---|---|
-| Bolzen | 26 Stück verfügbar | 1-3 Arbeitstage |
-| Gleitscheibe im Spalt | 8 Stück verfügbar | 1-3 Arbeitstage |
-| Unterlegscheibe außen | 17 Kartons verfügbar | 1-3 Arbeitstage |
-| Stoppmutter | 3 Kartons verfügbar | 1-3 Arbeitstage |
+| Bolzen | 24 Stück verfügbar | 1-4 Arbeitstage |
+| Gleitscheibe im Spalt | 7 Stück verfügbar | 1-4 Arbeitstage |
+| Unterlegscheibe außen | 14 Kartons verfügbar | 1-4 Arbeitstage |
+| Stoppmutter | 3 Kartons verfügbar | 1-4 Arbeitstage |
 | Schlossschraube (geprüft, nicht verwendet) | – | – |
 
 **Märkte im Umkreis** (Stück je Markt)
 
 | Markt | PLZ | Entfernung | Bolzen | Gleitscheibe | Scheibe außen | Mutter | Schlossschraube |
 |---|---|---|---|---|---|---|---|
-| Nagold | 72202 | 7,6 km | – | – | – | – | – |
-| Reutlingen | 72770 | 24,6 km | 20 | 5 | 16 | – | – |
+| Nagold | 72202 | 7,4 km | 30 | – | 29 | – | – |
+| Reutlingen | 72770 | 24,6 km | 17 | 5 | 15 | – | – |
 | Balingen | 72336 | 28,9 km | 25 | 6 | 5 | – | – |
-| Freudenstadt | 72250 | 30,8 km | 31 | 8 | 3 | – | – |
-| Stuttgart-Möhringen | 70565 | 31,5 km | 24 | 4 | 9 | – | – |
-| Stuttgart | 70178 | 37,6 km | – | 9 | 5 | – | – |
-| Stuttgart-Untertürkheim | 70327 | 42,4 km | 31 | 6 | 22 | – | – |
-| Zimmern ob Rottweil | 78658 | 43,3 km | 17 | 11 | 5 | – | – |
-| Pforzheim | 75179 | 43,4 km | 32 | – | 11 | – | – |
+| Freudenstadt | 72250 | 30,8 km | 29 | 7 | 3 | – | – |
+| Stuttgart-Möhringen | 70565 | 31,5 km | 24 | 4 | 8 | – | – |
+| Stuttgart | 70178 | 37,6 km | – | 9 | 3 | – | – |
+| Stuttgart-Untertürkheim | 70327 | 42,4 km | 28 | 6 | 22 | – | – |
+| Zimmern ob Rottweil | 78658 | 43,3 km | 26 | 11 | 4 | – | – |
+| Pforzheim | 75179 | 43,4 km | 26 | – | 11 | – | – |
 
 Ohne Zahlen: Stoppmutter – dafür gibt der Markt keinen Bestand an, der Artikel läuft nur über den Onlinehandel oder das Fachcentrum.
 

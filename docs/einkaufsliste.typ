@@ -58,7 +58,7 @@
     [ 22,40 € ],
   )
 
-  #hinweis[Zusammen mit dem 2-m-Rest sind es 12 m für 10,42 m Rohzuschnitt (20 Holzteile). Mit 20 mm Putz je Stollen (10 mm je Ende) und 5 mm Sägekerbe je Schnitt bleiben rund 1,38 m Reserve; der knappste Stollen hat noch etwa 18 cm Luft. Ein sechster neuer Stollen ist nicht nötig. 75 Stück im Markt. Gerade Stollen aussuchen: Ein krummer oder verdrehter wird aussortiert, nicht gerichtet.]
+  #hinweis[Zusammen mit dem 2-m-Rest sind es 12 m für 10,42 m Rohzuschnitt (20 Holzteile). Mit 20 mm Putz je Stollen (10 mm je Ende) und 5 mm Sägekerbe je Schnitt bleiben rund 1,38 m Reserve; der knappste Stollen hat noch etwa 18 cm Luft. Ein sechster neuer Stollen ist nicht nötig. 85 Stück im Markt. Gerade Stollen aussuchen: Ein krummer oder verdrehter wird aussortiert, nicht gerichtet.]
 ] else [
   #(masse.stollen_anzahl) Regalstollen Buche, alle #(masse.stock_lang) mm lang. Vor dem Zuschnitt werden sie auf #(masse.breite) × #(masse.staerke) mm gehobelt.
 
@@ -73,7 +73,7 @@
     [ 16,80 € ],
   )
 
-  #hinweis[75 Stück im Markt. Gerade Stollen aussuchen: Ein krummer oder verdrehter wird aussortiert, nicht gerichtet.]
+  #hinweis[85 Stück im Markt. Gerade Stollen aussuchen: Ein krummer oder verdrehter wird aussortiert, nicht gerichtet.]
 ]
 
 #if aktueller_bau [
@@ -124,7 +124,7 @@
     [ 6,40 € ],
   )
 
-  #hinweis[Gewindestange 20 Stück im Markt, Kunststoffscheiben 5, Unterlegscheiben 16. Aus 1 m Stange werden neun Bolzen, genug für vier Ständer; Scheiben und Muttern gibt es nur im Gebinde.]
+  #hinweis[Gewindestange 17 Stück im Markt, Kunststoffscheiben 5, Unterlegscheiben 15. Aus 1 m Stange werden neun Bolzen, genug für vier Ständer; Scheiben und Muttern gibt es nur im Gebinde.]
 
   = Eisenwaren
 
@@ -184,4 +184,4 @@ Nur kaufen, was fehlt:
 ]
 
 #v(0.3em)
-#text(size: 8.5pt, fill: luma(85))[Preise inkl. MwSt. und Marktbestand: Online-Abruf bei bauhaus.info vom 12.12.2026. Der Bestand ändert sich täglich – vor der Fahrt noch einmal nachsehen.]
+#text(size: 8.5pt, fill: luma(85))[Preise inkl. MwSt. und Marktbestand: Online-Abruf bei bauhaus.info vom 18.12.2026. Der Bestand ändert sich täglich – vor der Fahrt noch einmal nachsehen.]
