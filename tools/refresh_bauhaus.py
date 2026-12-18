@@ -3,10 +3,11 @@
 
 bauhaus.info answers plain HTTP clients with a Cloudflare challenge, so every
 request runs through ``moli fetch``, a real browser that solves the challenge.
-Pages and API answers are cached by key: a rerun only loads what changed, and
-``--refresh`` forces a full reload. A page that does not carry the expected
-product is never cached, and every request is retried a few times, because the
-site throttles clients that ask too often.
+Pages and API answers are cached by key and age: a rerun only loads what is
+missing or older than ``--max-age-hours``, and ``--refresh`` leaves recently
+refreshed entries alone. A page that does not carry the expected product is
+never cached, and every request is retried a few times, because the site
+throttles clients that ask too often.
 
 Two lists come out of it:
 
@@ -25,7 +26,7 @@ Output is deterministic, so a refresh produces a diff of what actually changed:
 
 Usage:
     python3 tools/refresh_bauhaus.py             # use the cache
-    python3 tools/refresh_bauhaus.py --refresh   # reload every page
+    python3 tools/refresh_bauhaus.py --refresh   # reload what is out of date
 """
 
 from __future__ import annotations
@@ -40,6 +41,7 @@ import shutil
 import subprocess
 import sys
 import time
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
 
@@ -51,6 +53,7 @@ DEFAULT_HARDWARE_CSV = "docs/beschlaege-bauhaus.csv"
 DEFAULT_HARDWARE_AVAILABILITY_CSV = "docs/beschlaege-verfuegbarkeit.csv"
 DEFAULT_HARDWARE_DOC = "docs/beschlaege-bauhaus.md"
 DEFAULT_CACHE = ".cache/bauhaus"
+DEFAULT_MAX_AGE_HOURS = 1.0
 
 # Home location used for the distances: the centroid of postcode 71149 Bondorf
 # from OpenStreetMap. Change it if the workshop moves.
@@ -182,6 +185,22 @@ HARDWARE_AVAILABILITY_COLUMNS = [
 ]
 
 
+@dataclass(frozen=True)
+class Cache:
+    """Downloaded pages and API answers, kept until they are outdated."""
+
+    directory: Path
+    refresh: bool
+    max_age_hours: float
+
+    def usable(self, path: Path) -> bool:
+        if not path.exists():
+            return False
+        if not self.refresh:
+            return True
+        return time.time() - path.stat().st_mtime < self.max_age_hours * 3600
+
+
 def moli() -> str:
     path = shutil.which("moli") or str(Path.home() / ".local" / "bin" / "moli")
     if not Path(path).exists():
@@ -192,13 +211,13 @@ def moli() -> str:
     return path
 
 
-def fetch(url: str, cache: Path, refresh: bool) -> str:
-    """Page text for one product, from the cache unless it is missing or stale."""
+def fetch(url: str, cache: Cache) -> str:
+    """Page text for one product, from the cache while it is fresh."""
     product_id = re.search(r"/p/(\d+)", url)
     if not product_id:
         sys.exit(f"no product id in {url}")
-    path = cache / f"{product_id.group(1)}.md"
-    if path.exists() and not refresh:
+    path = cache.directory / f"{product_id.group(1)}.md"
+    if cache.usable(path):
         text = path.read_text(encoding="utf-8")
         if text.strip():
             return text
@@ -212,15 +231,15 @@ def fetch(url: str, cache: Path, refresh: bool) -> str:
     # Only keep pages that carry the product: a Cloudflare challenge is short and
     # would otherwise poison the cache.
     if f"Prod.-Nr. {product_id.group(1)}" in text:
-        cache.mkdir(parents=True, exist_ok=True)
+        cache.directory.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
     return text
 
 
-def api(name: str, path: str, cache: Path, refresh: bool) -> dict:
+def api(name: str, path: str, cache: Cache) -> dict:
     """JSON answer of one of the shop's own endpoints, called from a product page."""
-    cached = cache / "api" / f"{name}.json"
-    if cached.exists() and not refresh:
+    cached = cache.directory / "api" / f"{name}.json"
+    if cache.usable(cached):
         return json.loads(cached.read_text(encoding="utf-8"))
     print(f"api {path}", file=sys.stderr)
     script = (
@@ -438,8 +457,13 @@ def distance_km(a: dict, b: dict) -> float:
     return 2 * radius * math.asin(math.sqrt(h))
 
 
-def next_store(cache: Path, refresh: bool) -> dict:
-    """The shop picks the nearest market from coordinates; use it as the anchor."""
+def reference_stores(cache: Cache) -> list[dict]:
+    """Markets the shop returns near home, nearest first.
+
+    Each one anchors its own availability query, because a market answers with
+    the markets of its region and a new market can point at the wrong region.
+    Asking every anchor and merging the answers keeps the other markets visible.
+    """
     query = (
         f"/api/stores-search?lat={HOME['lat']}&lng={HOME['lon']}"
         f"&user_lat={HOME['lat']}&user_lng={HOME['lon']}"
@@ -448,23 +472,25 @@ def next_store(cache: Path, refresh: bool) -> dict:
         f"stores-search-{HOME['lat']}-{HOME['lon']}",
         query,
         cache,
-        refresh,
     )
     stores = payload.get("stores") or []
     if not stores:
         sys.exit(f"no market found near {HOME['name']}")
-    store = min(stores, key=lambda entry: entry["distance"])
-    return {
-        "id": int(store["store_id"]),
-        "name": store["display_name"],
-        "zip": store["address"]["zipcode"],
-        "lat": store["location"]["lat"],
-        "lon": store["location"]["lng"],
-    }
+    references = [
+        {
+            "id": int(store["store_id"]),
+            "name": store["display_name"],
+            "zip": store["address"]["zipcode"],
+            "lat": store["location"]["lat"],
+            "lon": store["location"]["lng"],
+        }
+        for store in stores
+    ]
+    return sorted(references, key=lambda reference: distance_km(HOME, reference))
 
 
-def store_details(store_id: int, cache: Path, refresh: bool) -> dict:
-    payload = api(f"store-data-{store_id}", f"/api/store-data-compact?storeId={store_id}", cache, refresh)
+def store_details(store_id: int, cache: Cache) -> dict:
+    payload = api(f"store-data-{store_id}", f"/api/store-data-compact?storeId={store_id}", cache)
     geo = payload["address"]["geolocation"]
     return {
         "id": store_id,
@@ -475,69 +501,86 @@ def store_details(store_id: int, cache: Path, refresh: bool) -> dict:
     }
 
 
-def markets_near(reference: dict, cache: Path, refresh: bool, radius_km: float, delay: float, attempts: int) -> list[dict]:
+def markets_near(references: list[dict], cache: Cache, radius_km: float, delay: float, attempts: int) -> list[dict]:
     """Markets within ``radius_km`` of home, nearest first.
 
     The shop has no store list endpoint with a free radius, but the availability
     detail of any product lists every market in its radius, including those
-    without stock. Ask it around the nearest market, which is home enough.
+    without stock. Ask it around every reference market and merge the results.
+    Two records with the same name and postcode are one market after a move, so
+    keep the nearer entry.
     """
-    details = with_retries(
-        lambda: api(
-            f"availability-detail-{DEFAULT_URL.rsplit('/', 1)[-1]}-{reference['id']}-100",
-            f"/api/product-availability/availability-detail/{DEFAULT_URL.rsplit('/', 1)[-1]}"
-            f"?storeId={reference['id']}&searchRadius=100",
-            cache,
-            refresh,
-        )["data"]["data"],
-        "market list",
-        delay,
-        attempts,
-    )
-
-    markets = []
-    for row in details:
-        store_id = int(row["location_id"])
+    location_ids: set[int] = set()
+    for reference in references:
+        details = with_retries(
+            lambda reference=reference: api(
+                f"availability-detail-{DEFAULT_URL.rsplit('/', 1)[-1]}-{reference['id']}-100",
+                f"/api/product-availability/availability-detail/{DEFAULT_URL.rsplit('/', 1)[-1]}"
+                f"?storeId={reference['id']}&searchRadius=100",
+                cache,
+            )["data"]["data"],
+            f"market list of {reference['id']}",
+            delay,
+            attempts,
+        )
         # Only look up markets that can be within reach: the radius of the list
         # is measured from the reference market, not from home.
-        if float(row["distance"]) - distance_km(HOME, reference) > radius_km:
-            continue
-        market = store_details(store_id, cache, refresh)
+        home_to_reference = distance_km(HOME, reference)
+        for row in details or []:
+            if float(row["distance"]) - home_to_reference > radius_km:
+                continue
+            location_ids.add(int(row["location_id"]))
+
+    markets = []
+    for store_id in sorted(location_ids):
+        market = store_details(store_id, cache)
         market["distance_km"] = round(distance_km(HOME, market), 1)
         if market["distance_km"] <= radius_km:
             markets.append(market)
-    print(len(markets), "markets within", radius_km, "km", file=sys.stderr)
-    return sorted(markets, key=lambda market: market["distance_km"])
+    markets.sort(key=lambda market: (market["distance_km"], market["id"]))
+    unique = []
+    seen = set()
+    for market in markets:
+        key = (market["name"], market["zip"])
+        if key in seen:
+            continue
+        seen.add(key)
+        unique.append(market)
+    print(len(unique), "markets within", radius_km, "km", file=sys.stderr)
+    return unique
 
 
-def availability(product_id: str, reference: dict, cache: Path, refresh: bool) -> dict:
-    payload = api(
-        f"availability-detail-{product_id}-{reference['id']}-100",
-        f"/api/product-availability/availability-detail/{product_id}"
-        f"?storeId={reference['id']}&searchRadius=100",
-        cache,
-        refresh,
-    )
-    rows = payload.get("data", {}).get("data")
-    if rows is None:
-        # Items the shop does not keep on shelves, such as the A4 stop nut, get an
-        # empty answer instead of a list of markets.
-        return {}
-    return {int(row["location_id"]): row for row in rows}
+def availability(product_id: str, references: list[dict], cache: Cache) -> dict:
+    merged = {}
+    for reference in references:
+        payload = api(
+            f"availability-detail-{product_id}-{reference['id']}-100",
+            f"/api/product-availability/availability-detail/{product_id}"
+            f"?storeId={reference['id']}&searchRadius=100",
+            cache,
+        )
+        rows = payload.get("data", {}).get("data")
+        if rows is None:
+            # Items the shop does not keep on shelves, such as the A4 stop nut, get an
+            # empty answer instead of a list of markets.
+            continue
+        for row in rows:
+            merged[int(row["location_id"])] = row
+    return merged
 
 
-def collect_variants(cache: Path, refresh: bool, delay: float, attempts: int) -> list[dict]:
+def collect_variants(cache: Cache, delay: float, attempts: int) -> list[dict]:
     """Every wood has its own page, and each page lists the sizes its stock covers."""
 
     def wood_links() -> list[str]:
-        text = fetch(DEFAULT_URL, cache, refresh)
+        text = fetch(DEFAULT_URL, cache)
         return [absolute(match.group("path")) for match in WOOD_LINK_RE.finditer(text)]
 
     pages = [DEFAULT_URL] + [url for url in wood_links() if url != DEFAULT_URL]
     variant_urls: list[str] = []
     for page in pages:
         def links(page=page) -> list[str]:
-            return variant_links(fetch(page, cache, refresh))
+            return variant_links(fetch(page, cache))
 
         for url in with_retries(links, f"variants of {page}", delay, attempts):
             if url not in variant_urls:
@@ -546,7 +589,7 @@ def collect_variants(cache: Path, refresh: bool, delay: float, attempts: int) ->
     variants = []
     for url in variant_urls:
         def load(url=url) -> str:
-            text = fetch(url, cache, refresh)
+            text = fetch(url, cache)
             return text if has_product(text) else None
 
         text = with_retries(load, f"product {url}", delay, attempts)
@@ -562,13 +605,13 @@ def collect_variants(cache: Path, refresh: bool, delay: float, attempts: int) ->
     )
 
 
-def collect_hardware(cache: Path, refresh: bool, delay: float, attempts: int) -> list[dict]:
+def collect_hardware(cache: Cache, delay: float, attempts: int) -> list[dict]:
     """The pinned variants, one page each; the id is what keeps the URL exact."""
     items = []
     for entry in HARDWARE:
         def load(entry=entry) -> dict:
             product_id = entry["id"]
-            text = fetch(f"https://www.bauhaus.info/p/{product_id}", cache, refresh)
+            text = fetch(f"https://www.bauhaus.info/p/{product_id}", cache)
             if f"Prod.-Nr. {product_id}" not in text:
                 return None
             return parse_hardware(text, entry)
@@ -778,7 +821,17 @@ def main() -> None:
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     parser.add_argument("--cache", default=DEFAULT_CACHE, help="directory for downloaded answers")
-    parser.add_argument("--refresh", action="store_true", help="reload everything instead of the cache")
+    parser.add_argument(
+        "--refresh",
+        action="store_true",
+        help="reload entries older than --max-age-hours instead of using them as they are",
+    )
+    parser.add_argument(
+        "--max-age-hours",
+        type=float,
+        default=DEFAULT_MAX_AGE_HOURS,
+        help="with --refresh, keep cached entries younger than this many hours (default: %(default)s; 0 reloads all)",
+    )
     parser.add_argument("--csv", default=DEFAULT_CSV, help="price CSV file to write")
     parser.add_argument("--availability", default=DEFAULT_AVAILABILITY_CSV, help="availability CSV file")
     parser.add_argument("--doc", default=DEFAULT_DOC, help="Markdown page whose blocks are replaced")
@@ -792,18 +845,18 @@ def main() -> None:
     parser.add_argument("--attempts", type=int, default=3, help="tries per request")
     args = parser.parse_args()
 
-    cache = Path(args.cache)
+    cache = Cache(Path(args.cache), args.refresh, args.max_age_hours)
     retrieved = datetime.date.today()
 
-    variants = collect_variants(cache, args.refresh, args.delay, args.attempts)
-    reference = next_store(cache, args.refresh)
-    markets = markets_near(reference, cache, args.refresh, args.radius_km, args.delay, args.attempts)
+    variants = collect_variants(cache, args.delay, args.attempts)
+    references = reference_stores(cache)
+    markets = markets_near(references, cache, args.radius_km, args.delay, args.attempts)
 
     stock = {}
     rows = []
     for variant in variants:
         by_market = with_retries(
-            lambda variant=variant: availability(variant["id"], reference, cache, args.refresh),
+            lambda variant=variant: availability(variant["id"], references, cache),
             f"availability of {variant['id']}",
             args.delay,
             args.attempts,
@@ -835,11 +888,11 @@ def main() -> None:
         availability_block(variants, markets, stock, retrieved, args.radius_km),
     )
 
-    items = collect_hardware(cache, args.refresh, args.delay, args.attempts)
+    items = collect_hardware(cache, args.delay, args.attempts)
     hardware_stock = {}
     for item in items:
         hardware_stock[item["id"]] = with_retries(
-            lambda item=item: availability(item["id"], reference, cache, args.refresh),
+            lambda item=item: availability(item["id"], references, cache),
             f"availability of {item['id']}",
             args.delay,
             args.attempts,
