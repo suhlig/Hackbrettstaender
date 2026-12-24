@@ -1,11 +1,13 @@
-date,hours,location,description
-2026-12-09,0.5,Werkstatt,Erstgespräch
-2026-12-10,4,Zu Hause,Konstruktion
-2026-12-11,1,Zu Hause,Konstruktion
-2026-12-12,0.5,BAUHAUS Reutlingen,Hinfahrt
-2026-12-12,0.5,BAUHAUS Reutlingen,Materialeinkauf
-2026-12-12,0.5,BAUHAUS Reutlingen,Rückfahrt
-2026-12-14,2,Werkstatt,"Hobeln, Ablängen, Verbindungen fräsen, verleimen"
-2026-12-15,0.5,Werkstatt,"Zwingen abbauen, Leimreste entfernen, Verbindungen verputzen"
-2026-12-15,1,Werkstatt,"Bohren, Abrundungen fräsen Teil I"
-2026-12-16,1,Werkstatt,"Abrundungen fräsen Teil II, Bolzen ablängen, Anprobe, Oberfläche"
+date,variant,location,hours,description
+2026-12-09,1,Werkstatt,0.5,Erstgespräch
+2026-12-10,1,Zu Hause,4,Konstruktion
+2026-12-11,1,Zu Hause,1,Konstruktion
+2026-12-12,1,BAUHAUS Reutlingen,0.5,Hinfahrt
+2026-12-12,1,BAUHAUS Reutlingen,0.5,Materialeinkauf
+2026-12-12,1,BAUHAUS Reutlingen,0.5,Rückfahrt
+2026-12-14,1,Werkstatt,2,"Hobeln, Ablängen, Verbindungen fräsen, verleimen"
+2026-12-15,1,Werkstatt,0.5,"Zwingen abbauen, Leimreste entfernen, Verbindungen verputzen"
+2026-12-15,1,Werkstatt,1,"Bohren, Abrundungen fräsen Teil I"
+2026-12-16,1,Werkstatt,1,"Abrundungen fräsen Teil II, Bolzen ablängen, Anprobe, Oberfläche"
+2026-12-23,1,Werkstatt,0.5,Endmontage
+2026-12-23,2,Werkstatt,1,Rohmaterial auf Maß hobeln
