@@ -23,15 +23,11 @@
   ),
 )
 
-#align(center)[
-  #text(size: 18pt, weight: "bold")[Werkstatt-Etiketten]
-  #v(0.2em)
-  #text(size: 11pt)[Legende zum Etikett für den Thermoking]
-]
+#text(size: 16pt, weight: "bold")[Werkstatt-Etiketten]
+#v(0.1em)
+#text(size: 10pt, fill: luma(90))[Legende zum Etikett für den Thermoking]
 
 #v(0.6em)
-#line(length: 100%, stroke: 0.8pt)
-#v(0.8em)
 
 Jedes Etikett ist 57,86 × 64,21 mm groß, also genau eine Seite des Thermoking. Das Beispiel unten ist 1:1, du kannst es direkt neben ein gedrucktes Etikett legen.
 

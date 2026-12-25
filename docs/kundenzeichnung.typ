@@ -24,15 +24,11 @@
 #let rahmen_a = rahmen.at(0)
 #let rahmen_b = rahmen.at(1)
 
-#align(center)[
-  #text(size: 22pt, weight: "bold")[#(masse.variante_titel)]
-  #v(0.2em)
-  #text(size: 13pt)[Zeichnung, Stückliste und Materialkosten]
-]
+#text(size: 16pt, weight: "bold")[#(masse.variante_titel)]
+#v(0.1em)
+#text(size: 10pt, fill: luma(90))[Zeichnung, Stückliste und Materialkosten]
 
-#v(0.4em)
-#line(length: 100%, stroke: 0.8pt)
-#v(0.8em)
+#v(0.6em)
 
 Für ein Hackbrett: ein faltbarer X-Bock aus zwei geschlossenen Rechteckrahmen aus Buchenleimholz. Rahmen A steht hinten, ist schmaler und höher; Rahmen B steht vorn, ist breiter und trägt die vordere Auflage auf zwei Klötzen. An den Kreuzungspunkten halten zwei M8-Bolzen die Rahmen zusammen; zum Transport liegt A in der Öffnung von B.
 

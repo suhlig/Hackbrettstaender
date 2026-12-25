@@ -27,15 +27,11 @@
   body,
 ))
 
-#align(center)[
-  #text(size: 22pt, weight: "bold")[#(masse.variante_titel)]
-  #v(0.2em)
-  #text(size: 13pt)[Bauanleitung]
-]
+#text(size: 16pt, weight: "bold")[#(masse.variante_titel)]
+#v(0.1em)
+#text(size: 10pt, fill: luma(90))[Bauanleitung]
 
-#v(0.4em)
-#line(length: 100%, stroke: 0.8pt)
-#v(0.8em)
+#v(0.6em)
 
 Ein faltbarer X-Bock für ein Hackbrett: zwei geschlossene Rahmen aus gehobeltem Buchenleimholz #(masse.breite) × #(masse.staerke) mm, #(masse.domino_anzahl) Dominos, zwei Bolzen, zwei Auflageklötze. Etwa ein Tag in der Werkstatt, rund 35 € Material.
 
