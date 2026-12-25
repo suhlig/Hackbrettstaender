@@ -11,6 +11,7 @@
 #   make einkauf    Einkaufsliste für den Baumarkt neu bauen
 #   make etiketten  Werkstatt-Etiketten für die 58-mm-Rolle bauen
 #   make refresh    Holz- und Beschlagslisten online neu holen
+#   make brand      brand kit in der gepinnten Version nach .cache/ holen
 #   make clean      erzeugte Dateien löschen (mit VARIANTE= nur diese Variante)
 
 .DEFAULT_GOAL := all
@@ -24,6 +25,19 @@ DOCS    := docs
 VARIANTE_DATEI :=
 KUNDEN_STAMP := .cache/kundenunterlagen.stamp
 DIST    := dist
+
+# Briefkopf und Logo kommen aus dem versionierten brand kit. Für ein neues
+# Release des brand kits hier die Version hochzählen; der Build holt den Tag
+# v$(BRAND_VERSION) aus BRAND_REPO nach .cache/brand-$(BRAND_VERSION) und
+# legt .cache/brand darauf um. BRAND_REPO lässt sich für lokale Tests auf einen
+# Pfad oder eine andere URL setzen.
+BRAND_VERSION ?= 1.0.0
+BRAND_REPO    ?= https://github.com/suhlig/brand.git
+BRAND_TAG     := v$(BRAND_VERSION)
+BRAND_CACHE   := .cache/brand-$(BRAND_VERSION)
+BRAND_TEMPLATE := $(BRAND_CACHE)/templates/briefkopf.typ
+BRAND_ICON    := $(BRAND_CACHE)/assets/logo/01-plex-stack-icon.svg
+BRAND_LINK    := .cache/brand
 
 ifneq ($(VARIANTE),)
     DOCS    := $(VDIR)/docs
@@ -73,7 +87,7 @@ $(patsubst docs/%,$(DOCS)/%,$(TYPST_VORLAGEN)): $(DOCS)/%: docs/%
 	cp $< $@
 endif
 
-.PHONY: all assets check kunden aufriss einkauf etiketten etiketten-drucken refresh clean dist dist-varianten variante
+.PHONY: all assets check kunden aufriss einkauf etiketten etiketten-drucken refresh clean dist dist-varianten variante brand
 
 all: $(ASSETS) $(LEGENDE)
 
@@ -82,6 +96,23 @@ assets: $(ASSETS)
 variante:
 	@test -n "$(NAME)" || { echo "Aufruf: make variante NAME=<name>  (erwartet varianten/<name>.toml)"; exit 1; }
 	@$(MAKE) --no-print-directory VARIANTE=$(NAME)
+
+# brand kit: den gepinnten Tag einmal klonen; .cache/brand zeigt auf die
+# aktive Version, damit die Typst-Quellen ohne Versionsnummer importieren.
+$(BRAND_TEMPLATE):
+	@mkdir -p $(dir $(BRAND_CACHE))
+	@rm -rf $(BRAND_CACHE).tmp
+	git -c advice.detachedHead=false clone --quiet --depth 1 --branch $(BRAND_TAG) $(BRAND_REPO) $(BRAND_CACHE).tmp
+	@test -f $(BRAND_CACHE).tmp/templates/briefkopf.typ || { echo "brand kit $(BRAND_TAG): templates/briefkopf.typ fehlt"; rm -rf $(BRAND_CACHE).tmp; exit 1; }
+	@rm -rf $(BRAND_CACHE)
+	@mv $(BRAND_CACHE).tmp $(BRAND_CACHE)
+
+$(BRAND_ICON): $(BRAND_TEMPLATE)
+	@test -f $@ || { echo "brand kit $(BRAND_TAG): assets/logo/01-plex-stack-icon.svg fehlt"; exit 1; }
+
+brand: | $(BRAND_TEMPLATE)
+	@mkdir -p $(dir $(BRAND_LINK))
+	@ln -sfn brand-$(BRAND_VERSION) $(BRAND_LINK)
 
 # Rezept aus dem Generator (Kennzahlen stehen in tools/build_model.py)
 $(RECIPE): tools/build_model.py tools/variante.py $(VARIANTE_DATEI)
@@ -128,9 +159,9 @@ $(MASSE): tools/make_masse.py tools/build_model.py tools/variante.py $(VARIANTE_
 	python3 tools/make_masse.py
 
 # PDF aus der Typst-Quelle und genau den Bildern, die sie einbindet
-$(PDF): $(DOCS)/bauanleitung.typ $(DOCS)/vorlagen/briefkopf.typ $(ISO) $(FIG) $(RAHMEN_A) $(RAHMEN_B) $(SEITE_SVG) $(MASSE)
+$(PDF): $(DOCS)/bauanleitung.typ $(DOCS)/vorlagen/briefkopf.typ $(BRAND_TEMPLATE) $(BRAND_ICON) $(ISO) $(FIG) $(RAHMEN_A) $(RAHMEN_B) $(SEITE_SVG) $(MASSE) | brand
 	@mkdir -p $(dir $@)
-	typst compile $(DOCS)/bauanleitung.typ $@
+	typst compile --root . $(DOCS)/bauanleitung.typ $@
 
 # Kundenunterlagen: zwei bemaßte Rahmenzeichnungen und die Zahlendaten für Typst.
 # Der Stamp verhindert, dass der Generator für jede der drei Dateien neu läuft.
@@ -143,14 +174,14 @@ $(KUNDENDATEN) $(RAHMEN_A) $(RAHMEN_B): $(KUNDEN_STAMP)
 	@test -f $@ || python3 tools/make_kundenunterlagen.py
 	@touch $@
 
-$(KUNDE): $(DOCS)/kundenzeichnung.typ $(DOCS)/vorlagen/briefkopf.typ $(KUNDENDATEN) $(RAHMEN_A) $(RAHMEN_B) $(ISO) $(SEITE_SVG) $(MASSE)
+$(KUNDE): $(DOCS)/kundenzeichnung.typ $(DOCS)/vorlagen/briefkopf.typ $(BRAND_TEMPLATE) $(BRAND_ICON) $(KUNDENDATEN) $(RAHMEN_A) $(RAHMEN_B) $(ISO) $(SEITE_SVG) $(MASSE) | brand
 	@mkdir -p $(dir $@)
-	typst compile $(DOCS)/kundenzeichnung.typ $@
+	typst compile --root . $(DOCS)/kundenzeichnung.typ $@
 
-kunden: $(ISO) $(SEITE_SVG) $(MASSE) $(DOCS)/kundenzeichnung.typ $(DOCS)/vorlagen/briefkopf.typ
+kunden: $(ISO) $(SEITE_SVG) $(MASSE) $(DOCS)/kundenzeichnung.typ $(DOCS)/vorlagen/briefkopf.typ $(BRAND_TEMPLATE) $(BRAND_ICON) | brand
 	python3 tools/make_kundenunterlagen.py
 	@mkdir -p $(dir $(KUNDE))
-	typst compile $(DOCS)/kundenzeichnung.typ $(KUNDE)
+	typst compile --root . $(DOCS)/kundenzeichnung.typ $(KUNDE)
 
 # 1:1-Aufriss (Seitenansicht X-Bock): 16 A4-Kacheln plus Übersichtsblatt.
 aufriss: $(AUFRISS)
@@ -158,14 +189,14 @@ aufriss: $(AUFRISS)
 $(AUFRISS): tools/make_aufriss.py tools/build_model.py tools/variante.py $(VARIANTE_DATEI)
 	python3 tools/make_aufriss.py
 	@mkdir -p $(dir $@)
-	typst compile $(DOCS)/aufriss-1zu1.typ $@
+	typst compile --root . $(DOCS)/aufriss-1zu1.typ $@
 
 # Einkaufsliste: eine Seite, Mengen und Artikelnummern aus dem Projekt
 einkauf: $(EINKAUF)
 
-$(EINKAUF): $(DOCS)/einkaufsliste.typ $(DOCS)/vorlagen/briefkopf.typ $(MASSE)
+$(EINKAUF): $(DOCS)/einkaufsliste.typ $(DOCS)/vorlagen/briefkopf.typ $(BRAND_TEMPLATE) $(BRAND_ICON) $(MASSE) | brand
 	@mkdir -p $(dir $@)
-	typst compile $(DOCS)/einkaufsliste.typ $@
+	typst compile --root . $(DOCS)/einkaufsliste.typ $@
 
 check: $(BUP)
 	benchup call $(BUP) check_model '{}'
@@ -176,11 +207,11 @@ $(ETIKETTEN_DATEN): tools/make_etiketten.py tools/make_kundenunterlagen.py tools
 
 $(ETIKETTEN): $(DOCS)/etiketten.typ $(DOCS)/vorlagen/etikett.typ $(ETIKETTEN_DATEN)
 	@mkdir -p $(dir $@)
-	typst compile $(DOCS)/etiketten.typ $@
+	typst compile --root . $(DOCS)/etiketten.typ $@
 
-$(LEGENDE): $(DOCS)/etiketten-legende.typ $(DOCS)/vorlagen/etikett.typ $(DOCS)/vorlagen/briefkopf.typ $(ETIKETTEN_DATEN) $(MASSE)
+$(LEGENDE): $(DOCS)/etiketten-legende.typ $(DOCS)/vorlagen/etikett.typ $(DOCS)/vorlagen/briefkopf.typ $(BRAND_TEMPLATE) $(BRAND_ICON) $(ETIKETTEN_DATEN) $(MASSE) | brand
 	@mkdir -p $(dir $@)
-	typst compile $(DOCS)/etiketten-legende.typ $@
+	typst compile --root . $(DOCS)/etiketten-legende.typ $@
 
 etiketten: $(ETIKETTEN) $(LEGENDE)
 

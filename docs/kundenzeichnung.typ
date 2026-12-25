@@ -1,7 +1,7 @@
 #import "masse.typ": masse
 #set document(title: masse.variante_titel + " – Zeichnung, Stückliste und Materialkosten")
-#import "vorlagen/briefkopf.typ": geschaeftsbogen
-#show: geschaeftsbogen.with(titel: masse.variante_titel + " – Zeichnung, Stückliste und Materialkosten")
+#import "vorlagen/briefkopf.typ": briefkopf
+#show: briefkopf
 #set par(leading: 0.62em, spacing: 1.05em)
 #set heading(numbering: "1.")
 
@@ -146,14 +146,14 @@ Für die Werkstatt gilt die Bauanleitung; diese Zeichnungen dienen der Übersich
 
 Die bemaßten Zeichnungen folgen auf den nächsten Seiten als eigene Blätter.
 
-#page(width: 150mm, height: 238mm, margin: 0pt, header: none, footer: none, numbering: none)[
+#page(width: 150mm, height: 238mm, margin: 0pt, header: none, footer: none, numbering: none, background: none)[
   #image("seite.svg", width: 150mm, height: 238mm)
 ]
 
-#page(width: 150mm, height: 238mm, margin: 0pt, header: none, footer: none, numbering: none)[
+#page(width: 150mm, height: 238mm, margin: 0pt, header: none, footer: none, numbering: none, background: none)[
   #image("rahmen-a.svg", width: 150mm, height: 238mm)
 ]
 
-#page(width: 150mm, height: 238mm, margin: 0pt, header: none, footer: none, numbering: none)[
+#page(width: 150mm, height: 238mm, margin: 0pt, header: none, footer: none, numbering: none, background: none)[
   #image("rahmen-b.svg", width: 150mm, height: 238mm)
 ]

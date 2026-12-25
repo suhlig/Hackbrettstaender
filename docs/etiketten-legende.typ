@@ -1,10 +1,10 @@
 #set document(title: "Hackbrettständer – Etiketten-Legende")
-#import "vorlagen/briefkopf.typ": geschaeftsbogen
+#import "vorlagen/briefkopf.typ": briefkopf
 #import "vorlagen/etikett.typ": etikett, etikett_breite, etikett_hoehe
 #import "etiketten-daten.typ": etiketten
 #import "masse.typ": masse
 
-#show: geschaeftsbogen.with(titel: "Hackbrettständer – Etiketten-Legende")
+#show: briefkopf
 #set par(leading: 0.62em, spacing: 1.05em)
 #show heading.where(level: 1): set text(size: 13.5pt)
 #show heading.where(level: 1): set block(above: 1.3em, below: 0.55em)

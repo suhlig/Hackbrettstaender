@@ -76,6 +76,8 @@ Rahmen A um die beiden Bolzen in die Öffnung von Rahmen B drehen. Es wird nicht
 
 Alle Maße rechnet `tools/build_model.py` aus den Konstanten oben im Skript und schreibt daraus das Rezept `build.bup.jsonl`, die angezeigten Zahlen in `docs/masse.typ` und die DIN-Zeichnungen `docs/rahmen-a.svg`, `docs/rahmen-b.svg` und `docs/seite.svg`; ändern und neu bauen. Welche Stellschrauben es gibt und wie sie sich koppeln, steht in [Entscheidung 0004](docs/entscheidungen/0004-auflagen-neigung-und-gekoppelte-geometrie.md); der parametrische Workflow in [Entscheidung 0018](docs/entscheidungen/0018-parametrisches-modell-und-rezept-als-quelle.md). Für ein anderes Instrument die Konstanten anpassen und neu bauen.
 
+Der Briefkopf und das Logo kommen aus dem versionierten brand kit `github.com/suhlig/brand`; der Build holt den in `BRAND_VERSION` im `Makefile` gepinnten Tag `vX.Y.Z` nach `.cache/brand-<version>` und verlinkt ihn als `.cache/brand`. Für ein neues Release des brand kits dort die Version hochzählen und neu bauen; Details in [Entscheidung 0034](docs/entscheidungen/0034-briefkopf-aus-brand-kit.md).
+
 ## Varianten
 
 Eine weitere Ausführung entsteht als Delta-Datei `varianten/<name>.toml`; sie nennt nur die abweichenden Kennzahlen aus `tools/build_model.py`, alles andere und alle gekoppelten Maße folgen daraus. Variante 1 steht als `varianten/1.toml`; ihre Kennzahlen entsprechen den Standardwerten. Variante 2 (`varianten/2.toml`) verwendet die Konstruktionsart `"rahmen"`: Rahmenbreiten und die Kettenmaße Fußmitte→Lochmitte→Oberkante sind vorgegeben; Winkel, Auflagenhöhen, Auflagenabstand und Zuschnitt werden daraus berechnet, der Öffnungswinkel bleibt variabel und wird über die Kette eingestellt. Format und Regeln: [Entscheidung 0031](docs/entscheidungen/0031-varianten-als-delta-dateien.md) und [Entscheidung 0032](docs/entscheidungen/0032-konstruktionsarten-auflagen-oder-rahmen.md).
@@ -101,7 +103,7 @@ Die Variante landet vollständig unter `varianten/<name>/` (also etwa `varianten
 | `hackbrettstaender.bup`, `build.bup.jsonl`, `tools/build_model.py` | BenchUp-Projekt (Build-Produkt), Rezept und Generator der Geometrie |
 | `tools/add_dominoes.py`, `tools/set_display.py`, `tools/set_finish.py` | Nachbereitung nach dem Neuaufbau: Dominos, Anzeige, Oberfläche |
 | `tools/variante.py`, `varianten/<name>.toml` | Variantenwahl, Delta-Dateien und Ausgabepfade |
-| `Makefile`, `.github/workflows/assets.yml` | Build mit Abhängigkeiten; CI-Assets und Release-Anhang |
+| `Makefile`, `.github/workflows/assets.yml` | Build mit Abhängigkeiten (inkl. `BRAND_VERSION` für das brand kit); CI-Assets und Release-Anhang |
 | `docs/iso.png`, `docs/seite.png`, `docs/front.png`, `docs/fussgehrung.png` | Ansichten und schematische Figuren |
 | `docs/seite.svg` | Seitenansicht nach DIN 919-1 (Maßstab 1:5), Zeichnung HBS-03 der Bauanleitung |
 | `docs/buche-textur.jpg` | Holzton-Vorlage |
@@ -113,7 +115,7 @@ Die Variante landet vollständig unter `varianten/<name>/` (also etwa `varianten
 | `docs/aufriss-1zu1.{pdf,typ}`, `docs/aufriss-kacheln/` | 1:1-Aufriss als A4-Kacheln |
 | `docs/einkaufsliste.{pdf,typ}` | Einkaufsliste für den Marktbesuch |
 | `docs/etiketten.{pdf,typ}`, `docs/etiketten-legende.{pdf,typ}`, `docs/etiketten-daten.typ` | Etiketten, Legende und Daten |
-| `docs/vorlagen/briefkopf.typ`, `docs/vorlagen/etikett.typ` | gemeinsame Kopf-/Fußzeile und Etikettenlayout |
+| `docs/vorlagen/briefkopf.typ`, `docs/vorlagen/etikett.typ` | Weiterleitung auf den Briefkopf aus dem brand kit und Etikettenlayout |
 | `tools/din_zeichnung.py`, `tools/make_seitenansicht.py`, `tools/make_masse.py` | DIN-Zeichnungsbausteine, Seitenansicht und Maßdaten aus `tools/build_model.py` |
 | `tools/make_etiketten.py`, `tools/make_kundenunterlagen.py`, `tools/make_aufriss.py`, `tools/make_fussgehrung.py`, `tools/refresh_bauhaus.py` | Generatoren für Daten, Zeichnungen und Figuren |
 
@@ -146,6 +148,7 @@ make etiketten  # Werkstatt-Etiketten und die Legende bauen
 make etiketten-drucken  # Etiketten ohne Skalierung an den Thermoking schicken
 make dist       # etiketten-legende.pdf und je Variante variante-<name>_* in dist/ sammeln
 make refresh    # Holz- und Beschlagslisten online neu holen
+make brand      # brand kit in der gepinnten Version nach .cache/ holen
 make clean      # erzeugte Dateien löschen (alles aus den Quellen neu baubar)
 ```
 

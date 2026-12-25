@@ -6,25 +6,26 @@
 //
 //   typst compile docs/einkaufsliste.typ docs/einkaufsliste.pdf
 
-#import "vorlagen/briefkopf.typ": geschaeftsbogen
+#import "vorlagen/briefkopf.typ": briefkopf
 #import "masse.typ": masse
 
 #set document(title: "Einkaufsliste Bauhaus Reutlingen")
-#show: geschaeftsbogen.with(titel: "Einkaufsliste")
+#show: briefkopf
 
-#set text(size: 10pt)
-#set par(leading: 0.55em)
-#show heading: set text(size: 11.5pt, weight: "bold")
-#show heading: set block(above: 1.05em, below: 0.5em)
+#set text(size: 9pt)
+#set par(leading: 0.5em)
+#set list(spacing: 0.3em)
+#show heading: set text(size: 11pt, weight: "bold")
+#show heading: set block(above: 0.75em, below: 0.35em)
 
 #let kasten = box(width: 9.5pt, height: 9.5pt, radius: 1pt, stroke: 0.7pt + luma(110))
-#let hinweis(body) = block(above: 0.35em, below: 0.7em, text(size: 8.5pt, fill: luma(85), body))
+#let hinweis(body) = block(above: 0.3em, below: 0.55em, text(size: 8pt, fill: luma(85), body))
 #let nummer(body) = text(font: "IBM Plex Mono", size: 8.5pt, fill: luma(70), body)
 #let menge(body) = text(size: 9pt, body)
 
 #let liste(..zeilen) = table(
   columns: (auto, 1fr, auto, auto),
-  inset: (x: 5pt, y: 4.5pt),
+  inset: (x: 5pt, y: 3pt),
   align: (center, left, center, right),
   stroke: none,
   table.header([], [*Teil*], [*Menge*], [*Preis*]),
@@ -36,7 +37,7 @@
 // Standardvariante bleibt die frühere Einzelständer-Liste erhalten.
 #let aktueller_bau = masse.variante == "Variante 2"
 
-#text(size: 17pt, weight: "bold")[Einkauf Bauhaus Reutlingen]
+#text(size: 15pt, weight: "bold")[Einkauf Bauhaus Reutlingen]
 #v(-0.2em)
 #text(size: 10pt, fill: luma(90))[
   #if aktueller_bau [2 × Hackbrettständer Variante 2 – Holzbedarf] else [Hackbrettständer – Holz, Beschläge, Eisenwaren]
@@ -173,9 +174,9 @@ Nur kaufen, was fehlt:
   [#kasten#h(5pt)Dominos #(masse.domino_dicke) × #(masse.domino_len), #(if aktueller_bau [16 Stück – 2 × #(masse.domino_anzahl)] else [#(masse.domino_anzahl) Stück – laut Bauanleitung vorhanden])],
 )
 
-#v(0.6em)
+#v(0.35em)
 #line(length: 100%, stroke: 0.7pt + luma(140))
-#v(0.4em)
+#v(0.25em)
 
 #if aktueller_bau [
   #text(size: 11.5pt)[*Zu kaufen: 22,40 €*] – 4 Regalstollen. Beschläge, Kette und Muttern sind bereits eingekauft; alles andere kommt aus dem Werkstattbestand.
@@ -183,5 +184,5 @@ Nur kaufen, was fehlt:
   #text(size: 11.5pt)[*Holz und Beschläge zusammen 28,75 €*] – mit den Stoppmuttern 49,70 €, Kette, Haken und Ösen zum Marktpreis dazu. Alles andere kommt aus dem Werkstattbestand.
 ]
 
-#v(0.3em)
-#text(size: 8.5pt, fill: luma(85))[Preise inkl. MwSt. und Marktbestand: Online-Abruf bei bauhaus.info vom 18.12.2026. Der Bestand ändert sich täglich – vor der Fahrt noch einmal nachsehen.]
+#v(0.15em)
+#text(size: 8pt, fill: luma(85))[Preise inkl. MwSt. und Marktbestand: Online-Abruf bei bauhaus.info vom 18.12.2026. Der Bestand ändert sich täglich – vor der Fahrt noch einmal nachsehen.]

@@ -1,7 +1,7 @@
 #import "masse.typ": masse
 #set document(title: masse.variante_titel + " – Bauanleitung")
-#import "vorlagen/briefkopf.typ": geschaeftsbogen
-#show: geschaeftsbogen.with(titel: masse.variante_titel + " – Bauanleitung")
+#import "vorlagen/briefkopf.typ": briefkopf
+#show: briefkopf
 #set par(leading: 0.62em, spacing: 1.05em)
 #set heading(numbering: "1.")
 
