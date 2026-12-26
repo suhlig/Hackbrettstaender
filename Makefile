@@ -31,7 +31,7 @@ DIST    := dist
 # v$(BRAND_VERSION) aus BRAND_REPO nach .cache/brand-$(BRAND_VERSION) und
 # legt .cache/brand darauf um. BRAND_REPO lässt sich für lokale Tests auf einen
 # Pfad oder eine andere URL setzen.
-BRAND_VERSION ?= 1.0.0
+BRAND_VERSION ?= 1.2.0
 BRAND_REPO    ?= https://github.com/suhlig/brand.git
 BRAND_TAG     := v$(BRAND_VERSION)
 BRAND_CACHE   := .cache/brand-$(BRAND_VERSION)
